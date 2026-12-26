@@ -10,10 +10,388 @@
 <body>
 <x-dc>
 <helmet>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:ital,wght@0,400..900;1,400..900&amp;family=Noto+Serif+Display:wdth,wght@62.5,400;62.5,500;62.5,600&amp;display=swap" rel="stylesheet">
 <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,800&amp;family=Fraunces:opsz,wght@9..144,700&amp;display=swap" rel="stylesheet">
 <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+Display:wdth,wght@62.5,500;62.5,600;62.5,700;62.5,800&amp;display=swap" rel="stylesheet">
 <style>
+
+.rs{position:relative;width:100%;aspect-ratio:16/9;overflow:hidden;border:2px solid #140A0C;border-radius:16px;box-shadow:6px 6px 0 #140A0C;box-sizing:border-box;background:#140A0C}
+.rs-in{position:absolute;left:0;top:0;width:1920px;height:1080px;transform-origin:0 0;transform:scale(var(--rs,.6333));font-stretch:62.5%}
+.rs-in section{width:1920px;height:1080px;position:relative;overflow:hidden;margin:0}
+.rs-in a{color:inherit}
+.rs-in a.rs-tl{color:inherit;text-decoration:none;background:linear-gradient(currentColor,currentColor) 0 100%/0 4px no-repeat;transition:background-size .3s ease,color .2s ease}
+.rs-in a.rs-tl:hover{background-size:100% 4px;color:#F7B8D8}
+.rs-in *{animation:none!important;transition:none!important}
+.rs-in video.mock{display:block;object-fit:cover;background:#000}
+.rs-in video:not([class*="mock "]):not([class="mock"]){}
+.rs-row{display:flex;align-items:center;justify-content:space-between;gap:16px;margin:14px 4px 0}
+.rs-row p{margin:0;font-size:14px;font-weight:600;opacity:.75}
+.rs-go{display:inline-flex;align-items:center;gap:8px;background:#fff;border:2px solid #140A0C;border-radius:99px;padding:9px 18px;font-weight:700;font-size:14px;box-shadow:3px 3px 0 #140A0C;transition:transform .15s ease,box-shadow .15s ease,background .15s ease}
+.rs-go:hover{transform:translate(-2px,-2px);box-shadow:5px 5px 0 #140A0C;background:#FCE3F0;color:#140A0C}
+.rs-toc{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
+.rs-toc a{font-size:13px;font-weight:700;padding:6px 12px;border:1.5px solid #140A0C;border-radius:99px;background:#fff}
+.rs-in{--ink:#140A0C;--paper:#FBF6F1;--red:#E72237;--muted:#6E5A5E;--mutedd:#C9A9AF;--line:#E7DCD6;--pink:#FF7A8A}
+.rs-in section{padding:128px;font-family:'Inter Tight',Arial,sans-serif;color:var(--ink);background:var(--paper);display:flex;flex-direction:column;gap:32px;box-sizing:border-box}
+.rs-in section.dark{background:var(--ink);color:#F6EDEE}
+.rs-in section.glow{background:radial-gradient(70% 80% at 70% 60%,#5a1420 0%,#24090d 55%,#140A0C 100%);color:#F6EDEE}
+.rs-in section.peach{background:linear-gradient(135deg,#FBF6F1 0%,#F8E3D5 55%,#F4C6CD 100%)}
+.rs-in [data-h1]{font-family:'Noto Serif Display',Georgia,serif;font-weight:600;font-size:120px;line-height:1;letter-spacing:-3px;margin:0}
+.rs-in h2{font-family:'Noto Serif Display',Georgia,serif;font-weight:600;font-size:80px;line-height:1.02;letter-spacing:-.5px;margin:0}
+.rs-in h3{font-family:'Inter Tight',Arial,sans-serif;font-weight:700;font-size:36px;line-height:1.15;margin:0}
+.rs-in p{font-size:28px;line-height:1.45;margin:0}
+.rs-in .eyebrow{font-weight:600;font-size:24px;letter-spacing:.18em;text-transform:uppercase;color:var(--red)}
+.rs-in .dark .eyebrow,.rs-in .glow .eyebrow{color:var(--pink)}
+.rs-in .lede{font-size:32px;color:var(--muted)}
+.rs-in .dark .lede,.rs-in .glow .lede{color:var(--mutedd)}
+.rs-in .small{font-size:24px;color:var(--muted)}
+.rs-in .dark .small,.rs-in .glow .small{color:var(--mutedd)}
+.rs-in .serif{font-family:'Noto Serif Display',Georgia,serif;font-weight:600;letter-spacing:0}
+.rs-in .src{position:absolute;left:128px;bottom:56px;width:1664px;font-size:24px;color:var(--muted)}
+.rs-in .dark .src,.rs-in .glow .src{color:var(--mutedd)}
+.rs-in /* cover */
+.cov{position:absolute;left:1000px;top:0;width:920px;height:1080px;display:grid;grid-template-columns:repeat(3,1fr);gap:12px;padding:12px;box-sizing:border-box;background:#0E0809}
+.rs-in .cov img{width:100%;height:340px;object-fit:cover;border-radius:8px}
+.rs-in /* dividers */
+.dvk{font-size:34px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;margin:0}
+.rs-in .dvst{font-family:'Noto Serif Display',Georgia,serif;font-size:200px;line-height:.92;font-weight:600;margin:0 0 24px;letter-spacing:-2px}
+.rs-in .dvimg{position:absolute;left:1240px;top:240px;width:560px;height:560px;object-fit:contain}
+.rs-in /* job table */
+table.jd{width:100%;border-collapse:collapse;font-size:28px}
+.rs-in table.jd th{text-align:left;font-size:24px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);padding:0 0 16px}
+.rs-in table.jd td{padding:22px 0;vertical-align:top;line-height:1.35}
+.rs-in table.jd td.jd1{width:560px;color:var(--muted);font-style:italic}
+.rs-in /* era cards */
+.era{display:grid;grid-template-columns:1fr 1fr;gap:32px}
+.rs-in .era .card{border-radius:24px;padding:48px;display:flex;flex-direction:column;gap:18px}
+.rs-in .era .then{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14)}
+.rs-in .era .now{background:var(--red);color:#fff}
+.rs-in .era .k{font-size:24px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;margin:0;opacity:.85}
+.rs-in .era h3{font-size:48px;font-weight:900;letter-spacing:-1px}
+.rs-in .era p{font-size:28px}
+.rs-in /* comparison */
+.two{display:grid;grid-template-columns:1fr 96px 1fr;align-items:start;margin-top:24px}
+.rs-in .two .ar{font-size:72px;color:var(--pink);text-align:center;padding-top:56px;margin:0}
+.rs-in .two .col{display:flex;flex-direction:column;gap:16px}
+.rs-in .two .k{font-size:24px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--mutedd);margin:0}
+.rs-in .two .now .k{color:var(--pink)}
+.rs-in .two h3{font-family:'Inter Tight',Arial,sans-serif;font-weight:800;font-size:52px;line-height:1.05;letter-spacing:-1px}
+.rs-in .two p{font-size:30px;line-height:1.45;color:var(--mutedd)}
+.rs-in .two .now p{color:#F6EDEE}
+.rs-in /* case page */
+.hm{padding:72px;color:#fff}
+.rs-in .hm .bgimg{position:absolute;left:0;top:0;width:1920px;height:1080px;object-fit:cover}
+.rs-in .hm .scrim{position:absolute;left:0;top:0;width:1920px;height:1080px}
+.rs-in .hm .grid{position:relative;display:grid;grid-template-columns:540px 1fr;gap:56px;height:936px;align-items:center}
+.rs-in .hm .txt{display:flex;flex-direction:column;gap:12px}
+.rs-in .hm .pill{align-self:flex-start;background:var(--red);color:#fff;border-radius:99px;padding:8px 20px;font-size:24px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;margin:0}
+.rs-in .hm h2{font-size:76px;line-height:1.02;margin:6px 0 2px}
+.rs-in .hm .lead{font-size:28px;line-height:1.3;font-weight:400;margin:0}
+.rs-in .hm h3{font-size:24px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;margin:10px 0 0;color:#FF9AA6}
+.rs-in .hm .txt p{font-size:24px;line-height:1.36}
+.rs-in .hm .cl{font-size:24px;font-weight:600;margin-top:14px;opacity:.85}
+.rs-in .circles{display:flex;gap:16px;margin-top:6px}
+.rs-in .circle{flex:none;width:156px;height:156px;border-radius:50%;background:var(--red);color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;box-sizing:border-box;padding:0 8px}
+.rs-in .circle .n{font-size:44px;font-weight:900;line-height:1;letter-spacing:-1px}
+.rs-in .circle .l{font-size:24px;line-height:1.05;margin-top:6px}
+.rs-in .hm .stages{display:flex;gap:56px;align-items:flex-end;justify-content:center}
+.rs-in .hm .stg{display:flex;flex-direction:column;align-items:center;gap:16px}
+.rs-in .hm .tiles{display:grid;gap:14px}
+.rs-in .hm .tiles img,.rs-in .mock{border-radius:12px;object-fit:cover;display:block;box-shadow:0 18px 40px rgba(0,0,0,.35)}
+.rs-in .hm .stlab{font-size:24px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;margin:0}
+.rs-in .lab{font-size:24px;font-weight:600;margin:0;text-align:center}
+.rs-in .lab span{display:block;font-weight:400;opacity:.75}
+.rs-in /* then pages */
+.th{padding:96px 128px;color:#fff}
+.rs-in .th .grid{display:grid;grid-template-columns:470px 1fr;gap:64px;height:888px;align-items:center}
+.rs-in .th .pill{align-self:flex-start;background:rgba(255,255,255,.18);color:inherit;border-radius:99px;padding:8px 20px;font-size:24px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;margin:0}
+.rs-in .th .txt{display:flex;flex-direction:column;gap:18px}
+.rs-in .th h2{font-size:72px}
+.rs-in .th .txt p{font-size:28px;line-height:1.4}
+.rs-in .th .gal{display:grid;gap:22px;justify-content:center}
+.rs-in .th .gal img{border-radius:14px;object-fit:cover;display:block;box-shadow:0 18px 44px rgba(0,0,0,.3)}
+.rs-in /* strategy */
+.oc{display:flex;gap:24px}
+.rs-in .oc div{flex:1;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);border-radius:20px;padding:32px;display:flex;flex-direction:column;gap:14px}
+.rs-in .oc b{font-size:30px;font-weight:700;line-height:1.15;color:#fff}
+.rs-in .oc span{font-size:84px;font-weight:900;line-height:1;letter-spacing:-2px}
+.rs-in .oc p{font-size:24px;line-height:1.4;color:var(--mutedd)}
+.rs-in .c1{color:#3FD1B6}
+.rs-in .c2{color:#FFA94D}
+.rs-in .c3{color:#FF5468}
+.rs-in .c4{color:#6EA8FF}
+.rs-in .shot{border-radius:16px;object-fit:cover;display:block;box-shadow:0 24px 60px rgba(0,0,0,.35)}
+.rs-in .chips{display:flex;flex-direction:column;gap:14px}
+.rs-in .chip{display:flex;gap:18px;align-items:baseline;border-top:1px solid rgba(255,255,255,.14);padding-top:14px}
+.rs-in .chip b{flex:none;width:250px;font-size:28px;font-weight:700}
+.rs-in .chip p{font-size:24px;color:var(--mutedd)}
+.rs-in .chip .st{flex:none;margin-left:auto;font-size:24px;font-weight:700;color:#3FD1B6}
+.rs-in .chip .st.amb{color:#FFA94D}
+.rs-in /* next */
+.cards{display:grid;gap:24px}
+.rs-in .cards .card{background:#fff;border:1px solid var(--line);border-radius:24px;padding:36px;display:flex;flex-direction:column;gap:12px}
+.rs-in .dark .cards .card,.rs-in .glow .cards .card{background:rgba(255,255,255,.06);border-color:rgba(255,255,255,.12)}
+.rs-in .cards .card .k{font-size:24px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--red);margin:0}
+.rs-in .dark .cards .card .k,.rs-in .glow .cards .card .k{color:var(--pink)}
+.rs-in .cards .card h3{font-size:36px}
+.rs-in .cards .card p{font-size:24px;line-height:1.4;color:var(--muted)}
+.rs-in .dark .cards .card p,.rs-in .glow .cards .card p{color:var(--mutedd)}
+.rs-in .tl{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.rs-in .tl .m{border-top:6px solid var(--red);padding-top:24px;display:flex;flex-direction:column;gap:14px}
+.rs-in .tl .m h3{font-family:'Inter Tight',Arial,sans-serif;font-weight:800;font-size:56px;line-height:1;letter-spacing:-1px}
+.rs-in .tl ul{margin:0;padding-left:32px;font-size:30px;line-height:1.5}
+.rs-in .bars{display:flex;flex-direction:column;gap:12px}
+.rs-in .bar{display:flex;align-items:center;gap:16px}
+.rs-in .bar p{width:260px;font-size:24px;font-weight:600;flex:none}
+.rs-in .bar div{height:34px;border-radius:6px;background:var(--red)}
+.rs-in .bar b{font-size:26px;font-weight:900}
+
+@keyframes up{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:translateY(0)}}
+.rs-in .rise{animation:up .6s ease both}
+.rs-in .d1{animation-delay:.12s}
+.rs-in .d2{animation-delay:.24s}
+.rs-in .d3{animation-delay:.36s}
+.rs-in section.th-av{background:linear-gradient(180deg,#1C3E8F 0%,#3F6CC4 50%,#E9835A 100%)}
+.rs-in section.th-pr{background:radial-gradient(70% 80% at 72% 45%,#3A2A24 0%,#140F0D 70%)}
+.rs-in section.th-vd{background:radial-gradient(70% 80% at 72% 45%,#7A0F1E 0%,#1C0609 70%)}
+.rs-in section.th-se{background:linear-gradient(135deg,#E72237 0%,#B3122A 60%,#7E0B1E 100%)}
+.rs-in /* ---- light overrides (BSLM look) ---- */
+.two .ar{color:var(--red)}
+.rs-in .two .k{color:var(--muted)}
+.rs-in .two .now .k{color:var(--red)}
+.rs-in .two p{color:var(--muted)}
+.rs-in .two .now p{color:var(--ink)}
+.rs-in .two h3{color:var(--ink)}
+.rs-in .era .then{background:#fff;border:1px solid var(--line)}
+.rs-in .oc div{background:#fff;border:1px solid var(--line)}
+.rs-in .oc b{color:var(--ink)}
+.rs-in .oc p{color:var(--muted)}
+.rs-in .c1{color:#14A88E}
+.rs-in .c2{color:#E8851A}
+.rs-in .c3{color:#E72237}
+.rs-in .c4{color:#3B7BE0}
+.rs-in .sic{position:absolute;left:1560px;top:72px;width:240px;height:240px;object-fit:contain}
+.rs-in /* labelled then pages */
+.th2{padding:88px 112px;justify-content:center;gap:72px}
+.rs-in .thd{display:flex;justify-content:space-between;align-items:flex-end;gap:64px}
+.rs-in .thd h2{font-size:80px;margin-top:16px}
+.rs-in .thp{font-size:28px;line-height:1.4;max-width:700px;margin:0;opacity:.92}
+.rs-in .grps{display:flex;gap:56px;justify-content:center;align-items:flex-end}
+.rs-in .grp{display:flex;flex-direction:column;gap:8px}
+.rs-in .gi{display:flex;gap:12px}
+.rs-in .gi img{border-radius:12px;object-fit:cover;display:block;box-shadow:0 16px 40px rgba(0,0,0,.28)}
+.rs-in .gl{font-size:28px;font-weight:800;margin:10px 0 0}
+.rs-in .gs{font-size:24px;margin:0;opacity:.8}
+.rs-in .lt{display:flex;flex-direction:column;gap:12px;align-items:center}
+.rs-in .th2 .pill{display:inline-block}
+.rs-in .hm .src{bottom:14px!important}
+.rs-in /* BSLM black label rectangles */
+.two .k,.rs-in .two .now .k,.rs-in .cards .card .k{display:inline-block;align-self:flex-start;background:var(--ink);color:#F5F0E8 !important;font-size:22px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;padding:6px 14px;margin:0 0 4px;opacity:1}
+.rs-in .two .now .k{background:var(--red)}
+.rs-in .two .col{display:flex;flex-direction:column;align-items:flex-start}
+.rs-in .eyebrow{display:inline-block;align-self:flex-start}
+
+@keyframes cvup{from{transform:translateY(0)}to{transform:translateY(-2016px)}}
+
+@keyframes cvdn{from{transform:translateY(-2016px)}to{transform:translateY(0)}}
+.rs-in .cvc{animation:cvup 80s linear infinite}
+.rs-in .cvc.dn{animation-name:cvdn}
+.rs-in .hm.then .pill{background:rgba(255,255,255,.18)}
+.rs-in .hm.then .circle{background:rgba(255,255,255,.12);border:2px solid rgba(255,255,255,.3)}
+.rs-in .hm.then h3{color:#D9C9C4}
+.rs-in /* scoreboard */
+table.sb{border-collapse:collapse;width:100%;font-size:26px}
+.rs-in table.sb th{text-align:left;font-size:22px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);padding:0 20px 14px}
+.rs-in table.sb td{padding:13px 18px;border-top:1px solid rgba(20,10,12,.12);vertical-align:top;line-height:1.3}
+.rs-in table.sb td.w{font-weight:800;width:300px}
+.rs-in table.sb td.e{color:var(--red);font-weight:700;width:330px}
+.rs-in table.sb td span{font-size:22px;font-weight:400;color:var(--muted)}
+.rs-in /* outcome highlights + platform chips */
+.hl{color:var(--red)}
+.rs-in .pills{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.rs-in .plat{display:inline-block;border:2px solid rgba(255,255,255,.75);color:#fff;border-radius:99px;padding:5px 14px;font-size:20px;font-weight:700;letter-spacing:.04em;line-height:1.2}
+.rs-in table.j3{font-size:24px}
+.rs-in table.j3 td{padding:14px 24px 14px 0;border-top:1px solid rgba(20,10,12,.12)}
+.rs-in table.j3 td.jd1{width:420px}
+.rs-in table.j3 td.out{width:520px;color:var(--red);font-weight:700}
+.rs-in .exs{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.rs-in .exc{background:#fff;border-radius:16px;padding:16px 18px;display:flex;flex-direction:column;gap:4px;border:1px solid rgba(20,10,12,.08)}
+.rs-in .exc p{margin:0}
+.rs-in .exb{font-size:18px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.rs-in .exn{font-size:24px;font-weight:800;color:var(--ink);line-height:1.15}
+.rs-in .exd{font-size:18px;color:var(--muted);line-height:1.3}
+.rs-in .plat{display:inline-flex;align-items:center;gap:8px}
+.rs-in .plat svg{width:20px;height:20px;flex:none}
+.rs-in .stage{display:inline-flex;align-items:center;gap:8px;border-radius:99px;padding:6px 16px 6px 12px;font-size:20px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;line-height:1.2;color:#140a0c}
+.rs-in .stage::before{content:"";width:0;height:0;border-left:8px solid transparent;border-right:8px solid transparent;border-top:11px solid currentColor}
+.rs-in .stage{background:#fff!important;color:#140a0c;box-shadow:0 6px 18px rgba(0,0,0,.28);padding:7px 18px 7px 14px}
+.rs-in .stage::before{border-top-color:#E72237}
+.rs-in .hm .src span{display:none}
+.rs-in h2.cmph{font-family:'Noto Serif Display','Noto Serif Display',Georgia,serif;font-stretch:62.5%;font-weight:600;letter-spacing:-1px;line-height:1.04}
+.rs-in h2,.rs-in h2.cmph{font-family:'Noto Serif Display',Georgia,serif;font-stretch:normal;font-weight:600;letter-spacing:-.5px}
+.rs-in .irows{display:flex;flex-direction:column;gap:14px;margin:6px 0 4px}
+.rs-in .irow{display:flex;align-items:center;gap:16px}
+.rs-in .irow p{margin:0;font-size:28px;line-height:1.25}
+.rs-in .ico{flex:none;width:56px;height:56px;border-radius:50%;background:var(--red);color:#fff;display:flex;align-items:center;justify-content:center}
+.rs-in .ico svg{width:28px;height:28px}
+.rs-in .era .now .ico{background:#fff;color:var(--red)}
+.rs-in .rows{display:flex;flex-direction:column;gap:12px}
+.rs-in .rw{display:grid;align-items:center;gap:28px;background:rgba(255,255,255,.62);border-radius:18px;padding:16px 24px}
+.rs-in .rh{display:grid;gap:28px;padding:0 24px}
+.rs-in .sr{grid-template-columns:400px 1fr 520px}
+.rs-in .pr{grid-template-columns:1fr 420px}
+.rs-in .tg{display:inline-block;background:var(--ink);color:#F5F0E8;font-size:22px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;padding:5px 12px;line-height:1.2}
+.rs-in .tg.r{background:var(--red);color:#fff}
+.rs-in .tg.o{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 2px var(--ink)}
+.rs-in .tg.w{background:#fff;color:var(--ink)}
+.rs-in .rw .t{margin:0;font-size:24px;line-height:1.32}
+.rs-in .rw .t b{font-weight:700}
+.rs-in .pr .t{margin-top:10px}
+.rs-in .pr .t b{display:block;font-size:27px}
+.rs-in .jdq{margin:0;font-size:24px;line-height:1.3;color:var(--muted);font-style:italic}
+.rs-in .ocs{display:flex;gap:12px}
+.rs-in .ocd{flex:1;background:#fff;border-radius:12px;padding:12px 18px;display:flex;flex-direction:column;gap:4px;border:1px solid rgba(20,10,12,.08)}
+.rs-in .ocd b{font-size:40px;line-height:1;color:var(--red);font-weight:800;letter-spacing:-1px}
+.rs-in .ocd span{font-size:22px;color:var(--muted);line-height:1.2}
+.rs-in .ocd.k{background:var(--ink);border-color:var(--ink)}
+.rs-in .ocd.k b{color:#fff}
+.rs-in .ocd.k span{color:#D9C9C4}
+.rs-in .ocd.o{background:transparent;border:2px solid var(--ink)}
+.rs-in .ocd.o b{color:var(--ink)}
+.rs-in .mb{background:#fff;border-radius:24px;padding:28px 40px;display:flex;flex-direction:column;gap:8px;border:1px solid var(--line)}
+.rs-in .mb .k{align-self:flex-start;background:var(--ink);color:#F5F0E8;font-size:22px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;padding:5px 12px;margin:0}
+.rs-in .mb h3{margin:0;font-size:44px;font-weight:800;letter-spacing:-1px;line-height:1.05}
+.rs-in .mb p{margin:0;font-size:24px;color:var(--muted)}
+.rs-in .sb2{border-radius:24px;padding:32px 36px;display:flex;flex-direction:column;gap:14px;color:#fff}
+.rs-in .sb2 h3{margin:0;font-size:46px;font-weight:800;letter-spacing:-1px;line-height:1.03}
+.rs-in .sb2 p{margin:0;font-size:24px;line-height:1.3;opacity:.88}
+.rs-in .sb2 .tg:not(.r){background:rgba(255,255,255,.18);color:#fff}
+.rs-in .rw{padding:12px 22px}
+.rs-in .rows{gap:10px}
+.rs-in .ocd{padding:8px 16px;gap:2px}
+.rs-in .ocd b{font-size:36px}
+.rs-in .sr .t{font-size:23px;line-height:1.28}
+.rs-in .sr{grid-template-columns:330px 1fr 480px}
+.rs-in .sr .ocd b{font-size:32px}
+.rs-in .bico{width:112px;height:112px;border-radius:50%;background:var(--red);color:#fff;display:flex;align-items:center;justify-content:center;margin-bottom:12px}
+.rs-in .bico svg{width:56px;height:56px}
+.rs-in .era .now .bico{background:#fff;color:var(--red)}
+.rs-in .rh .tg{background:none!important;color:var(--ink);padding:0;box-shadow:none}
+.rs-in .rh .tg.r{color:var(--red)}
+.rs-in .ocd{background:var(--red);border-color:var(--red)}
+.rs-in .ocd b{color:#fff}
+.rs-in .ocd span{color:rgba(255,255,255,.88)}
+.rs-in .ocd.o{background:transparent;border:2px solid var(--red)}
+.rs-in .ocd.o b{color:var(--ink)}
+.rs-in .ocd.o span{color:var(--muted)}
+.rs-in .nj{margin:0;font-size:24px;font-weight:700;color:var(--red)}
+.rs-in .wfw{position:relative;display:flex;align-items:flex-end;gap:20px;height:640px;padding-top:0;border-bottom:2px solid var(--ink)}
+.rs-in .wft{position:absolute;left:0;right:0;bottom:560px;border-top:2px dashed var(--red)}
+.rs-in .wft span{position:absolute;right:0;top:-34px;font-size:22px;font-weight:700;color:var(--red);letter-spacing:.04em;text-transform:uppercase}
+.rs-in .wf{flex:1;display:flex;flex-direction:column;justify-content:flex-end;position:relative;height:100%}
+.rs-in .wfv{display:flex;flex-direction:column;justify-content:flex-start}
+.rs-in .wfb{border-radius:10px 10px 0 0;display:flex;align-items:flex-start;justify-content:center;padding-top:10px}
+.rs-in .wfb b{font-size:28px;font-weight:800;color:#fff;white-space:nowrap}
+.rs-in .wfb.now{background:var(--ink)}
+.rs-in .wfb.up{background:var(--red)}
+.rs-in .wfb.tot{background:var(--ink);box-shadow:inset 0 0 0 4px var(--red)}
+.rs-in .wfl{position:absolute;bottom:-76px;left:0;right:0;margin:0;font-size:24px;font-weight:700;text-align:center}
+.rs-in .wfn{position:absolute;bottom:-106px;left:0;right:0;margin:0;font-size:20px;color:var(--muted);text-align:center;line-height:1.2}
+.rs-in .wbbig{margin:6px 0 0;font-size:96px;font-weight:900;line-height:1;color:var(--red);letter-spacing:-2px}
+.rs-in .wbl{margin:0 0 18px;font-size:26px;color:var(--muted)}
+.rs-in .fbr{display:grid;grid-template-columns:200px 1fr 90px;align-items:center;gap:16px;margin-top:12px}
+.rs-in .fbr p{margin:0;font-size:24px}
+.rs-in .fbr b{font-size:30px;font-weight:800;text-align:right}
+.rs-in .fbt{height:40px;background:rgba(20,10,12,.06);border-radius:8px;overflow:hidden}
+.rs-in .fbf{height:100%;background:var(--red);border-radius:8px}
+.rs-in .fbf.g{background:var(--ink)}
+.rs-in .wfw{height:auto;border-bottom:none;align-items:stretch;padding-top:40px}
+.rs-in .wft{bottom:auto;top:40px}
+.rs-in .wf{height:auto}
+.rs-in .wfa{height:440px;display:flex;flex-direction:column;justify-content:flex-end;border-bottom:2px solid var(--ink)}
+.rs-in .wfl{position:static;margin:12px 0 0}
+.rs-in .wfn{position:static;margin:4px 0 0}
+.rs-in .wfw{align-items:flex-start}
+.rs-in .wfa{height:380px}
+.rs-in .card .wbbig{margin:6px 0 0;font-size:96px;font-weight:900;line-height:1;color:var(--red);letter-spacing:-2px}
+.rs-in .card .wbl{margin:0 0 12px;font-size:26px;color:var(--muted)}
+.rs-in .wk{display:grid;grid-template-columns:1fr 150px 140px;align-items:center;padding:8px 0;border-bottom:1px solid rgba(20,10,12,.08)}
+.rs-in .wk span{font-size:22px;color:var(--muted)}
+.rs-in .wk b{font-size:26px;font-weight:800;text-align:right}
+.rs-in .wk b.r{color:var(--red)}
+.rs-in .wk:first-of-type b{font-size:18px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
+.rs-in .fbr{grid-template-columns:140px 1fr 70px}
+.rs-in table.ct{width:100%;border-collapse:collapse;background:rgba(255,255,255,.7);border-radius:16px;overflow:hidden}
+.rs-in table.ct th{font-size:18px;text-transform:uppercase;letter-spacing:.04em;color:var(--muted);text-align:left;padding:12px 16px;font-weight:700}
+.rs-in table.ct td{font-size:22px;padding:9px 16px;border-top:1px solid rgba(20,10,12,.07)}
+.rs-in table.ct td:nth-child(n+2),.rs-in table.ct th:nth-child(n+2){text-align:right}
+.rs-in table.ct td b{color:var(--red)}
+.rs-in table.ct tr.live td{color:var(--muted)}
+.rs-in table.ct tr.live td b{color:var(--ink)}
+.rs-in .stp{display:flex;justify-content:space-between;align-items:center;gap:20px;background:#fff;border-radius:16px;padding:14px 22px}
+.rs-in .stp .k{margin:0 0 4px}
+.rs-in .stp h3{margin:0;font-size:26px}
+.rs-in .stp p{margin:2px 0 0;font-size:20px;color:var(--muted)}
+.rs-in .stp .sa{margin:0;font-size:36px;font-weight:900;color:var(--red);text-align:right;line-height:1;white-space:nowrap}
+.rs-in .stp .sa span{display:block;font-size:18px;font-weight:600;color:var(--muted);margin-top:4px}
+.rs-in .stp.now .sa{color:var(--ink)}
+.rs-in .stp.tot{background:var(--ink)}
+.rs-in .stp.tot h3{color:#fff}
+.rs-in .stp.tot p{color:#D9C9C4}
+.rs-in .stp.tot .sa{color:#fff}
+.rs-in .stp.tot .sa span{color:#D9C9C4}
+.rs-in .two .col h3{font-size:60px;line-height:1.08}
+.rs-in table.ct2 td{font-size:24px;padding:22px 14px;white-space:nowrap}
+.rs-in table.ct2 td:first-child{white-space:normal}
+.rs-in table.ct2 th{padding:16px}
+.rs-in /* section tracker */
+.trk{position:absolute;right:72px;top:38px;display:flex;gap:22px;z-index:5;font-family:'Inter Tight',Arial,sans-serif;font-size:20px;font-weight:700;line-height:1;letter-spacing:.12em;color:#fff}
+.rs-in .trk span{opacity:.45}
+.rs-in .trk span.on{opacity:1;background:#fff;color:#140A0C;padding:4px 10px;margin:-4px -10px}
+.rs-in /* header: label left,.rs-in tracker right,.rs-in rule across */
+section.hm{padding-top:112px}
+.rs-in .hm .grid{height:896px}
+.rs-in .hm .txt{align-self:start;padding-top:20px}
+.rs-in .trk::before{content:"";position:absolute;right:0;top:34px;width:1776px;border-top:2px solid currentColor;opacity:.55}
+.rs-in section[id^="dv-"] .trk{display:none}
+.rs-in /* translucent outcome cards */
+.ocg{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:6px}
+.rs-in .ocg>div{background:rgba(255,255,255,.09);border:1px solid rgba(255,255,255,.2);backdrop-filter:blur(12px);border-radius:18px;padding:18px 16px;display:flex;flex-direction:column;gap:10px;min-height:236px;box-sizing:border-box}
+.rs-in .ocg b{font-size:21px;font-weight:700;line-height:1.15;color:#fff}
+.rs-in .ocg .on{font-size:54px;font-weight:900;line-height:1;letter-spacing:-1.5px;margin-top:auto}
+.rs-in .ocg p{font-size:19px!important;line-height:1.3;color:rgba(255,255,255,.78);margin:0}
+.rs-in .ocg .k1{color:#3FD1B6}
+.rs-in .ocg .k2{color:#FFA94D}
+.rs-in .ocg .k3{color:#FF5468}
+.rs-in .ocg .k4{color:#6EA8FF}
+.rs-in /* simple numbers slide */
+section.nb{padding:128px 128px 80px;gap:26px}
+.rs-in .nb .pill{position:absolute;left:72px;top:38px;margin:0;font-size:20px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;line-height:1;color:var(--ink);background:none}
+.rs-in .nb h2{font-size:84px}
+.rs-in .nbg{display:grid;grid-template-columns:620px 1fr;gap:110px;align-items:start;margin-top:30px}
+.rs-in .nbh{display:block;font-family:'Inter Tight',Arial,sans-serif;font-weight:900;font-size:230px;line-height:.9;letter-spacing:-8px;color:var(--red)}
+.rs-in .nbl{font-size:30px;line-height:1.35;color:var(--muted);margin-top:18px}
+.rs-in .nbnote{background:#F3F1F1;border-radius:16px;padding:22px 28px;font-size:24px;font-weight:600;line-height:1.35;margin-top:40px}
+.rs-in .nbr{display:flex;flex-direction:column;gap:10px}
+.rs-in .nbk{font-size:20px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin:18px 0 0}
+.rs-in .nbk:first-child{margin-top:0}
+.rs-in .nbrow{display:flex;justify-content:space-between;align-items:baseline;font-size:24px;font-weight:600;color:var(--muted);margin:0}
+.rs-in .nbrow b{font-size:28px;font-weight:900;color:var(--ink)}
+.rs-in .nbbar{height:30px;border-radius:8px;background:#F8C6CC;min-width:14px}
+.rs-in .nbbar.mo{background:#6E5A5E}
+.rs-in .nbbar.me{background:var(--red)}
+.rs-in .nb .src{left:128px;bottom:40px;font-size:20px}
+.rs-in .nb .trk,.rs-in .peach .trk{color:var(--ink)}
+.rs-in .nb .trk span.on,.rs-in .peach .trk span.on{background:var(--ink);color:#fff}
+.rs-in #dv-paid,.rs-in #dv-content{color:#FFF1E8}
+.rs-in .dvk,.rs-in .dvst{color:#FFF1E8!important}
+.rs-in .dvgrid{gap:24px 24px!important;grid-template-columns:repeat(2,470px)!important}
+.rs-in .dvgrid > div{background:#FFF1E8;border-radius:22px;padding:22px 26px;box-shadow:0 18px 40px rgba(0,0,0,.35)}
+.rs-in .dvimg{filter:drop-shadow(0 40px 60px rgba(0,0,0,.45))}
+.rs-in #dv-paid .trk,.rs-in #dv-content .trk{display:none!important}
+.rs-in #dv-paid{background:radial-gradient(42% 70% at 86% 45%,rgba(231,34,55,.85) 0%,rgba(163,2,98,.55) 40%,rgba(20,10,12,0) 78%),radial-gradient(30% 45% at 98% 98%,rgba(255,157,62,.45),rgba(20,10,12,0) 70%),#140A0C!important}
+.rs-in #dv-content{background:radial-gradient(42% 70% at 86% 45%,rgba(255,122,138,.8) 0%,rgba(255,157,62,.5) 40%,rgba(20,10,12,0) 78%),radial-gradient(30% 45% at 98% 98%,rgba(163,2,98,.5),rgba(20,10,12,0) 70%),#140A0C!important}
+
 a[style*="border-radius:99px"],a[style*="border-radius: 99px"]{display:inline-block;transition:transform .2s ease,box-shadow .2s ease,background-color .2s ease}
 a[style*="border-radius:99px"]:hover,a[style*="border-radius: 99px"]:hover{transform:scale(1.06)}
 a[style*="background:#140A0C"]:hover,a[style*="background: rgb(20, 10, 12)"]:hover,a[style*="background-color:#140A0C"]:hover,a[style*="background-color: rgb(20, 10, 12)"]:hover,a[style*="background:#A30262"]:hover,a[style*="background: rgb(163, 2, 98)"]:hover{color:#fff}
@@ -60,6 +438,9 @@ div[style*="position:absolute;left:50%;top:12px"]{left:20px!important}
 h3 br{display:none}
 div[style*="grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;max-width"]{grid-template-columns:repeat(3,minmax(0,1fr))!important}
 }
+@font-face{font-family:'Noto Serif Display XC';src:url(/b/6672e8b30d53e4b4c44c91b057d8ef6e.ttf) format('truetype');font-display:swap}
+.rs-in [data-h1],.rs-in .dvst{font-stretch:62.5%!important}
+.rs-in h2,.rs-in h2.cmph{font-family:'Noto Serif Display XC','Noto Serif Display',Georgia,serif!important;font-stretch:62.5%!important}
 </style>
 </helmet>
 <div style="min-height:100vh;width:100%;overflow-x:clip">
@@ -77,21 +458,127 @@ div[style*="grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;max-width"]{g
 <section style="max-width:1280px;margin:0 auto;padding:56px 32px 32px">
 <a href="Main.dc.html#work" onClick="{{ goWork }}" style="font-weight:700;font-size:15px">← All work</a>
 <h1 style="margin:20px 0 10px;font-size:56px;line-height:1.08;font-weight:800;letter-spacing:-1.5px">Paid Ads & Campaigns</h1>
-<p style="margin:0;font-size:18px;line-height:1.55;max-width:640px">Always-on ads, and campaigns that tie ads, creators, content and the site together.</p>
+<p style="margin:0;font-size:18px;line-height:1.55;max-width:640px">Always-on ads, and campaigns that tie ads, creators, content and the site together.</p><div class="rs-toc"><a href="#sl-pf-sales">Everyday Tech & Glow More</a><a href="#sl-pf-google">Google, end to end</a><a href="#sl-pf-ada">Women’s Fashion</a><a href="#sl-pf-creators">Creator ads</a><a href="#sl-cm-bf">Black Friday creator videos</a><a href="#sl-cm-marriott">Marriott Valentine’s giveaway</a><a href="#sl-pf-sellers">11:11 for Sellers</a><a href="#sl-cm-web">TV collection on mo.lk</a><a href="#sl-pf-xmas">Merry Market</a><a href="#sl-pf-covers1">Always-on catalog covers</a><a href="#sl-pf-covers2">Always-on catalog covers</a></div>
 </section>
 <section style="max-width:1280px;margin:0 auto;padding:16px 32px 64px;display:flex;flex-direction:column;gap:40px">
-<img src="m/549.jpg" alt="Paid Ads & Campaigns, slide 1" style="width:100%;aspect-ratio:16/9;object-fit:cover;display:block;border:2px solid #140A0C;border-radius:16px;box-shadow:6px 6px 0 #140A0C;box-sizing:border-box">
-<div style="position:relative"><img src="m/550.jpg" alt="Paid Ads & Campaigns, slide 2" style="width:100%;aspect-ratio:16/9;object-fit:cover;display:block;border:2px solid #140A0C;border-radius:16px;box-shadow:6px 6px 0 #140A0C;box-sizing:border-box"><video data-auto="1" muted src="/b/ab00b7fd4936e6c33b05a06e0ef79b8d.mp4" poster="/b/21f074f5cab8cd5e9f314abfa5690f93.jpg" playsinline preload="none" style="position:absolute;left:44.69%;top:10.37%;width:19.38%;height:76.94%;object-fit:cover;border-radius:8px;background:#000"></video><video data-auto="1" muted src="/b/7e7573ba377aec777b9af52e9c9cea57.mp4" poster="/b/321229a0980a5f8357b44329c46e70cf.jpg" playsinline preload="none" style="position:absolute;left:66.98%;top:10.37%;width:19.38%;height:76.94%;object-fit:cover;border-radius:8px;background:#000"></video></div>
-<img src="m/551.jpg" alt="Paid Ads & Campaigns, slide 3" style="width:100%;aspect-ratio:16/9;object-fit:cover;display:block;border:2px solid #140A0C;border-radius:16px;box-shadow:6px 6px 0 #140A0C;box-sizing:border-box">
-<div style="position:relative"><img src="m/552.jpg" alt="Paid Ads & Campaigns, slide 4" style="width:100%;aspect-ratio:16/9;object-fit:cover;display:block;border:2px solid #140A0C;border-radius:16px;box-shadow:6px 6px 0 #140A0C;box-sizing:border-box"><video src="/b/b8f92bd7c632edf323bc22c6714d135e.mp4" poster="/b/126a7df4ef0fbffca192ab746d840b60.jpg" playsinline preload="none" style="position:absolute;left:39.38%;top:50.15%;width:11.98%;height:37.87%;object-fit:cover;border-radius:8px;background:#000"></video><video src="/b/7de3a1bcf7c76c7993a733c401ff50f7.mp4" poster="/b/f9ee1fa2aa8c8a5f032a3f747fe870e5.jpg" playsinline preload="none" style="position:absolute;left:52.08%;top:50.15%;width:11.98%;height:37.87%;object-fit:cover;border-radius:8px;background:#000"></video><video src="/b/2d15e42dc6b9f574679a1f26ab6533c5.mp4" poster="/b/6566b0ea0aef8e46cda2086156acb553.jpg" playsinline preload="none" style="position:absolute;left:66.98%;top:50.15%;width:11.98%;height:37.87%;object-fit:cover;border-radius:8px;background:#000"></video><video src="/b/4e4c0bf303044852315f9f5c99e66c15.mp4" poster="/b/40f662165331301e00d4bded1ef54c55.jpg" playsinline preload="none" style="position:absolute;left:79.69%;top:50.15%;width:11.98%;height:37.87%;object-fit:cover;border-radius:8px;background:#000"></video></div>
-<div style="position:relative"><img src="m/553.jpg" alt="Paid Ads & Campaigns, slide 5" style="width:100%;aspect-ratio:16/9;object-fit:cover;display:block;border:2px solid #140A0C;border-radius:16px;box-shadow:6px 6px 0 #140A0C;box-sizing:border-box"><video src="/b/7e50d7878079fc3f698a5a167200b919.mp4" poster="/b/6a3860391f53952d96afe8671d3640f1.jpg" playsinline preload="none" style="position:absolute;left:37.50%;top:10.37%;width:10.21%;height:32.22%;object-fit:cover;border-radius:8px;background:#000"></video><video src="/b/c56cd1bb075130fe70d5f308b4681610.mp4" poster="/b/3e023805d7e0169c57b3768c7ca0b22b.jpg" playsinline preload="none" style="position:absolute;left:48.96%;top:10.37%;width:10.21%;height:32.22%;object-fit:cover;border-radius:8px;background:#000"></video><video src="/b/21e523c3f11b0c5f850844f031bda2f5.mp4" poster="/b/a3f4716b051db85e4ade722232eae6d0.jpg" playsinline preload="none" style="position:absolute;left:60.42%;top:10.37%;width:10.21%;height:32.22%;object-fit:cover;border-radius:8px;background:#000"></video><video src="/b/fd7a6e6d491ddbed0efe2133cbda3472.mp4" poster="/b/239f5abf5b2cc3bd1f87ec85acd23771.jpg" playsinline preload="none" style="position:absolute;left:71.88%;top:10.37%;width:10.21%;height:32.22%;object-fit:cover;border-radius:8px;background:#000"></video><video src="/b/2ed3a7d7a29dc9f7de2702b6afdd9570.mp4" poster="/b/312a087bad85e8edd86338ce502d4ef2.jpg" playsinline preload="none" style="position:absolute;left:83.33%;top:10.37%;width:10.21%;height:32.22%;object-fit:cover;border-radius:8px;background:#000"></video><video src="/b/f38b34eeda6ccded3f53d37e5c1ff6f4.mp4" poster="/b/9f0c813c94a95bc90e4b49bbc50503e0.jpg" playsinline preload="none" style="position:absolute;left:37.50%;top:55.04%;width:10.21%;height:32.22%;object-fit:cover;border-radius:8px;background:#000"></video><video src="/b/357a0aeb7394e8ccadbacbdd011f25b4.mp4" poster="/b/950571da129f49e9f540cd6dcf4e88bc.jpg" playsinline preload="none" style="position:absolute;left:48.96%;top:55.04%;width:10.21%;height:32.22%;object-fit:cover;border-radius:8px;background:#000"></video><video src="/b/1a4fa1d3485e3b24e44611db913019e5.mp4" poster="/b/c4684b40133ea1b2f883a9d43f3b84bb.jpg" playsinline preload="none" style="position:absolute;left:60.42%;top:55.04%;width:10.21%;height:32.22%;object-fit:cover;border-radius:8px;background:#000"></video><video src="/b/22b8b599a419f52189259311978744c8.mp4" poster="/b/98888fde0a726425faff8d47a33a97b3.jpg" playsinline preload="none" style="position:absolute;left:71.88%;top:55.04%;width:10.21%;height:32.22%;object-fit:cover;border-radius:8px;background:#000"></video><video src="/b/bafd1aafb2ca54f307a3bd5fc52a359c.mp4" poster="/b/df8be9ab28ecc16c1e2d4924d1bb8e71.jpg" playsinline preload="none" style="position:absolute;left:83.33%;top:55.04%;width:10.21%;height:32.22%;object-fit:cover;border-radius:8px;background:#000"></video></div>
-<div style="position:relative"><img src="m/554.jpg" alt="Paid Ads & Campaigns, slide 6" style="width:100%;aspect-ratio:16/9;object-fit:cover;display:block;border:2px solid #140A0C;border-radius:16px;box-shadow:6px 6px 0 #140A0C;box-sizing:border-box"><video data-auto="1" muted src="/b/a741aaa940c9ed925e41fd6cbbf880b2.mp4" poster="/b/c305bfcb0a740a88cf32d8b30c1fe7ed.jpg" playsinline preload="none" style="position:absolute;left:44.48%;top:16.78%;width:19.79%;height:62.59%;object-fit:cover;border-radius:8px;background:#000"></video><video data-auto="1" muted src="/b/e817b19250a0c42d35c0ff87b38d758e.mp4" poster="/b/87838f20b8a94147abe9b30c7ead4531.jpg" playsinline preload="none" style="position:absolute;left:66.77%;top:16.78%;width:19.79%;height:62.59%;object-fit:cover;border-radius:8px;background:#000"></video></div>
-<div style="position:relative"><img src="m/555.jpg" alt="Paid Ads & Campaigns, slide 7" style="width:100%;aspect-ratio:16/9;object-fit:cover;display:block;border:2px solid #140A0C;border-radius:16px;box-shadow:6px 6px 0 #140A0C;box-sizing:border-box"><video data-auto="1" muted src="/b/b3f46197405621617bbe80ae7d1e7d36.mp4" poster="/b/bd3f0bbedfdb48fc340099e3a06da4a3.jpg" playsinline preload="none" style="position:absolute;left:36.51%;top:20.30%;width:17.60%;height:55.56%;object-fit:cover;border-radius:8px;background:#000"></video><video data-auto="1" muted src="/b/f979c814c5558fc1a7bfa5e6e8b5b1ee.mp4" poster="/b/35a4f6a0780ba2326eec94661004cc15.jpg" playsinline preload="none" style="position:absolute;left:76.93%;top:20.30%;width:17.60%;height:55.56%;object-fit:cover;border-radius:8px;background:#000"></video></div>
-<div style="position:relative"><img src="m/556.jpg" alt="Paid Ads & Campaigns, slide 8" style="width:100%;aspect-ratio:16/9;object-fit:cover;display:block;border:2px solid #140A0C;border-radius:16px;box-shadow:6px 6px 0 #140A0C;box-sizing:border-box"><video data-auto="1" muted src="/b/146d963bb719deacf722781b2941c72f.mp4" poster="/b/76b5abface9ba3bd5c76d7a50598238b.jpg" playsinline preload="none" style="position:absolute;left:57.19%;top:21.73%;width:16.67%;height:52.69%;object-fit:cover;border-radius:8px;background:#000"></video></div>
-<img src="m/557.jpg" alt="Paid Ads & Campaigns, slide 9" style="width:100%;aspect-ratio:16/9;object-fit:cover;display:block;border:2px solid #140A0C;border-radius:16px;box-shadow:6px 6px 0 #140A0C;box-sizing:border-box">
-<img src="m/558.jpg" alt="Paid Ads & Campaigns, slide 10" style="width:100%;aspect-ratio:16/9;object-fit:cover;display:block;border:2px solid #140A0C;border-radius:16px;box-shadow:6px 6px 0 #140A0C;box-sizing:border-box">
-<img src="m/559.jpg" alt="Paid Ads & Campaigns, slide 11" style="width:100%;aspect-ratio:16/9;object-fit:cover;display:block;border:2px solid #140A0C;border-radius:16px;box-shadow:6px 6px 0 #140A0C;box-sizing:border-box">
-<img src="m/560.jpg" alt="Paid Ads & Campaigns, slide 12" style="width:100%;aspect-ratio:16/9;object-fit:cover;display:block;border:2px solid #140A0C;border-radius:16px;box-shadow:6px 6px 0 #140A0C;box-sizing:border-box">
+<div id="sl-dv-paid" style="scroll-margin-top:100px"><div class="rs"><div class="rs-in"><section id="dv-paid" class="peach" style="justify-content:center">
+<img class="dvimg" src="/b/f161e791dfb739c1256d73a13e7c00a9.png" alt="" style="width:620px;height:620px;left:1220px;top:230px">
+<div class="trk"><span class="on">PAID</span><span>CONTENT</span><span>PRINT</span></div>
+<p class="dvk">01 · Summary report</p>
+<div data-h1 class="dvst" style="max-width:1050px">Paid ads &amp; Campaigns</div>
+<div class="dvgrid" style="display:grid;grid-template-columns:repeat(2,480px);gap:40px 48px;margin-top:40px"><div style="display:flex;flex-direction:column;gap:10px"><div style="display:flex;align-items:center;gap:14px"><img src="data:image/png;base64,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" alt="" style="width:46px;height:46px;object-fit:contain;flex:none"><p style="margin:0;padding:6px 14px;font-family:'Inter Tight', Arial, sans-serif;font-size:20px;font-weight:700;line-height:1.4;letter-spacing:1.3px;text-transform:uppercase;color:#f5f0e8;background:#140a0c">Return on ad spend</p></div><p style="margin:0;font-size:64px;font-weight:900;color:var(--red);line-height:1">0.2× → 3.8×</p><p style="margin:0;font-size:22px;color:var(--muted)">August to November, a team result</p></div><div style="display:flex;flex-direction:column;gap:10px"><div style="display:flex;align-items:center;gap:14px"><img src="data:image/png;base64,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" alt="" style="width:46px;height:46px;object-fit:contain;flex:none"><p style="margin:0;padding:6px 14px;font-family:'Inter Tight', Arial, sans-serif;font-size:20px;font-weight:700;line-height:1.4;letter-spacing:1.3px;text-transform:uppercase;color:#f5f0e8;background:#140a0c">Catalog ad orders</p></div><p style="margin:0;font-size:64px;font-weight:900;color:var(--red);line-height:1">≈ 240</p><p style="margin:0;font-size:22px;color:var(--muted)">In under 3 weeks, no promotion</p></div><div style="display:flex;flex-direction:column;gap:10px"><div style="display:flex;align-items:center;gap:14px"><img src="data:image/png;base64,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" alt="" style="width:46px;height:46px;object-fit:contain;flex:none"><p style="margin:0;padding:6px 14px;font-family:'Inter Tight', Arial, sans-serif;font-size:20px;font-weight:700;line-height:1.4;letter-spacing:1.3px;text-transform:uppercase;color:#f5f0e8;background:#140a0c">Paid app installs</p></div><p style="margin:0;font-size:64px;font-weight:900;color:var(--red);line-height:1">5.5×</p><p style="margin:0;font-size:22px;color:var(--muted)">Aug to Sep, with my Google creative</p></div><div style="display:flex;flex-direction:column;gap:10px"><div style="display:flex;align-items:center;gap:14px"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAMAAAADACAYAAABS3GwHAAAABmJLR0QA/wD/AP+gvaeTAAANSklEQVR4nO2de7BXVRXHv/deeYQQiIYgXOOROjqVBVMjMaUpRRpMhmON5pRRgj1Ge4xazZiW02umyXEqHOQVRRlaYQhkQlM2zOT4GhkNNARRUG6Fo6ACF7iX/ln3+mvfc36/89j7rH32/n5m1gy/H7979jp7re/ZZ5+9z94AIYQQQgghhBBCCCGEEEJCpc3hsccBmAPgIgBT5POJDssjb/ASgC4A2wGsB7AGwB5tp2JhIoCVAHoAHKN5YT0Afg1gknZyhM51AA55EHBasnUDuF47SUJkCIBfehBgWjZbKTEjlljiQVBp+ewux33AaLjOg2DSitkN2smjTdkrwEQAT7E5rS1HAJwF4BltR7RoL/n332Py15pBAG7RdkKTMi3AOAC7LYiI6HIMQCeAF7Qd0aBM8n6MyR8EbRLLKCmTwBda9IPocpG2A1qUEcAUi34QXaKNZRkBjLPoB9HlFG0HtCjTCe7lQEpQDAJwVNuJqinTAjD5wyLKePIpDoma47QdIMRgtMwwGA3gvwCeA/CKtlNJaM9jodm1QYq5NBTANQAelL5lo19HAWwCsEDZxwFoB4wWhgBmyVU+i4/bAbxfyc8BaAeMVn8BfEmu8Hn87AbwaQVfB6AdsCL2qlxFujzwxTerWgAXl3ht9giACyr2dwDaActquwF8HcCZxlOvk+W+8ikPfPTBqhTAGAD7S/rbBWBEhT4PQDtgrawHwE0ABrc4j3YAlwPY4oHPsQjgVks+31ShzwPQDlgzO1hgglfsQqhKACMBvGbJ512aA3jaAWtmV5U4r3YAl0YohKoE8GXLfp9dkd8D0A5Ymv3B0vnF1iJUJYAnLPv9yYr8HoB2wNJsquXzjEUIVQhgkozq2vT72gr8TkQ7YEm2w+H5hi6EqlqAoXKLucGS31dW5PcAtAOWZKsrOO9QhWAKoOhxduV4W3AqgDtkfKZoeR92EONMaAcsyVZUeP6hCcGWAI4BeD5nXY4AMB/AYznLOQRguMWY5kI7YEm2TKEeQnlqZFMADyfU0zwAYzPU5zkAlgM4kKGcdZZiWAjtgPkigD7qLgSbAvi8cax3yvdH5d5/Tobn9yOlVdjcpJyPW45hLrQD5psA+miXAD/uQX1oCGB/whSFhQm/2yZLM74lQ51OA7DIaBVe1J4erR0wXwXQR92EYEsAC43jDAewr8nvu2Wh3pkZWoVR0io8CeBmy/HKjXbAfBdAH+0ALgPwtAf1U4UA3m0cZ36Ov31aWoVWOwm1yeNUVbQDVhcB9DEIwLc93jnHhgD+kXDejxQ4zqGGVsFbtANWNwH08ZmE1/58MBsCMAel3mPBry3SKoyuMEaZ0A5YXQUAAD/zoK5sC+AVAMOMYyy26N+rMmj2rgrj1BTtgNVZACMBvOxBfdkUwG0J52hr2nOj3WozEFwXSId9AH6r7YRlFhufrwBwvINyltg8GAWgx33aDlhkkzyabMQcDLPBAwD+afOAFIAeVgOpzCLj8wxH9+pmOaWhAPTYp+2AJV4C8DvjuwUOytlr8WWnfigAPVRXNLDICnlu38coAJc4KGeZjBpbhQLQ4wxtByyx1Pj82YTHoWU5Zrvz2wcFoIfaixwW+ZsMVDXiovO7USbPWYcC0GGYvExTd8xO6Xmy77DrcqxBAehwg6yOVmf2JryC6qLz2wVgjYPjAhSAChcC+Ja2ExYwO6UnOXpBZYmsBeoECqBa5smjvLpvTJLUKf0cgCGWy+lN6GR7g/bclTrNBXqfdBi168fWXKANxm/bAPzLgU9rXQem7lci35kutzuztR2xjNkp/RCA0yooxyu0r1g+twDTAdzrQX24aAH2JPz29w782QWgw3Wg2ALYJdQrfiPLjE7pWHn32TaL5e05b9G+YvnUAtTxil+kBeiR9T0budGBL0cAjK8wfoXQDliS/aLiOpgB4H4PzrsqAfzJ+E07gJ0OfLE+6c0F2gFLsrsrOveQEj+PAC42fjPbkS+zKopjKbQDlmTmvBTbhJj4WQWQtBCVi9u+HXUZn9IOWJq5eBwXcuJnFcB3jP/vLLDFaRb7hoP4OUE7YGlmvptahhgSP4sAegC81fj/7zrw4TCAcRbj5xTtgKVZL4C5Jc8thKc6NgVgTkY7Trafte3DqpJxqxTtgDWzlwtulRTTFT+PAD5q/N9cRz6cXyIfK0c7YK3sQI7tc2JO/FYCeD5hRPbPDsrfprnlaRG0A5bVHpWdBN9s+D9YrmwbPfDRB0sTwI3G95MdrW/6Ncf5ah3tgOW1XpmxuEFEUWZfqhAtSQBJI7I/dFD2oYz7BHiFdsBodi1JAOaI7GB5Q8t22b+qMG//j1oMOBA1zOnIcwGcXEE5tUD7ikWza2YLkDQi+1cH5W7R7PyyBSBpLJZ+Ux9nADjXQTm3ixBUoABIGsuNzwscXKkPAlhp+Zi5oABIGl0N/x4iy53b5k4ZtFSDAiBZ+ISjx5Tqnd8yAlC7byNOaBZPFwtebQbwkIPj5qKMAFSbLmKVfTK1OYkzZaqIbW53cMzclBHAixb9ILo0i+UXHZT3mtz/q1NGADss+kF0SYvlMACfclDeSgD7HRw3N2UEsN6iH0SXdSnfXwbgBAfl2XxpSY1xHu96TstuvQAmpMT4IQflPVhxnjalTAuwp25v8JBEVsnbXSZny07vtlF/9GmTiTKVVfsqRitm3QDelhLbRQ7KS9pNvvZc70EgacXsmykxHS6dVNvlmbvJB8NKD4JJy2d3N5nb8wVHZb694rysjCEUQa3sNwCGNonnYw7K/HuF+ahCm+x91e1BgGnJ1i0LTzWb1XmOo7JdjCd4yanSgeIjUn+sF8BdTTq8jSx3UP7eFi1OkIyXe8m18taPi04VLdn2S52vk6kMac/5TUYBeN2BPz92nGuE5GYigBHGd9c6SP5eAKcrnSMhA+gAcA2ABxL+70kHAtiocI6EDGA4gPkAtkpizjP+/wOObscuVTpfEjHD5BZnOoCvykK/jX2wpBHZnzhI/i5ZS4gUwHVHMWZbmFLn0+QJ3gFL5Xy/4pwJCu0kCdlarZx9gnSInylRRm/Gx64kBe0kCdWeyBGDdgAzZQzhcM5yzA31SE60EyVUu8Wo5/fKTu+t1vwZKyP9z2Ysx9xQj+REO1FCtQuMel4l32+Tmb2tlj9pbBWOpJSRtKEeyYl2ooRqJxn1bG51dEgmy52boVU4RVqF54xj3OwwL6JBO1FCtMNGUre3mLO1FcBXMrwX3NHQKnQnbKhHCqCdLCFaj2xw18jBDH93AMAKGVdohYvl06NEO1lCtU6jnrfl/PutctszWikvokE7UUI1c4nz+woe56Dc8sxUyg8rcHHc+JhsfN5e8DhDZZ7PBgCPALgKwJss+FcpFEB8TDE+FxVAI9MA3FrHl15CFsAaeRGkLTCbIC8ZFcUUgK0lLn/EBZPtUvZe91TtE3DIpBL1Yi5J/g4Ldb0h4ekSKUnZoEzUPgGHTC5RL3uNYx0vE9eKHu+ehKnV5pMmUoCyArg30EB0yru+ZepmlHHMPQWO0SubZpu30R0xLIFSBWUFQEu3aUZdb8r59/tSJru1ae/6mJeQO8EkHfNRaJ6O8GZ5n+Ae4/vBAJYBuNqCf5VBAcRJ0Uehd8p2Sebvx8iA2pWW/KsMCiBO8g6GHZUV5S6XdYMamQHgcQAftOxj9GjfJ4dsfzHqenqT3/4HwPkpMZrfZClMUhLtJAnZdhp1PSbldw+njKcMBbC0RRmkJNpJErL1yIrejew0fvPzlCVNOjNunURKop0kodtpRn3Pkr7AswCuSInJeQD+nfH4pCTaCRK6fSRHLPqWvj+a4/i1gPM34sV8FJrGCFky/RLH/qhAAcSL+Sg0idMBrAZwVgX+qMBxgHhp1QLMkc5usMnvO2Xvcf8om3TEzgQA6xPqJ22FuA4APyg5Q7Q2fQCfKSsALs3xBp0J9fN6wh3AiQDut9TJrgUh3wJ1aDvgOcMAzG74PBXAo7JMIvGAslegdYG+D5CXTlmoNqmODssqcEtlRTibj1lrQaul7zSpTSWSRHzOrX5CvgUipCUUAIkaCoBEDQVAooYCIFFDAZCooQAI8ZSyAzGrZQsfko/xsvZoFANhPlM2ABwFLk6ZpRdrJYCQb4E4F6g4tUngkCl7BVrLVqAQnbKuahQtgM/zNWpTiSQRn3Orn5BvgQhpCQVAooYCIFFDAZCooQBI1FAAJGooAEI8hXOBdOBcIE/gXCA9OBcoADgXqDi1SeCQ4VwgHTgXyBNqU4kkEZ9zq5+Qb4EIaQkFQKKGAiBRQwGQqKEASNRQACRqKAASNSELYL0M6rR5bhNk0I4o4PNgRdmBsE4Auy354ppJAHZoO2EZn3Orn5BbgDpRi2QJkZAFcEdN5gJ1AvipthOx4vOVh3OB6o3PudVPyC0AIS2hAEjUUAAkaigAEjUUAIkaCoBEDQVAooYCIFFDAZCooQBI1FAAJGooABI1FACJGgqARA0FQKLGZwG8oO0AKUxdXkX1WgBXA+jSdoLkZo/EjhBCCCGEEEIIIYQQQgghRJX/AcJSNYcUBHGAAAAAAElFTkSuQmCC" alt="" style="width:46px;height:46px;object-fit:contain;flex:none"><p style="margin:0;padding:6px 14px;font-family:'Inter Tight', Arial, sans-serif;font-size:20px;font-weight:700;line-height:1.4;letter-spacing:1.3px;text-transform:uppercase;color:#f5f0e8;background:#140a0c">Cost per creator ad</p></div><p style="margin:0;font-size:64px;font-weight:900;color:var(--red);line-height:1">−68%</p><p style="margin:0;font-size:22px;color:var(--muted)">40 ads from 13 creator videos</p></div></div>
+</section>
+</div></div></div>
+<div id="sl-pf-sales" style="scroll-margin-top:100px"><div class="rs"><div class="rs-in"><section id="pf-sales" class="hm">
+<img class="bgimg" src="m/569.jpg" alt="" style="width:1920px;height:1080px;">
+<div class="scrim" style="background:rgba(0,0,0,0)"></div>
+<div class="trk"><span class="on">PAID</span><span>CONTENT</span><span>PRINT</span></div>
+<div class="grid">
+<div class="txt"><div class="pills"><p class="pill">Catalog ads · Oct–Nov 2026</p><span class="plat"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><g> <path d="M17.225,4.026c-1.968,0-3.506,1.482-4.899,3.365c-1.914-2.437-3.514-3.365-5.429-3.365C2.992,4.026,0,9.107,0,14.486 c0,3.366,1.628,5.489,4.356,5.489c1.963,0,3.375-0.925,5.885-5.313c0,0,1.046-1.848,1.766-3.12 c0.252,0.407,0.517,0.845,0.797,1.316l1.177,1.98c2.293,3.836,3.57,5.137,5.885,5.137c2.657,0,4.136-2.152,4.136-5.588 C24,8.755,20.941,4.026,17.225,4.026z M8.326,13.474c-2.035,3.19-2.739,3.905-3.872,3.905c-1.166,0-1.859-1.024-1.859-2.849 c0-3.905,1.947-7.897,4.268-7.897c1.257,0,2.307,0.726,3.916,3.029C9.252,12.004,8.326,13.474,8.326,13.474z M19.919,17.379 c-1.159,0-1.713-0.765-3.913-4.306l-1.407-2.347c-0.381-0.619-0.746-1.188-1.098-1.71c1.268-1.957,2.314-2.933,3.559-2.933 c2.585,0,4.653,3.806,4.653,8.48C21.712,16.345,21.129,17.379,19.919,17.379z"/> </g> </svg>Meta</span></div><h2><a class="rs-tl" href="CaseStudy.dc.html#same-format">Everyday Tech & Glow More</a></h2><p class="lead" style="font-weight:400">I tested lifestyle against product shots, found the balance that sells, and made it a format any category can reuse. No promotion, still MO’s top-selling ads by value.</p>
+<p class="cl">29 Oct–16 Nov 2026, under 3 weeks:</p><div class="circles"><div class="circle"><span class="n">≈ 240</span><span class="l">orders</span></div><div class="circle"><span class="n">0.5M+</span><span class="l">LKR in sales</span></div><div class="circle"><span class="n">#1</span><span class="l">by sales value</span></div></div></div>
+<div><div style="display:flex;gap:56px;justify-content:center;align-items:flex-end"><div class="lt"><video class="mock mock" data-auto="1" muted loop playsinline preload="none" src="/b/ab00b7fd4936e6c33b05a06e0ef79b8d.mp4" poster="/b/21f074f5cab8cd5e9f314abfa5690f93.jpg" aria-label="Everyday Tech catalog ad" style="width:372px;height:831px;"></video><p class="lab">Electronics &amp; Gadgets<span>Catalog ad · video</span></p></div><div class="lt"><video class="mock mock" data-auto="1" muted loop playsinline preload="none" src="/b/7e7573ba377aec777b9af52e9c9cea57.mp4" poster="/b/321229a0980a5f8357b44329c46e70cf.jpg" aria-label="Glow More catalog ad" style="width:372px;height:831px;"></video><p class="lab">Beauty<span>Catalog ad · video</span></p></div></div></div></div><p class="src" style="left:72px;bottom:28px;color:rgba(255,255,255,.7)">Source: MO’s Meta ad report, checked against Shopify orders, 29 Oct–16 Nov 2026.<span style="font-size:19px"> ≈ 240 = 476 Meta-reported purchases × 0.5, to match Facebook + Instagram orders in Shopify. Rs 0.5M+ = 143 × Rs 2,325 + 96 × Rs 1,724. Rank: highest sales value of all MO ads in the report.</span></p>
+</section>
+</div></div><div class="rs-row"><p>2 / 12 · Everyday Tech & Glow More</p><a class="rs-go" href="CaseStudy.dc.html#same-format">See it in Meta Catalog Ads →</a></div></div>
+<div id="sl-pf-google" style="scroll-margin-top:100px"><div class="rs"><div class="rs-in"><section id="pf-google" class="hm">
+<img class="bgimg" src="m/570.jpg" alt="" style="width:1920px;height:1080px;">
+<div class="scrim" style="background:rgba(0,0,0,0)"></div>
+<div class="trk"><span class="on">PAID</span><span>CONTENT</span><span>PRINT</span></div>
+<div class="grid">
+<div class="txt"><div class="pills"><p class="pill">Google Ads · May–Nov 2026</p><span class="plat"><svg viewBox="0 0 497.479 497.479" fill="currentColor" aria-hidden="true"><path d="m179.246 360.716c-13.058-48.734-63.067-77.617-111.813-64.555-78.373 21-91.981 126.853-22.018 167.248 69.802 40.299 154.945-23.895 133.831-102.693z"/><path d="m485.265 338.698-156.597-271.235c-12.192-21.119-31.88-36.225-55.435-42.537-78.369-21.003-143.087 63.867-102.692 133.831l156.598 271.235c25.221 43.685 81 58.654 124.711 33.417 43.595-25.171 58.585-81.116 33.415-124.711z"/><path d="m211.56 358.226 18.597-32.21-87.329-151.258c-7.004-12.131-11.699-24.97-14.235-38.007l-75.16 130.181c69.125-22.07 142.528 19.7 158.127 91.294z"/></svg>Google Ads</span></div><h2><a class="rs-tl" href="GoogleAds.dc.html">Google, end to end</a></h2><p class="lead">230+ ads since launch in May, across YouTube, Discover, Gmail and the web. I chose the angles.</p>
+<p class="cl">App installs, Aug vs Sep 2026:</p><div class="circles"><div class="circle"><span class="n">5.5×</span><span class="l">paid installs</span></div><div class="circle"><span class="n">−56%</span><span class="l">cost / install</span></div><div class="circle"><span class="n">230+</span><span class="l">ads, 4 networks</span></div></div></div>
+<div><div style="display:flex;gap:16px;justify-content:center"><div style="display:flex;flex-direction:column;gap:14px;align-items:center"><img class="mock" src="/b/5af6f91a2b2bfdba5990ad0520b1fe7e.png" alt="Performance Max ad in the YouTube home feed" style="width:212px;height:377px;"><p class="lab">YouTube<span>Landscape 1.91:1</span></p></div><div style="display:flex;flex-direction:column;gap:14px;align-items:center"><img class="mock" src="/b/09a6ed6ab27923d41bbc0b32feb4b070.png" alt="Performance Max ad in Discover, portrait" style="width:212px;height:377px;"><p class="lab">Discover<span>Portrait 4:5</span></p></div><div style="display:flex;flex-direction:column;gap:14px;align-items:center"><img class="mock" src="/b/72e357360a3a4c6d85c2f322fd8c7d9a.png" alt="Performance Max ad in Discover, square" style="width:212px;height:377px;"><p class="lab">Discover<span>Square 1:1</span></p></div><div style="display:flex;flex-direction:column;gap:14px;align-items:center"><img class="mock" src="/b/9303c768f534988d3c89d12b3dcc0577.png" alt="Women’s fashion lifestyle responsive display ad on a website" style="width:212px;height:377px;"><p class="lab">Responsive display<span>Lifestyle, shared with ADA</span></p></div><div style="display:flex;flex-direction:column;gap:14px;align-items:center"><img class="mock" src="/b/a4d95c1c0950675eeaffb641cc87f3d9.png" alt="Display ad on a news site" style="width:212px;height:377px;"><p class="lab">Display network<span>Square 1:1</span></p></div></div></div></div><p class="src" style="left:72px;bottom:28px;color:rgba(255,255,255,.7)">Source: MO internal reporting, Aug vs Sep 2026 (Meta app ads also ran).<span style="font-size:19px"> Paid installs 4,873 → 26,718 = 5.5×; cost per install LKR 89 → 39 (−56%). 230+ = 169 statics + 62 videos.</span></p>
+</section>
+</div></div><div class="rs-row"><p>3 / 12 · Google, end to end</p><a class="rs-go" href="GoogleAds.dc.html">See it in Google Ads →</a></div></div>
+<div id="sl-pf-ada" style="scroll-margin-top:100px"><div class="rs"><div class="rs-in"><section id="pf-ada" class="hm">
+<img class="bgimg" src="m/571.jpg" alt="" style="width:1920px;height:1080px;">
+<div class="scrim" style="background:rgba(0,0,0,0)"></div>
+<div class="trk"><span class="on">PAID</span><span>CONTENT</span><span>PRINT</span></div>
+<div class="grid">
+<div class="txt"><div class="pills"><p class="pill">ADA · Sep 2026</p><span class="plat"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><g> <path d="M17.225,4.026c-1.968,0-3.506,1.482-4.899,3.365c-1.914-2.437-3.514-3.365-5.429-3.365C2.992,4.026,0,9.107,0,14.486 c0,3.366,1.628,5.489,4.356,5.489c1.963,0,3.375-0.925,5.885-5.313c0,0,1.046-1.848,1.766-3.12 c0.252,0.407,0.517,0.845,0.797,1.316l1.177,1.98c2.293,3.836,3.57,5.137,5.885,5.137c2.657,0,4.136-2.152,4.136-5.588 C24,8.755,20.941,4.026,17.225,4.026z M8.326,13.474c-2.035,3.19-2.739,3.905-3.872,3.905c-1.166,0-1.859-1.024-1.859-2.849 c0-3.905,1.947-7.897,4.268-7.897c1.257,0,2.307,0.726,3.916,3.029C9.252,12.004,8.326,13.474,8.326,13.474z M19.919,17.379 c-1.159,0-1.713-0.765-3.913-4.306l-1.407-2.347c-0.381-0.619-0.746-1.188-1.098-1.71c1.268-1.957,2.314-2.933,3.559-2.933 c2.585,0,4.653,3.806,4.653,8.48C21.712,16.345,21.129,17.379,19.919,17.379z"/> </g> </svg>Meta</span></div><h2><a class="rs-tl" href="WomensFashion.dc.html">Women’s Fashion</a></h2><p class="lead">New sellers had stopped joining, so this thrift campaign went after sellers as well as buyers.</p>
+<p class="cl">September vs August, on the app:</p><div class="circles"><div class="circle"><span class="n">+47%</span><span class="l">thrift listings</span></div><div class="circle"><span class="n">~1.5×</span><span class="l">first-time buyers</span></div><div class="circle"><span class="n">+16%</span><span class="l">registrations</span></div></div></div>
+<div><div class="stages"><div class="stg"><div class="tiles" style="grid-template-columns:repeat(2,230px)"><img src="/b/87eaa92af7929d11966928d0ff046111.jpg" alt="Buyer feed ad, Galle" style="width:230px;height:409px;"><img src="/b/1b6ffccb69cc4ec49b832a6de15f6e3e.jpg" alt="Pop culture feed ad, girls night" style="width:230px;height:409px;"><video class="mock" muted loop playsinline preload="none" src="/b/b8f92bd7c632edf323bc22c6714d135e.mp4" poster="/b/126a7df4ef0fbffca192ab746d840b60.jpg" aria-label="Creator Reel, Thiruni buyer" style="width:230px;height:409px;"></video><video class="mock" muted loop playsinline preload="none" src="/b/7de3a1bcf7c76c7993a733c401ff50f7.mp4" poster="/b/f9ee1fa2aa8c8a5f032a3f747fe870e5.jpg" aria-label="Creator Reel, Smit Happens seller" style="width:230px;height:409px;"></video></div><p class="stlab">Awareness</p></div><div class="stg"><div class="tiles" style="grid-template-columns:repeat(2,230px)"><img src="/b/ea1074df4d6664f795462ed229ffe5a1.jpg" alt="Sell it on MO feed ad, bag" style="width:230px;height:409px;"><img src="/b/6df98b324769bb1087e91a57562441fa.jpg" alt="Out of repeats? feed ad" style="width:230px;height:409px;"><video class="mock" muted loop playsinline preload="none" src="/b/2d15e42dc6b9f574679a1f26ab6533c5.mp4" poster="/b/6566b0ea0aef8e46cda2086156acb553.jpg" aria-label="Creator Reel, Anugi buyer" style="width:230px;height:409px;"></video><video class="mock" muted loop playsinline preload="none" src="/b/4e4c0bf303044852315f9f5c99e66c15.mp4" poster="/b/40f662165331301e00d4bded1ef54c55.jpg" aria-label="Creator Reel, Jerusha buyer" style="width:230px;height:409px;"></video></div><p class="stlab">consideration</p></div></div></div></div><p class="src" style="left:72px;bottom:28px;color:rgba(255,255,255,.7)">Source: MO internal reporting, Aug vs Sep 2026 (app-wide).<span style="font-size:19px"> Thrift listings 243 → 356; first-time buyers 102 → 150; registrations 3,395 → 3,949. 57 assets across 3 funnel stages.</span></p>
+</section>
+</div></div><div class="rs-row"><p>4 / 12 · Women’s Fashion</p><a class="rs-go" href="WomensFashion.dc.html">See it in Women’s Fashion →</a></div></div>
+<div id="sl-pf-creators" style="scroll-margin-top:100px"><div class="rs"><div class="rs-in"><section id="pf-creators" class="hm">
+<img class="bgimg" src="m/572.jpg" alt="" style="width:1920px;height:1080px;">
+<div class="scrim" style="background:rgba(0,0,0,0)"></div>
+<div class="trk"><span class="on">PAID</span><span>CONTENT</span><span>PRINT</span></div>
+<div class="grid">
+<div class="txt"><div class="pills"><p class="pill">Creators · Sep–Nov 2026</p><span class="plat"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M22.465,9.866c-2.139,0-4.122-0.684-5.74-1.846v8.385c0,4.188-3.407,7.594-7.594,7.594c-1.618,0-3.119-0.51-4.352-1.376 c-1.958-1.375-3.242-3.649-3.242-6.218c0-4.188,3.407-7.595,7.595-7.595c0.348,0,0.688,0.029,1.023,0.074v0.977v3.235 c-0.324-0.101-0.666-0.16-1.023-0.16c-1.912,0-3.468,1.556-3.468,3.469c0,1.332,0.756,2.489,1.86,3.07 c0.481,0.253,1.028,0.398,1.609,0.398c1.868,0,3.392-1.486,3.462-3.338L12.598,0h4.126c0,0.358,0.035,0.707,0.097,1.047 c0.291,1.572,1.224,2.921,2.517,3.764c0.9,0.587,1.974,0.93,3.126,0.93V9.866z"/> </svg>TikTok</span><span class="plat"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><g> <path d="M17.225,4.026c-1.968,0-3.506,1.482-4.899,3.365c-1.914-2.437-3.514-3.365-5.429-3.365C2.992,4.026,0,9.107,0,14.486 c0,3.366,1.628,5.489,4.356,5.489c1.963,0,3.375-0.925,5.885-5.313c0,0,1.046-1.848,1.766-3.12 c0.252,0.407,0.517,0.845,0.797,1.316l1.177,1.98c2.293,3.836,3.57,5.137,5.885,5.137c2.657,0,4.136-2.152,4.136-5.588 C24,8.755,20.941,4.026,17.225,4.026z M8.326,13.474c-2.035,3.19-2.739,3.905-3.872,3.905c-1.166,0-1.859-1.024-1.859-2.849 c0-3.905,1.947-7.897,4.268-7.897c1.257,0,2.307,0.726,3.916,3.029C9.252,12.004,8.326,13.474,8.326,13.474z M19.919,17.379 c-1.159,0-1.713-0.765-3.913-4.306l-1.407-2.347c-0.381-0.619-0.746-1.188-1.098-1.71c1.268-1.957,2.314-2.933,3.559-2.933 c2.585,0,4.653,3.806,4.653,8.48C21.712,16.345,21.129,17.379,19.919,17.379z"/> </g> </svg>Meta</span></div><h2><a class="rs-tl" href="Influencer.dc.html#creator-ads">Creator ads</a></h2><p class="lead">Creator footage, re-cut for each step of the journey, made mainly for TikTok.</p>
+<p class="cl">From 13 paid creator videos:</p><div class="circles"><div class="circle"><span class="n">−68%</span><span class="l">cost per ad</span></div><div class="circle"><span class="n">40</span><span class="l">creatives from 13 videos</span></div><div class="circle"><span class="n">3</span><span class="l">funnel stages</span></div></div></div>
+<div><div style="display:grid;grid-template-columns:repeat(5,206px);gap:18px 14px;justify-content:center"><div class="lt"><video class="mock mock" muted loop playsinline preload="none" src="/b/7e50d7878079fc3f698a5a167200b919.mp4" poster="/b/6a3860391f53952d96afe8671d3640f1.jpg" aria-label="Creator ad, Bolinara" style="width:196px;height:348px;"></video><p class="lab">Bolinara<span>Buyer · Awareness</span></p></div><div class="lt"><video class="mock mock" muted loop playsinline preload="none" src="/b/c56cd1bb075130fe70d5f308b4681610.mp4" poster="/b/3e023805d7e0169c57b3768c7ca0b22b.jpg" aria-label="Creator ad, Debby" style="width:196px;height:348px;"></video><p class="lab">Debby<span>Buyer · Awareness</span></p></div><div class="lt"><video class="mock mock" muted loop playsinline preload="none" src="/b/21e523c3f11b0c5f850844f031bda2f5.mp4" poster="/b/a3f4716b051db85e4ade722232eae6d0.jpg" aria-label="Creator ad, Milsa" style="width:196px;height:348px;"></video><p class="lab">Milsa<span>Buyer · Consideration</span></p></div><div class="lt"><video class="mock mock" muted loop playsinline preload="none" src="/b/fd7a6e6d491ddbed0efe2133cbda3472.mp4" poster="/b/239f5abf5b2cc3bd1f87ec85acd23771.jpg" aria-label="Creator ad, Kesh" style="width:196px;height:348px;"></video><p class="lab">Kesh<span>Buyer · Awareness</span></p></div><div class="lt"><video class="mock mock" muted loop playsinline preload="none" src="/b/2ed3a7d7a29dc9f7de2702b6afdd9570.mp4" poster="/b/312a087bad85e8edd86338ce502d4ef2.jpg" aria-label="Creator ad, Jerusha" style="width:196px;height:348px;"></video><p class="lab">Jerusha<span>Buyer · Awareness</span></p></div><div class="lt"><video class="mock mock" muted loop playsinline preload="none" src="/b/f38b34eeda6ccded3f53d37e5c1ff6f4.mp4" poster="/b/9f0c813c94a95bc90e4b49bbc50503e0.jpg" aria-label="Creator ad, Eric & Mani" style="width:196px;height:348px;"></video><p class="lab">Eric &amp; Mani<span>Seller · Awareness</span></p></div><div class="lt"><video class="mock mock" muted loop playsinline preload="none" src="/b/357a0aeb7394e8ccadbacbdd011f25b4.mp4" poster="/b/950571da129f49e9f540cd6dcf4e88bc.jpg" aria-label="Creator ad, Rasithyapa" style="width:196px;height:348px;"></video><p class="lab">Rasithyapa<span>Seller · Awareness</span></p></div><div class="lt"><video class="mock mock" muted loop playsinline preload="none" src="/b/1a4fa1d3485e3b24e44611db913019e5.mp4" poster="/b/c4684b40133ea1b2f883a9d43f3b84bb.jpg" aria-label="Creator ad, Teapodu" style="width:196px;height:348px;"></video><p class="lab">Teapodu<span>Seller · Consideration</span></p></div><div class="lt"><video class="mock mock" muted loop playsinline preload="none" src="/b/22b8b599a419f52189259311978744c8.mp4" poster="/b/98888fde0a726425faff8d47a33a97b3.jpg" aria-label="Creator ad, Kaveesha" style="width:196px;height:348px;"></video><p class="lab">Kaveesha<span>Seller · Conversion</span></p></div><div class="lt"><video class="mock mock" muted loop playsinline preload="none" src="/b/bafd1aafb2ca54f307a3bd5fc52a359c.mp4" poster="/b/df8be9ab28ecc16c1e2d4924d1bb8e71.jpg" aria-label="Creator ad, Chenuri" style="width:196px;height:348px;"></video><p class="lab">Chenuri<span>Seller · Conversion</span></p></div></div></div></div><p class="src" style="left:72px;bottom:28px;color:rgba(255,255,255,.7)">Source: MO creator ad library, Sep–Nov 2026.<span style="font-size:19px"> 13 paid videos + 27 re-cut ads = 40 creatives; 13 fees ÷ 40 ads ≈ −68% per ad (equal fees assumed, editing time not counted).</span></p>
+</section>
+</div></div><div class="rs-row"><p>5 / 12 · Creator ads</p><a class="rs-go" href="Influencer.dc.html#creator-ads">See it in Influencer Content →</a></div></div>
+<div id="sl-cm-bf" style="scroll-margin-top:100px"><div class="rs"><div class="rs-in"><section id="cm-bf" class="hm">
+<img class="bgimg" src="m/569.jpg" alt="" style="width:1920px;height:1080px;">
+<div class="scrim" style="background:rgba(0,0,0,0)"></div>
+<div class="trk"><span class="on">PAID</span><span>CONTENT</span><span>PRINT</span></div>
+<div class="grid">
+<div class="txt"><div class="pills"><p class="pill">Black Friday · Nov 2026</p><span class="plat">Instagram</span><span class="plat">Facebook</span></div><h2><a class="rs-tl" href="Influencer.dc.html#black-friday">Black Friday creator videos</a></h2><p class="lead">Two creators, one brief: gadgets and beauty deals, live from 26 Nov.</p>
+<p class="cl">Results:</p><div class="circles"><div class="circle"><span class="n">140K</span><span class="l">views</span></div><div class="circle"><span class="n">+25%</span><span class="l">daily BF sales</span></div><div class="circle"><span class="n">2</span><span class="l">creators</span></div></div></div>
+<div style="display:flex;justify-content:center;align-items:center;height:100%"><div style="display:flex;gap:48px;justify-content:center;align-items:flex-end"><div class="lt"><video class="mock mock" data-auto="1" muted loop playsinline preload="none" src="/b/a741aaa940c9ed925e41fd6cbbf880b2.mp4" poster="/b/c305bfcb0a740a88cf32d8b30c1fe7ed.jpg" aria-label="Black Friday creator video, gadgets" style="width:380px;height:676px;object-fit:cover"></video><p class="lab">@hella.lifestyle<span>Gadgets · 75.9K views</span></p></div><div class="lt"><video class="mock mock" data-auto="1" muted loop playsinline preload="none" src="/b/e817b19250a0c42d35c0ff87b38d758e.mp4" poster="/b/87838f20b8a94147abe9b30c7ead4531.jpg" aria-label="Black Friday creator video, beauty deals" style="width:380px;height:676px;object-fit:cover"></video><p class="lab">@hudavlogs<span>Beauty deals · 64.1K views</span></p></div></div></div></div><p class="src" style="left:72px;bottom:28px;color:rgba(255,255,255,.7)">Public view counts on the collab Reels, checked 21 Dec 2026. MO November sales report: average daily GMV 26–30 Nov (videos live) vs 24–25 Nov, read from the daily chart.<span style="font-size:19px"> 140K = 75.9K + 64.1K.</span></p>
+</section>
+</div></div><div class="rs-row"><p>6 / 12 · Black Friday creator videos</p><a class="rs-go" href="Influencer.dc.html#black-friday">See it in Influencer Content →</a></div></div>
+<div id="sl-cm-marriott" style="scroll-margin-top:100px"><div class="rs"><div class="rs-in"><section id="cm-marriott" class="hm">
+<img class="bgimg" src="m/570.jpg" alt="" style="width:1920px;height:1080px;">
+<div class="scrim" style="background:rgba(0,0,0,0)"></div>
+<div class="trk"><span class="on">PAID</span><span>CONTENT</span><span>PRINT</span></div>
+<div class="grid">
+<div class="txt"><div class="pills"><p class="pill">Giveaway · Jan 2026</p><span class="plat">Instagram</span><span class="plat">Facebook</span><span class="plat">TikTok</span></div><h2 style="width:616px;box-sizing:border-box"><a class="rs-tl" href="Influencer.dc.html#marriott">Marriott Valentine’s giveaway</a></h2><p class="lead">A partnership giveaway for a Marriott night: an influencer video, a countdown Reel and the rules post.</p>
+<p class="cl">Results:</p><div class="circles"><div class="circle"><span class="n">536K</span><span class="l">video views</span></div><div class="circle"><span class="n">1.6%</span><span class="l">engaged · 1 in 63</span></div><div class="circle"><span class="n">90</span><span class="l">of 100 joined MO</span></div></div></div>
+<div><div style="display:flex;gap:28px;justify-content:center;align-items:flex-end"><div class="lt"><video class="mock mock" data-auto="1" muted loop playsinline preload="none" src="/b/b3f46197405621617bbe80ae7d1e7d36.mp4" poster="/b/bd3f0bbedfdb48fc340099e3a06da4a3.jpg" aria-label="Marriott giveaway influencer Reel" style="width:338px;height:600px;object-fit:cover"></video><p class="lab">Influencer video<span>522K TikTok + 13.7K IG views</span></p></div><div class="lt"><img class="mock" src="/b/af0e3ba76c42df473526ebbe86363a52.jpg" alt="MO x Marriott Valentine’s giveaway post on Instagram" style="width:382px;height:600px;object-fit:cover"><p class="lab">Giveaway post<span>Static · 420 comments</span></p></div><div class="lt"><video class="mock mock" data-auto="1" muted loop playsinline preload="none" src="/b/f979c814c5558fc1a7bfa5e6e8b5b1ee.mp4" poster="/b/35a4f6a0780ba2326eec94661004cc15.jpg" aria-label="Marriott giveaway countdown Reel, 16 days left" style="width:338px;height:600px;object-fit:cover"></video><p class="lab">Countdown Reel<span>894 IG views · 7.5% engaged</span></p></div></div></div></div><p class="src" style="left:72px;bottom:28px;color:rgba(255,255,255,.7)">MO giveaway tracker; public TikTok and Instagram counts, checked 21 Dec 2026. Engaged = (likes + comments + shares + saves) ÷ views.<span style="font-size:19px"> 536K = 522.4K TikTok + 13.7K IG. 1.6% = 8,457 ÷ 536.1K, about 1 in 63 (TikTok 7,931; IG 526). 90 of 100 entrants registered on MO. The post drew 420 comments. Countdown Reel: (41 + 20 + 6) ÷ 894 = 7.5%.</span></p>
+</section>
+</div></div><div class="rs-row"><p>7 / 12 · Marriott Valentine’s giveaway</p><a class="rs-go" href="Influencer.dc.html#marriott">See it in Influencer Content →</a></div></div>
+<div id="sl-pf-sellers" style="scroll-margin-top:100px"><div class="rs"><div class="rs-in"><section id="pf-sellers" class="hm">
+<img class="bgimg" src="m/573.jpg" alt="" style="width:1920px;height:1080px;">
+<div class="scrim" style="background:rgba(0,0,0,0)"></div>
+<div class="trk"><span class="on">PAID</span><span>CONTENT</span><span>PRINT</span></div>
+<div class="grid">
+<div class="txt"><div class="pills"><p class="pill">Seller campaign · Nov 2026</p><span class="plat"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><g> <path d="M17.225,4.026c-1.968,0-3.506,1.482-4.899,3.365c-1.914-2.437-3.514-3.365-5.429-3.365C2.992,4.026,0,9.107,0,14.486 c0,3.366,1.628,5.489,4.356,5.489c1.963,0,3.375-0.925,5.885-5.313c0,0,1.046-1.848,1.766-3.12 c0.252,0.407,0.517,0.845,0.797,1.316l1.177,1.98c2.293,3.836,3.57,5.137,5.885,5.137c2.657,0,4.136-2.152,4.136-5.588 C24,8.755,20.941,4.026,17.225,4.026z M8.326,13.474c-2.035,3.19-2.739,3.905-3.872,3.905c-1.166,0-1.859-1.024-1.859-2.849 c0-3.905,1.947-7.897,4.268-7.897c1.257,0,2.307,0.726,3.916,3.029C9.252,12.004,8.326,13.474,8.326,13.474z M19.919,17.379 c-1.159,0-1.713-0.765-3.913-4.306l-1.407-2.347c-0.381-0.619-0.746-1.188-1.098-1.71c1.268-1.957,2.314-2.933,3.559-2.933 c2.585,0,4.653,3.806,4.653,8.48C21.712,16.345,21.129,17.379,19.919,17.379z"/> </g> </svg>Meta</span></div><h2><a class="rs-tl" href="Sellers.dc.html">11:11 for Sellers</a></h2><p class="lead">A seller sign-up campaign around 50% off commissions.</p>
+<p class="cl">November 2026:</p><div class="circles"><div class="circle"><span class="n">9.5K+</span><span class="l">sign-up visits</span></div><div class="circle"><span class="n">15</span><span class="l">sign-ups, week 1</span></div><div class="circle"><span class="n">Top</span><span class="l">Meta rating</span></div></div></div>
+<div><div style="display:flex;gap:26px;justify-content:center"><div class="lt"><img class="mock" src="/b/d6c95dcaf44a68ab947e9cf2312e5cc5.jpg" alt="11:11 feed ad, Attention Businesses" style="width:320px;height:569px;"><p class="lab">Attention Businesses<span>Static · Instagram feed</span></p></div><div class="lt"><video class="mock mock" data-auto="1" muted loop playsinline preload="none" src="/b/146d963bb719deacf722781b2941c72f.mp4" poster="/b/76b5abface9ba3bd5c76d7a50598238b.jpg" aria-label="11:11 seller video Reel" style="width:320px;height:569px;"></video><p class="lab">Seller video<span>Reel · my reference and direction</span></p></div><div class="lt"><img class="mock" src="/b/d3ba790181e62f04839af3518fd4e8b2.jpg" alt="11:11 feed ad, Dear Sellers" style="width:320px;height:569px;"><p class="lab">Dear Sellers<span>Static · Instagram feed</span></p></div></div></div></div><p class="src" style="left:72px;bottom:28px;color:rgba(255,255,255,.7)">Source: MO’s Meta ad report, Oct–Nov 2026 (rates the seller reel high performing); sign-ups reported by MO marketing.<span style="font-size:19px"> 9,500+ = 6,253 + 1,643 + 1,605 landing page views across the set.</span></p>
+</section>
+</div></div><div class="rs-row"><p>8 / 12 · 11:11 for Sellers</p><a class="rs-go" href="Sellers.dc.html">See it in 11:11 for Sellers →</a></div></div>
+<div id="sl-cm-web" style="scroll-margin-top:100px"><div class="rs"><div class="rs-in"><section id="cm-web" class="hm">
+<img class="bgimg" src="m/571.jpg" alt="" style="width:1920px;height:1080px;">
+<div class="scrim" style="background:rgba(0,0,0,0)"></div>
+<div class="trk"><span class="on">PAID</span><span>CONTENT</span><span>PRINT</span></div>
+<div class="grid">
+<div class="txt"><div class="pills"><p class="pill">Website · Dec 2026</p><span class="plat">mo.lk</span></div><h2><a class="rs-tl" href="CaseStudy.dc.html#tv-collection">TV collection on mo.lk</a></h2><p class="lead">I led the TV collection on the site: the page, the banner and every product card.</p>
+<p class="cl">On mo.lk:</p><div class="circles"><div class="circle"><span class="n">22</span><span class="l">product cards</span></div><div class="circle"><span class="n">1</span><span class="l">card system</span></div><div class="circle"><span class="n">1</span><span class="l">collection page</span></div></div></div>
+<div><div style="display:grid;grid-template-columns:640px 1fr;gap:28px;align-items:center"><div class="lt" style="align-items:stretch"><div style="border-radius:14px;overflow:hidden;background:#fff;box-shadow:0 18px 40px rgba(0,0,0,.35)"><div style="height:28px;background:#EDE6E2;display:flex;align-items:center;gap:8px;padding:0 14px"><span style="width:11px;height:11px;border-radius:50%;background:#E8665F"></span><span style="width:11px;height:11px;border-radius:50%;background:#EDBB4A"></span><span style="width:11px;height:11px;border-radius:50%;background:#5FC25B"></span><span style="margin-left:12px;font-size:15px;color:#6E5A5E">mo.lk/collections/tv</span></div><img src="/b/43f4b144f1523da8289166859775ed32.jpg" alt="Live TV collection page on mo.lk" style="width:640px;height:560px;display:block;object-fit:cover;object-position:top"></div><p class="lab">Live on mo.lk<span>Page and banner</span></p></div><div class="lt"><div style="display:grid;grid-template-columns:repeat(2,170px);gap:14px"><img class="mock" src="/b/c8aa16e5c3f59e69c7a9b624d29db2ce.jpg" alt="TV product card" style="width:170px;height:170px"><img class="mock" src="/b/b9335588dd50e9098a291af15f679876.jpg" alt="TV product card" style="width:170px;height:170px"><img class="mock" src="/b/9eb04403ee6184fa2e570d17bc03ee3e.jpg" alt="TV product card" style="width:170px;height:170px"><img class="mock" src="/b/03440bb1775625d9fa27e8297ba3820f.jpg" alt="TV product card" style="width:170px;height:170px"><img class="mock" src="/b/cd72392ea250224936992112171ac509.jpg" alt="TV product card" style="width:170px;height:170px"><img class="mock" src="/b/0fb1975cd268b0fb843cedc02d92ca19.jpg" alt="TV product card" style="width:170px;height:170px"></div><p class="lab">Product cards<span>Price, discount, warranty, size</span></p></div></div></div></div><p class="src" style="left:72px;bottom:28px;color:rgba(255,255,255,.7)">mo.lk/collections/tv, December 2026.</p>
+</section>
+</div></div><div class="rs-row"><p>9 / 12 · TV collection on mo.lk</p><a class="rs-go" href="CaseStudy.dc.html#tv-collection">See it in Meta Catalog Ads →</a></div></div>
+<div id="sl-pf-xmas" style="scroll-margin-top:100px"><div class="rs"><div class="rs-in"><section id="pf-xmas" class="hm">
+<img class="bgimg" src="m/572.jpg" alt="" style="width:1920px;height:1080px;">
+<div class="scrim" style="background:rgba(0,0,0,0)"></div>
+<div class="trk"><span class="on">PAID</span><span>CONTENT</span><span>PRINT</span></div>
+<div class="grid">
+<div class="txt"><div class="pills"><p class="pill">Christmas · Dec 2026</p><span class="plat"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><g> <path d="M17.225,4.026c-1.968,0-3.506,1.482-4.899,3.365c-1.914-2.437-3.514-3.365-5.429-3.365C2.992,4.026,0,9.107,0,14.486 c0,3.366,1.628,5.489,4.356,5.489c1.963,0,3.375-0.925,5.885-5.313c0,0,1.046-1.848,1.766-3.12 c0.252,0.407,0.517,0.845,0.797,1.316l1.177,1.98c2.293,3.836,3.57,5.137,5.885,5.137c2.657,0,4.136-2.152,4.136-5.588 C24,8.755,20.941,4.026,17.225,4.026z M8.326,13.474c-2.035,3.19-2.739,3.905-3.872,3.905c-1.166,0-1.859-1.024-1.859-2.849 c0-3.905,1.947-7.897,4.268-7.897c1.257,0,2.307,0.726,3.916,3.029C9.252,12.004,8.326,13.474,8.326,13.474z M19.919,17.379 c-1.159,0-1.713-0.765-3.913-4.306l-1.407-2.347c-0.381-0.619-0.746-1.188-1.098-1.71c1.268-1.957,2.314-2.933,3.559-2.933 c2.585,0,4.653,3.806,4.653,8.48C21.712,16.345,21.129,17.379,19.919,17.379z"/> </g> </svg>Meta</span></div><h2><a class="rs-tl" href="CaseStudy.dc.html#merry-market">Merry Market</a></h2><p class="lead">Occasion-based catalog sets I planned from the data team’s category picks, plus the TV sale. Marketing approved them, and they share one look with social and the site.</p>
+<p class="cl">Live now:</p><div class="circles"><div class="circle"><span class="n">4</span><span class="l">ads live</span></div><div class="circle"><span class="n">1</span><span class="l">look, ads to site</span></div><div class="circle"><span class="n">Dec</span><span class="l">results after the season</span></div></div></div>
+<div style="display:flex;justify-content:center;align-items:center;height:100%"><div style="display:flex;gap:24px;justify-content:center;align-items:flex-end"><div class="lt"><img class="mock" src="/b/ebe9c69d7675114b3482e25e4e4090e3.jpg" alt="It’s a Bag Thing catalog ad on Facebook with product cards" style="width:240px;height:433px;object-fit:cover;object-position:top"><p class="lab">It’s a Bag Thing<span>Live on Facebook</span></p></div><div class="lt"><img class="mock" src="/b/ffbb33039a626aa43229b54b14221e99.jpg" alt="Glow-Mas catalog ad on Instagram with product cards" style="width:240px;height:433px;object-fit:cover;object-position:top"><p class="lab">Glow-Mas<span>Instagram ad</span></p></div><div class="lt"><img class="mock" src="/b/10832399f08ac1fab5162d621c97a5bc.jpg" alt="Wrapped in Fragrance catalog ad on Instagram with product cards" style="width:240px;height:433px;object-fit:cover;object-position:top"><p class="lab">Wrapped in Fragrance<span>Live on Instagram</span></p></div><div class="lt"><img class="mock" src="/b/64f21920ec7207c7052901fc7f2852f3.jpg" alt="Up to 70% off televisions catalog ad on Instagram with TV product cards" style="width:240px;height:433px;object-fit:cover;object-position:top"><p class="lab">Up to 70% off TVs<span>Instagram ad</span></p></div></div></div></div><p class="src" style="left:72px;bottom:28px;color:rgba(255,255,255,.7)">Live ads and posts, December 2026.<span style="font-size:19px"> Sets: bags, beauty and fragrance, from the data team’s category picks, plus TVs.</span></p>
+</section>
+</div></div><div class="rs-row"><p>10 / 12 · Merry Market</p><a class="rs-go" href="CaseStudy.dc.html#merry-market">See it in Meta Catalog Ads →</a></div></div>
+<div id="sl-pf-covers1" style="scroll-margin-top:100px"><div class="rs"><div class="rs-in"><section id="pf-covers1" class="hm">
+<img class="bgimg" src="m/570.jpg" alt="" style="width:1920px;height:1080px;" data-locked>
+<div class="scrim" style="background:rgba(0,0,0,0)" data-locked></div>
+<div class="trk"><span class="on">PAID</span><span>CONTENT</span><span>PRINT</span></div>
+<div class="grid">
+<div class="txt"><div class="pills"><p class="pill">Always-on ads · Dec 2026</p><span class="plat"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><g> <path d="M17.225,4.026c-1.968,0-3.506,1.482-4.899,3.365c-1.914-2.437-3.514-3.365-5.429-3.365C2.992,4.026,0,9.107,0,14.486 c0,3.366,1.628,5.489,4.356,5.489c1.963,0,3.375-0.925,5.885-5.313c0,0,1.046-1.848,1.766-3.12 c0.252,0.407,0.517,0.845,0.797,1.316l1.177,1.98c2.293,3.836,3.57,5.137,5.885,5.137c2.657,0,4.136-2.152,4.136-5.588 C24,8.755,20.941,4.026,17.225,4.026z M8.326,13.474c-2.035,3.19-2.739,3.905-3.872,3.905c-1.166,0-1.859-1.024-1.859-2.849 c0-3.905,1.947-7.897,4.268-7.897c1.257,0,2.307,0.726,3.916,3.029C9.252,12.004,8.326,13.474,8.326,13.474z M19.919,17.379 c-1.159,0-1.713-0.765-3.913-4.306l-1.407-2.347c-0.381-0.619-0.746-1.188-1.098-1.71c1.268-1.957,2.314-2.933,3.559-2.933 c2.585,0,4.653,3.806,4.653,8.48C21.712,16.345,21.129,17.379,19.919,17.379z"/> </g> </svg>Meta</span></div><h2><a class="rs-tl" href="CaseStudy.dc.html#catalog-covers">Always-on catalog covers</a></h2><p class="lead">Year-round covers for each category’s catalog ads: real MO products in use, around a search bar that works as the call to action.</p>
+<p class="cl">The set:</p><div class="circles"><div class="circle"><span class="n">17</span><span class="l">categories</span></div><div class="circle"><span class="n">1</span><span class="l">shared template</span></div><div class="circle"><span class="n">CTA</span><span class="l">the search bar</span></div></div></div>
+<div style="display:flex;justify-content:center;align-items:center;height:100%"><div style="display:grid;grid-template-columns:repeat(3,220px);gap:10px 28px;justify-content:center"><div class="lt"><img class="mock" src="/b/7051796cea1dc40e082dd29ca83db6b1.jpg" alt="Always-on catalog ad, General, Instagram format with product cards" style="width:220px;height:397px;object-fit:cover;object-position:top"><p class="lab">General<span></span></p></div><div class="lt"><img class="mock" src="/b/3b292269a6329fc7dfaa57d04f6398a1.jpg" alt="Always-on catalog ad, Gadgets, Instagram format with product cards" style="width:220px;height:397px;object-fit:cover;object-position:top"><p class="lab">Gadgets<span></span></p></div><div class="lt"><img class="mock" src="/b/a4895fdd3b2f113777b6e24a174a69ae.jpg" alt="Always-on catalog ad, Tech, Instagram format with product cards" style="width:220px;height:397px;object-fit:cover;object-position:top"><p class="lab">Tech<span></span></p></div><div class="lt"><img class="mock" src="/b/cfd1461471ca953b4109faed20ecd042.jpg" alt="Always-on catalog ad, Audio, Instagram format with product cards" style="width:220px;height:397px;object-fit:cover;object-position:top"><p class="lab">Audio<span></span></p></div><div class="lt"><img class="mock" src="/b/a1f1715b6b7d915998f26add0e77d033.jpg" alt="Always-on catalog ad, Beauty, Instagram format with product cards" style="width:220px;height:397px;object-fit:cover;object-position:top"><p class="lab">Beauty<span></span></p></div><div class="lt"><img class="mock" src="/b/4d91ac9cdc415e7a14de5dc27e35b84b.jpg" alt="Always-on catalog ad, Women’s fashion, Instagram format with product cards" style="width:220px;height:397px;object-fit:cover;object-position:top"><p class="lab">Women’s fashion<span></span></p></div></div></div></div><p class="src" style="left:72px;bottom:28px;color:rgba(255,255,255,.7)">MO always-on catalog covers, December 2026. Not yet live, so no results yet.</p>
+</section>
+</div></div><div class="rs-row"><p>11 / 12 · Always-on catalog covers</p><a class="rs-go" href="CaseStudy.dc.html#catalog-covers">See it in Meta Catalog Ads →</a></div></div>
+<div id="sl-pf-covers2" style="scroll-margin-top:100px"><div class="rs"><div class="rs-in"><section id="pf-covers2" class="hm">
+<img class="bgimg" src="m/571.jpg" alt="" style="width:1920px;height:1080px;">
+<div class="scrim" style="background:rgba(0,0,0,0)"></div>
+<div class="trk"><span class="on">PAID</span><span>CONTENT</span><span>PRINT</span></div>
+<div class="grid">
+<div class="txt"><div class="pills"><p class="pill">Always-on ads · Dec 2026</p><span class="plat"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><g> <path d="M17.225,4.026c-1.968,0-3.506,1.482-4.899,3.365c-1.914-2.437-3.514-3.365-5.429-3.365C2.992,4.026,0,9.107,0,14.486 c0,3.366,1.628,5.489,4.356,5.489c1.963,0,3.375-0.925,5.885-5.313c0,0,1.046-1.848,1.766-3.12 c0.252,0.407,0.517,0.845,0.797,1.316l1.177,1.98c2.293,3.836,3.57,5.137,5.885,5.137c2.657,0,4.136-2.152,4.136-5.588 C24,8.755,20.941,4.026,17.225,4.026z M8.326,13.474c-2.035,3.19-2.739,3.905-3.872,3.905c-1.166,0-1.859-1.024-1.859-2.849 c0-3.905,1.947-7.897,4.268-7.897c1.257,0,2.307,0.726,3.916,3.029C9.252,12.004,8.326,13.474,8.326,13.474z M19.919,17.379 c-1.159,0-1.713-0.765-3.913-4.306l-1.407-2.347c-0.381-0.619-0.746-1.188-1.098-1.71c1.268-1.957,2.314-2.933,3.559-2.933 c2.585,0,4.653,3.806,4.653,8.48C21.712,16.345,21.129,17.379,19.919,17.379z"/> </g> </svg>Meta</span></div><h2><a class="rs-tl" href="CaseStudy.dc.html#catalog-covers">Always-on catalog covers</a></h2><p class="lead">Year-round covers for each category’s catalog ads: real MO products in use, around a search bar that works as the call to action.</p>
+<p class="cl">Every cover:</p><div class="circles"><div class="circle"><span class="n">1+</span><span class="l">person per cover</span></div><div class="circle"><span class="n">Real</span><span class="l">MO products</span></div><div class="circle"><span class="n">4</span><span class="l">tiles per cover</span></div></div></div>
+<div style="display:flex;justify-content:center;align-items:center;height:100%"><div style="display:grid;grid-template-columns:repeat(3,220px);gap:10px 28px;justify-content:center"><div class="lt"><img class="mock" src="/b/d7814d6efc93909f34f7d07863cb3000.jpg" alt="Always-on catalog ad, Men’s fashion, Facebook format with product cards" style="width:220px;height:397px;object-fit:cover;object-position:top"><p class="lab">Men’s fashion<span></span></p></div><div class="lt"><img class="mock" src="/b/9e6a284e5f5b8f44ec087fe00256e461.jpg" alt="Always-on catalog ad, Furniture, Facebook format with product cards" style="width:220px;height:397px;object-fit:cover;object-position:top"><p class="lab">Furniture<span></span></p></div><div class="lt"><img class="mock" src="/b/cd027611b48c977135b315186eb1199f.jpg" alt="Always-on catalog ad, Sports, Facebook format with product cards" style="width:220px;height:397px;object-fit:cover;object-position:top"><p class="lab">Sports<span></span></p></div><div class="lt"><img class="mock" src="/b/64743340243f6b78e5861334700c28c3.jpg" alt="Always-on catalog ad, Pets, Facebook format with product cards" style="width:220px;height:397px;object-fit:cover;object-position:top"><p class="lab">Pets<span></span></p></div><div class="lt"><img class="mock" src="/b/b90fdeab1b9227dbf77aa11c5f37959f.jpg" alt="Always-on catalog ad, Video games, Facebook format with product cards" style="width:220px;height:397px;object-fit:cover;object-position:top"><p class="lab">Video games<span></span></p></div><div class="lt"><img class="mock" src="/b/25f869edba58ae6a6cf92a630ea0db30.jpg" alt="Always-on catalog ad, Photography, Facebook format with product cards" style="width:220px;height:397px;object-fit:cover;object-position:top"><p class="lab">Photography<span></span></p></div></div></div></div><p class="src" style="left:72px;bottom:28px;color:rgba(255,255,255,.7)">MO always-on catalog covers, December 2026. Not yet live, so no results yet.</p>
+</section>
+</div></div><div class="rs-row"><p>12 / 12 · Always-on catalog covers</p><a class="rs-go" href="CaseStudy.dc.html#catalog-covers">See it in Meta Catalog Ads →</a></div></div>
 </section>
 <section style="border-top:2px solid #140A0C">
 <div style="max-width:1280px;margin:0 auto;padding:36px 32px;display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap">
@@ -117,6 +604,7 @@ div[style*="grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;max-width"]{g
 <script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":10800}}'>
 class Component extends DCLogic {
   componentDidMount() {
+    this._rs = () => { const r = document.querySelector('.rs'); if (r) document.documentElement.style.setProperty('--rs', String(r.clientWidth / 1920)); }; this._rs(); setTimeout(this._rs, 200); window.addEventListener('resize', this._rs);
     this._hv = () => { if (window.__jlHov) return; window.__jlHov = 1; const act = () => !navigator.userActivation || navigator.userActivation.hasBeenActive; const vid = t => { if (!t || !t.closest) return null; const v = t.closest('video'); if (v) return v; const f = t.closest('figure'); return f ? f.querySelector('video') : null; }; const box = v => v.closest('figure') || v; const on = v => { if (v.id === 'inf-vid') return; v._hov = 1; if (act()) { v.muted = false; v.removeAttribute('title'); } else { v.muted = true; v.title = 'Click for sound'; } const p = v.play(); if (p && p.catch) p.catch(() => { v.muted = true; v.play().catch(() => {}); }); }; document.addEventListener('mouseover', e => { const v = vid(e.target); if (v && !v._hov) on(v); }, true); document.addEventListener('mouseout', e => { const v = vid(e.target); if (!v || (e.relatedTarget && box(v).contains(e.relatedTarget))) return; v._hov = 0; v.muted = true; v.pause(); }, true); document.addEventListener('click', e => { const v = vid(e.target); if (!v || v.id === 'inf-vid') return; v.muted = false; v.removeAttribute('title'); const p = v.play(); if (p && p.catch) p.catch(() => {}); }, true); document.querySelectorAll('video').forEach(v => { if (v.id !== 'inf-vid') v.style.cursor = 'pointer'; }); };
     setTimeout(this._hv, 300);
     this._ap = () => { const play = v => { v.muted = true; const p = v.play(); if (p && p.catch) p.catch(() => {}); }; const vs = document.querySelectorAll('video[data-auto]'); if (!window.IntersectionObserver) { vs.forEach(play); return; } if (!this._apIo) this._apIo = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) play(e.target); else e.target.pause(); }), { threshold: 0.3 }); vs.forEach(v => { if (!v._ap) { v._ap = 1; this._apIo.observe(v); } }); };
