@@ -174,6 +174,7 @@ a{color:#140A0C;text-decoration:none}
 .mfs button{width:46px;height:46px;flex:none;border-radius:50%;border:2px solid #fff;background:rgba(0,0,0,.35);color:#fff;font-size:20px;line-height:1;padding:0;cursor:pointer}
 .mfs .nv{position:absolute;left:8px;right:8px;top:50%;z-index:2;transform:translateY(-50%);display:flex;justify-content:space-between;pointer-events:none}
 .mfs .nv button{pointer-events:auto;font-size:26px}
+.it .m.nofs{cursor:default}
 #m-dv-content::before{background:radial-gradient(75% 22% at 100% 30%,rgba(255,122,138,.65) 0%,rgba(255,122,138,0) 100%),radial-gradient(75% 22% at 70% 48%,rgba(255,157,62,.45) 0%,rgba(255,157,62,0) 100%),radial-gradient(75% 22% at 100% 82%,rgba(163,2,98,.45) 0%,rgba(163,2,98,0) 100%)}
 #m-cm-funnel::before{background:radial-gradient(75% 22% at 0% 20%,rgba(251,246,241,.95) 0%,rgba(251,246,241,0) 100%),radial-gradient(75% 22% at 100% 75%,rgba(244,198,205,.9) 0%,rgba(244,198,205,0) 100%),radial-gradient(75% 22% at 30% 55%,rgba(251,246,241,.6) 0%,rgba(251,246,241,0) 100%)}
 #m-cm-skits::before{background:radial-gradient(75% 22% at 100% 22%,rgba(192,42,70,.75) 0%,rgba(192,42,70,0) 100%),radial-gradient(75% 22% at 85% 62%,rgba(140,74,96,.55) 0%,rgba(140,74,96,0) 100%),radial-gradient(75% 22% at 10% 80%,rgba(128,54,42,.4) 0%,rgba(128,54,42,0) 100%)}
@@ -342,7 +343,7 @@ function init(){
   var v=med.querySelector('video');if(v){v.muted=false;var p=v.play();p&&p.catch&&p.catch(function(){v.muted=true;v.play().catch(function(){})})}
   fs.classList.add('on');document.documentElement.style.overflow='hidden'}
  function close(){med.innerHTML='';fs.classList.remove('on');document.documentElement.style.overflow='';cur=null}
- rp.addEventListener('click',function(e){var m=e.target.closest('.m');if(m)show(m.getAttribute('data-r'),+m.getAttribute('data-i'))});
+ rp.addEventListener('click',function(e){var m=e.target.closest('.m');if(m&&!m.classList.contains('nofs'))show(m.getAttribute('data-r'),+m.getAttribute('data-i'))});
  fs.querySelector('.x').onclick=close;
  fs.querySelector('.pv').onclick=function(){cur&&show(cur.r,cur.i-1)};
  fs.querySelector('.nx').onclick=function(){cur&&show(cur.r,cur.i+1)};
