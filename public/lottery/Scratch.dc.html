@@ -1,0 +1,388 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex,nofollow">
+<title>Scratch Your Luck · concept redesign</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800;900&family=Noto+Sans+Sinhala:wght@500;700;800&family=Noto+Sans+Tamil:wght@500;700&display=swap">
+<style>
+body{margin:0;background:#FFFFFF}
+body,.th-light,[data-th="light"]{--bg:#FFFFFF;--fg:#111014;--card:#FFFFFF;--muted:#55525E;--line:#E7E4EA;--soft:#F6F3EE}
+.th-dark,[data-th="dark"]{--bg:#111014;--fg:#F4F2F6;--card:#1E1C24;--muted:#B9B5C2;--line:#34313C;--soft:#26232D}
+.th-dark a,[data-th="dark"] a{color:inherit}
+a{color:inherit}
+button{font-family:inherit;cursor:pointer}
+@keyframes tick{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+.ticker{animation:tick 70s linear infinite}
+@keyframes shine{0%{transform:translateX(-120%) skewX(-20deg)}60%,100%{transform:translateX(260%) skewX(-20deg)}}
+.playbtn{position:relative;overflow:hidden;display:flex;align-items:center;justify-content:space-between;gap:10px;background:#FFD60A;color:#111014;border:0;border-radius:999px;padding:8px 8px 8px 22px;font-weight:800;font-size:16px;text-decoration:none;box-shadow:0 4px 0 #C9A400;transition:transform .15s ease, box-shadow .15s ease}
+.playbtn:hover{transform:translateY(-2px);box-shadow:0 6px 0 #C9A400}
+.playbtn:active{transform:translateY(2px);box-shadow:0 1px 0 #C9A400}
+.playbtn::after{content:"";position:absolute;top:0;bottom:0;left:0;width:40%;background:linear-gradient(90deg,rgba(255,255,255,0),rgba(255,255,255,.75),rgba(255,255,255,0));animation:shine 3.2s ease-in-out infinite}
+.playbtn .arr{width:38px;height:38px;border-radius:19px;background:#111014;color:#FFD60A;display:flex;align-items:center;justify-content:center;font-size:20px;flex:none}
+.cd{display:flex;gap:6px;align-items:flex-start}
+.cd .b{display:flex;flex-direction:column;align-items:center;gap:3px}
+.cd .n{min-width:44px;height:44px;border-radius:8px;background:#111014;color:#FFFFFF;font-weight:800;font-size:22px;display:flex;align-items:center;justify-content:center;font-variant-numeric:tabular-nums;box-shadow:inset 0 -3px 0 rgba(255,255,255,.12)}
+.cd .l{font-size:10px;font-weight:700;letter-spacing:.08em;text-transform:uppercase}
+.cd .c{font-weight:800;font-size:20px;line-height:44px}
+.ball{width:42px;height:42px;border-radius:21px;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:17px;box-sizing:border-box;font-variant-numeric:tabular-nums}
+
+.hdr{background:#E4002B;color:#FFFFFF;position:relative;z-index:20}
+.nav{display:flex;gap:6px;align-items:stretch;height:100%}
+.nav .ni{position:relative;display:flex;align-items:center}
+.nav .ni>a,.nav .ni>button{color:#FFFFFF;text-decoration:none;font-weight:700;font-size:16px;padding:26px 14px;background:none;border:0;position:relative;display:flex;align-items:center;gap:6px;font-family:inherit;cursor:pointer;border-bottom:0}
+.nav .ni>a::after,.nav .ni>button::after{content:"";position:absolute;left:14px;right:14px;bottom:14px;height:5px;border-radius:3px;background:#FFD60A;transform:scaleX(0);transform-origin:left;transition:transform .25s cubic-bezier(.6,0,.2,1)}
+.nav .ni:hover>a::after,.nav .ni:hover>button::after,.nav .ni:focus-within>button::after{transform:scaleX(1)}
+.nav .ni:hover>a,.nav .ni:hover>button{background:rgba(0,0,0,.12)}
+.nav .dd{position:absolute;left:0;top:100%;min-width:300px;background:var(--card);color:var(--fg);border-radius:0 0 18px 18px;box-shadow:0 18px 40px rgba(0,0,0,.25);padding:10px;display:flex;flex-direction:column;gap:4px;opacity:0;visibility:hidden;transform:translateY(-6px);transition:opacity .2s ease,transform .2s ease,visibility .2s}
+.nav .ni:hover .dd,.nav .ni:focus-within .dd{opacity:1;visibility:visible;transform:none}
+.nav .dd a{display:flex;gap:12px;align-items:center;padding:10px 12px;border-radius:12px;text-decoration:none;color:var(--fg);font-weight:700}
+.nav .dd a:hover{background:var(--soft)}
+.nav .dd small{display:block;font-weight:500;font-size:13px;color:var(--muted)}
+.hbtn{transition:transform .15s ease,box-shadow .15s ease}
+.hbtn:hover{transform:translateY(-2px)}
+.lift{transition:transform .25s cubic-bezier(.2,.7,.2,1),box-shadow .25s ease}
+.lift:hover{transform:translateY(-8px) rotate(-.6deg);box-shadow:0 22px 40px rgba(17,16,20,.22)}
+.lift:hover .scanring{border-color:#FFFFFF}
+@keyframes spin{to{transform:rotate(360deg)}}
+.scanring{animation:spin 14s linear infinite}
+@keyframes twinkle{0%,100%{opacity:.25;transform:scale(.7) rotate(0)}50%{opacity:1;transform:scale(1) rotate(20deg)}}
+.spk{position:absolute;pointer-events:none;animation:twinkle 3.6s ease-in-out infinite}
+@keyframes popup{0%{opacity:0;transform:translateY(10px) scale(.7)}15%{opacity:1;transform:translateY(0) scale(1.08)}70%{opacity:1;transform:translateY(-14px) scale(1)}100%{opacity:0;transform:translateY(-30px) scale(.95)}}
+@keyframes pagein{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.pagein{animation:pagein .55s cubic-bezier(.2,.7,.2,1) both}
+@keyframes rs{0%,100%{transform:rotate(-8deg) scale(1)}50%{transform:rotate(-4deg) scale(1.08)}}
+.rs40{display:inline-flex;align-items:center;justify-content:center;background:#FFD60A;color:#111014;font-weight:900;border-radius:999px;animation:rs 2.4s ease-in-out infinite}
+.arrows{display:inline-block;vertical-align:middle;animation:arrin 2.8s cubic-bezier(.2,.7,.2,1) infinite}
+@keyframes arrin{0%,55%,100%{transform:translateX(0)}20%{transform:translateX(8px)}35%{transform:translateX(-2px)}}
+.arrbig{position:absolute;pointer-events:none;opacity:.14}
+@keyframes scr{0%,12%{opacity:1}22%,80%{opacity:0}92%,100%{opacity:1}}
+@keyframes coin{0%,100%{transform:translate(0,0) rotate(0)}10%{transform:translate(-150px,-30px) rotate(-8deg)}20%{transform:translate(-90px,-10px) rotate(4deg)}30%{transform:translate(-40px,-30px) rotate(-6deg)}40%{transform:translate(0,-10px) rotate(4deg)}50%{transform:translate(0,0)}}
+@keyframes glow{0%,15%,85%,100%{opacity:0}35%,60%{opacity:.75}}
+.pz{position:absolute;font-weight:900;color:#FFD60A;text-shadow:0 3px 0 #8F001B,0 6px 16px rgba(0,0,0,.35);opacity:0;animation:popup 6s ease-out infinite;white-space:nowrap}
+@media (max-width:900px){.nav{display:none !important}}
+@media (prefers-reduced-motion: reduce){*{animation:none !important;transition:none !important}}
+</style>
+</helmet>
+<div class="{{ themeStyle }}" data-th="{{ thName }}" style="font-family:'Poppins','Noto Sans Sinhala','Noto Sans Tamil',Arial,sans-serif;color:{{ th.fg }};background:{{ th.bg }};transition:background .3s ease,color .3s ease">
+<header class="hdr">
+<svg aria-hidden="true" width="100%" height="100%" style="position:absolute;inset:0;pointer-events:none;opacity:.14"><defs><pattern id="hstar" width="120" height="84" patternUnits="userSpaceOnUse"><path d="M20 10l2.4 6.2 6.6.4-5.1 4.2 1.7 6.4L20 23.6 14.4 27.2l1.7-6.4-5.1-4.2 6.6-.4z" fill="#FFFFFF"/><path d="M86 52l1.4 3.6 3.8.2-3 2.4 1 3.7-3.2-2.1-3.2 2.1 1-3.7-3-2.4 3.8-.2z" fill="#FFD60A"/></pattern></defs><rect width="100%" height="100%" fill="url(#hstar)"/></svg>
+<div style="max-width:1360px;margin:0 auto;padding:0 28px;display:flex;align-items:center;gap:18px;position:relative;height:78px">
+<a href="Main.dc.html" aria-label="Lottery.lk home" style="display:flex;flex:none;transition:transform .2s ease" class="hbtn"><img src="/b/20f2c6c1d6e2964b9a5773327d84193d.png" alt="Lottery.lk, DLB Development Lotteries" style="height:56px;width:auto;display:block;filter:drop-shadow(0 4px 0 rgba(0,0,0,.18))"></a>
+<nav class="nav" aria-label="Main" style="margin-left:6px;height:78px">
+<div class="ni"><a href="Games.dc.html">{{ t.navGames }}</a></div>
+<div class="ni"><button aria-haspopup="true">{{ t.navInstant }}<svg width="12" height="12" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9l7 7 7-7" fill="none" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round"/></svg></button>
+<div class="dd" role="menu">
+<a href="Scratch.dc.html" role="menuitem"><span style="width:44px;height:44px;border-radius:12px;background:#E4002B;display:flex;align-items:center;justify-content:center;flex:none"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8" fill="#FFD60A"/><path d="M8 12h8" stroke="#E4002B" stroke-width="2.5" stroke-linecap="round"/></svg></span><span>Scratch Your Luck<small lang="si">සූරලා බලමු!</small></span></a>
+<a href="LuckyMoona.dc.html" role="menuitem"><span style="width:44px;height:44px;border-radius:12px;background:#111014;display:flex;align-items:center;justify-content:center;flex:none"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8" fill="none" stroke="#FFD60A" stroke-width="2"/><circle cx="9" cy="10" r="1.3" fill="#FFD60A"/><circle cx="15" cy="10" r="1.3" fill="#FFD60A"/><path d="M8.5 14.5c2 2 5 2 7 0" fill="none" stroke="#FFD60A" stroke-width="2" stroke-linecap="round"/></svg></span><span lang="si">Lucky මූණ<small>Your face, your lucky numbers</small></span></a>
+</div></div>
+<div class="ni"><a href="Main.dc.html#results">{{ t.navResults }}</a></div>
+<div class="ni"><a href="Main.dc.html#yourway">{{ t.navWay }}</a></div>
+</nav>
+<div style="margin-left:auto;display:flex;align-items:center;gap:12px">
+<button onClick="{{ toggleTheme }}" aria-label="{{ themeLabel }}" class="hbtn" style="width:42px;height:42px;border-radius:21px;border:2px solid rgba(255,255,255,.7);background:transparent;display:flex;align-items:center;justify-content:center"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="{{ themeIcon }}" fill="#FFFFFF"/></svg></button>
+<div role="group" aria-label="Language" style="display:flex;background:rgba(0,0,0,.18);border-radius:999px;padding:3px">
+<sc-for list="{{ langs }}" as="l" hint-placeholder-count="3"><button onClick="{{ l.pick }}" aria-pressed="{{ l.on }}" style="border:0;border-radius:999px;padding:5px 11px;font-weight:700;font-size:13px;background:{{ l.bg }};color:{{ l.fg }}">{{ l.label }}</button></sc-for>
+</div>
+<a href="#" class="hbtn" style="color:#FFFFFF;text-decoration:none;font-weight:700;font-size:15px">{{ t.login }}</a>
+<a href="#" class="hbtn" style="color:#FFFFFF;text-decoration:none;font-weight:700;font-size:15px;border:2px solid #FFFFFF;border-radius:999px;padding:6px 16px">{{ t.signup }}</a>
+<a href="Games.dc.html" class="hbtn" style="text-decoration:none;background:#FFD60A;color:#111014;font-weight:800;font-size:15px;border-radius:999px;padding:10px 20px;display:flex;align-items:center;gap:8px;box-shadow:0 4px 0 #9E7F00">{{ t.buy }}</a>
+</div>
+</div>
+</header>
+<div style="background:#FFD60A;color:#111014;overflow:hidden;display:flex;align-items:stretch">
+<a href="Main.dc.html#results" style="flex:none;background:#111014;color:#FFD60A;text-decoration:none;font-weight:800;font-size:14px;padding:10px 34px 10px 24px;display:flex;align-items:center;clip-path:polygon(0 0,100% 0,90% 100%,0 100%)">{{ t.lastNight }}</a>
+<div style="flex:1;overflow:hidden">
+<div class="ticker" style="display:flex;width:max-content">
+<sc-for list="{{ tickerItems }}" as="r" hint-placeholder-count="9">
+<div style="display:flex;align-items:center;gap:10px;padding:6px 24px;white-space:nowrap;font-weight:700;font-size:15px">
+<img src="{{ r.tile }}" alt="" data-alt="decorative" style="height:30px;width:52px;object-fit:contain">
+<span>{{ r.name }}</span><span style="font-weight:500;opacity:.7">#{{ r.draw }}</span><span style="font-weight:800;letter-spacing:1px">{{ r.line }}</span>
+</div>
+</sc-for>
+</div>
+</div>
+</div>
+
+<section style="max-width:1360px;margin:0 auto;padding:34px 28px 10px;display:flex;align-items:flex-end;gap:24px;flex-wrap:wrap;position:relative">
+<div style="flex:1;min-width:320px">
+<p style="margin:0;font-weight:800;font-size:14px;letter-spacing:.12em;text-transform:uppercase;color:#E4002B">Instant games · Scratch Your Luck</p>
+<h1 lang="si" style="margin:6px 0 0;font-weight:900;font-size:58px;letter-spacing:-2px;line-height:1">සූරලා බලමු!</h1>
+<p style="margin:10px 0 0;font-size:18px;color:{{ th.muted }};max-width:720px;line-height:1.5">Online tickets took away the scratch. We brought it back. Buy a DLB ticket for <b style="color:{{ th.fg }}">Rs 40</b>, pick what you scratch with, and uncover your numbers yourself.</p>
+</div>
+</section>
+
+<section style="max-width:1360px;margin:0 auto;padding:20px 28px 40px;display:flex;gap:26px;align-items:stretch;flex-wrap:wrap">
+<div style="flex:0 0 380px;display:flex;flex-direction:column;gap:16px">
+<div style="border:1px solid {{ th.line }};background:{{ th.card }};border-radius:22px;padding:18px;display:flex;flex-direction:column;gap:12px">
+<p style="margin:0;font-weight:800;font-size:16px">1 · Pick your card</p>
+<div style="display:grid;grid-template-columns:repeat(3,1fr);gap:10px">
+<sc-for list="{{ cards }}" as="c" hint-placeholder-count="10">
+<button onClick="{{ c.pick }}" aria-pressed="{{ c.on }}" aria-label="{{ c.label }}" style="position:relative;border:3px solid {{ c.ring }};border-radius:14px;padding:{{ c.pad }};background:{{ c.col }};height:78px;overflow:hidden">
+<img src="{{ c.tile }}" alt="" data-alt="decorative" style="width:100%;height:100%;object-fit:{{ c.fit }};display:block;opacity:{{ c.op }}">
+<span style="position:absolute;right:4px;bottom:4px;background:#111014;color:#FFFFFF;border-radius:999px;padding:1px 7px;font-weight:700;font-size:11px">{{ c.tag }}</span>
+</button>
+</sc-for>
+</div>
+<p style="margin:0;font-size:13px;color:{{ th.muted }};line-height:1.4">The practice card is free. A game’s card unlocks when you buy its Rs 40 ticket, and each ticket scratches once.</p>
+</div>
+<div style="border:1px solid {{ th.line }};background:{{ th.card }};border-radius:22px;padding:18px;display:flex;flex-direction:column;gap:12px">
+<p style="margin:0;font-weight:800;font-size:16px">2 · Scratch with</p>
+<div style="display:grid;grid-template-columns:repeat(4,1fr);gap:8px">
+<sc-for list="{{ tools }}" as="o" hint-placeholder-count="4"><button onClick="{{ o.pick }}" aria-pressed="{{ o.on }}" style="border:2px solid {{ o.ring }};background:{{ o.bg }};border-radius:14px;padding:6px 4px;display:flex;flex-direction:column;align-items:center;gap:4px;color:#111014"><span style="height:44px;display:flex;align-items:center"><img src="{{ o.img }}" alt="" data-alt="decorative" style="max-height:42px;max-width:56px"></span><span style="font-weight:700;font-size:12px">{{ o.label }}</span></button></sc-for>
+</div>
+<p style="margin:4px 0 0;font-weight:800;font-size:16px">3 · Your hand</p>
+<div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px">
+<sc-for list="{{ skins }}" as="k" hint-placeholder-count="4"><button onClick="{{ k.pick }}" aria-label="{{ k.name }}" aria-pressed="{{ k.on }}" style="border:2px solid {{ k.ring }};background:{{ k.bg }};border-radius:14px;padding:4px;display:flex;flex-direction:column;align-items:center;gap:2px;color:#111014"><img src="{{ k.img }}" alt="" data-alt="decorative" style="height:52px;width:auto"><span style="font-weight:700;font-size:11px;line-height:1.1">{{ k.acc }}</span></button></sc-for>
+</div>
+</div>
+<div style="border:1px solid {{ th.line }};background:{{ th.card }};border-radius:22px;padding:18px;display:flex;flex-direction:column;gap:10px">
+<p style="margin:0;font-weight:800;font-size:16px;display:flex;justify-content:space-between">My tickets <span style="color:{{ th.muted }};font-weight:600;font-size:13px">{{ ticketCount }}</span></p>
+<sc-if value="{{ noTickets }}" hint-placeholder-val="{{ true }}"><p style="margin:0;font-size:13px;color:{{ th.muted }}">Tickets you buy here are saved to your Lottery.lk account with their code.</p></sc-if>
+<sc-for list="{{ myTickets }}" as="m" hint-placeholder-count="2"><div style="display:flex;align-items:center;gap:10px;background:{{ th.soft }};border-radius:12px;padding:8px 10px"><img src="{{ m.tile }}" alt="" data-alt="decorative" style="width:46px;height:34px;object-fit:contain"><div style="flex:1;min-width:0"><p style="margin:0;font-weight:800;font-size:13px">{{ m.name }} · {{ m.line }}</p><p style="margin:0;font-family:monospace;font-size:12px;color:{{ th.muted }}">{{ m.code }}</p></div><span style="font-size:12px;font-weight:800;color:#1F8A4C">Saved ✓</span></div></sc-for>
+</div>
+</div>
+
+<div style="flex:1 1 640px;min-width:0;border-radius:28px;background:{{ stageBg }};position:relative;overflow:hidden;min-height:640px;display:flex;align-items:center;justify-content:center;touch-action:none;cursor:none;user-select:none;-webkit-user-select:none" onPointerDown="{{ down }}" onPointerMove="{{ move }}" onPointerUp="{{ up }}" onPointerLeave="{{ leave }}" ref="{{ setStage }}">
+<div style="position:absolute;inset:0;background:radial-gradient(55% 55% at 50% 45%,rgba(255,240,180,.95),rgba(255,214,10,.35) 45%,transparent 75%);opacity:{{ glow }};transition:opacity .4s ease;pointer-events:none"></div>
+<svg class="spk" aria-hidden="true" width="30" height="30" viewBox="0 0 24 24" style="left:60px;top:90px;animation-delay:0s"><path d="M12 0C13 7 17 11 24 12C17 13 13 17 12 24C11 17 7 13 0 12C7 11 11 7 12 0Z" fill="#FFFFFF"/></svg><svg class="spk" aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" style="left:820px;top:70px;animation-delay:1s"><path d="M12 0C13 7 17 11 24 12C17 13 13 17 12 24C11 17 7 13 0 12C7 11 11 7 12 0Z" fill="#FFD60A"/></svg><svg class="spk" aria-hidden="true" width="34" height="34" viewBox="0 0 24 24" style="left:700px;top:560px;animation-delay:1.8s"><path d="M12 0C13 7 17 11 24 12C17 13 13 17 12 24C11 17 7 13 0 12C7 11 11 7 12 0Z" fill="#FFFFFF"/></svg><svg class="spk" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" style="left:120px;top:520px;animation-delay:0.6s"><path d="M12 0C13 7 17 11 24 12C17 13 13 17 12 24C11 17 7 13 0 12C7 11 11 7 12 0Z" fill="#FFD60A"/></svg>
+<div style="position:absolute;left:24px;top:20px;color:#FFFFFF;font-weight:700;font-size:14px;display:flex;gap:10px;align-items:center;z-index:4"><span style="background:rgba(0,0,0,.28);border-radius:999px;padding:5px 12px">{{ status }}</span></div>
+
+<div style="position:relative;transform:rotate(-2deg);margin-left:120px">
+<img src="{{ leftBack }}" alt="" data-alt="decorative" style="position:absolute;left:{{ lhX }};top:{{ lhY }};height:300px;width:auto;z-index:1;pointer-events:none;filter:drop-shadow(10px 16px 14px rgba(0,0,0,.35))">
+<img src="{{ leftFront }}" alt="" data-alt="decorative" style="position:absolute;left:{{ lhX }};top:{{ lhY }};height:300px;width:auto;z-index:3;pointer-events:none;filter:drop-shadow(3px 4px 4px rgba(0,0,0,.3))">
+<div style="width:600px;background:#FFFFFF;border-radius:24px;overflow:hidden;box-shadow:0 30px 60px rgba(0,0,0,.45);position:relative;z-index:2;color:#111014">
+<div style="background:{{ card.col }};color:#FFFFFF;padding:14px 18px;display:flex;align-items:center;gap:14px;min-height:76px;box-sizing:border-box">
+<img src="{{ card.tile }}" alt="{{ card.name }}" style="width:92px;height:56px;object-fit:contain;object-position:left center;filter:drop-shadow(0 2px 4px rgba(0,0,0,.3))">
+<div style="display:flex;flex-direction:column;min-width:0"><p style="margin:0;font-weight:900;font-size:22px;line-height:1.1">{{ card.name }}</p><p style="margin:0;font-weight:600;font-size:13px;opacity:.9">{{ card.sub }}</p></div>
+<img src="/b/20f2c6c1d6e2964b9a5773327d84193d.png" alt="Lottery.lk" style="margin-left:auto;height:46px;width:auto;flex:none">
+</div>
+<div style="position:relative;padding:22px 24px 14px;background:repeating-linear-gradient(135deg,#FFFFFF 0 14px,#FBF7EF 14px 28px)">
+<sc-if value="{{ needBuy }}" hint-placeholder-val="{{ false }}">
+<div style="position:absolute;inset:0;background:rgba(17,16,20,.86);z-index:3;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;color:#FFFFFF;text-align:center;padding:20px;cursor:auto">
+<p style="margin:0;font-weight:800;font-size:20px">{{ buyTitle }}</p>
+<p style="margin:0;font-size:14px;color:#D9D6DE">The gold spots hide your ticket’s real letter and numbers.</p>
+<button onClick="{{ buy }}" class="playbtn" style="cursor:pointer"><span>Pay Rs 40 from wallet (demo)</span><span class="arr" aria-hidden="true">→</span></button>
+</div>
+</sc-if>
+<p style="margin:0 0 14px;text-align:center;font-weight:800;font-size:14px;letter-spacing:.1em;text-transform:uppercase;color:{{ th.muted }}">{{ card.hint }}</p>
+<div style="display:flex;justify-content:center;gap:14px">
+<sc-for list="{{ spots }}" as="s" hint-placeholder-count="5">
+<div style="position:relative;width:80px;height:80px">
+<span class="ball" style="width:80px;height:80px;border-radius:40px;background:{{ s.bg }};border:4px solid {{ s.bd }};color:{{ s.fg }};font-size:28px;transform:scale({{ s.sc }});transition:transform .35s cubic-bezier(.3,1.6,.5,1)">{{ s.v }}</span>
+<canvas ref="{{ s.setCanvas }}" width="80" height="80" aria-label="Scratch spot {{ s.n }}" style="position:absolute;inset:0;width:80px;height:80px;border-radius:40px;opacity:{{ s.cov }};transition:opacity .4s ease"></canvas>
+</div>
+</sc-for>
+</div>
+<div style="display:flex;justify-content:space-between;align-items:center;margin-top:16px;font-size:12px;color:{{ th.muted }};font-weight:600;gap:10px">
+<span>{{ card.foot }}</span>
+<span style="font-family:monospace;letter-spacing:1px;color:#111014;font-weight:700">{{ card.code }}</span>
+</div>
+</div>
+</div>
+</div>
+
+<sc-for list="{{ pops }}" as="p" hint-placeholder-count="0"><div style="position:absolute;left:{{ p.x }};top:{{ p.y }};z-index:6;pointer-events:none;background:#FFD60A;color:#111014;font-weight:900;font-size:22px;border-radius:999px;padding:8px 18px;box-shadow:0 8px 20px rgba(0,0,0,.3);animation:popup 1.4s ease forwards">{{ p.text }}</div></sc-for>
+
+<canvas ref="{{ setConfetti }}" aria-hidden="true" style="position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:7"></canvas>
+
+<div ref="{{ setHand }}" aria-hidden="true" style="position:absolute;left:0;top:0;pointer-events:none;opacity:0;z-index:8;transition:opacity .2s ease">
+<img src="{{ toolImg }}" alt="" data-alt="decorative" style="position:absolute;left:{{ toolX }};top:{{ toolY }};width:{{ toolW }};height:auto;transform:rotate(-30deg);display:{{ toolShow }}">
+<img src="{{ handImg }}" alt="" data-alt="decorative" style="position:absolute;left:0;top:0;height:330px;width:auto">
+</div>
+
+<sc-if value="{{ allDone }}" hint-placeholder-val="{{ false }}">
+<div style="position:absolute;left:50%;bottom:24px;transform:translateX(-50%);background:{{ th.card }};color:{{ th.fg }};border-radius:22px;padding:14px 18px;font-weight:700;display:flex;gap:14px;align-items:center;cursor:auto;z-index:9;box-shadow:0 14px 30px rgba(0,0,0,.3);width:560px;box-sizing:border-box">
+<div style="flex:1"><p style="margin:0;font-weight:900;font-size:17px">{{ doneText }}</p><p style="margin:2px 0 0;font-size:13px;color:{{ th.muted }}">{{ doneSub }}</p></div>
+<button onClick="{{ again }}" class="playbtn" style="cursor:pointer;font-size:14px"><span>{{ againText }}</span><span class="arr" aria-hidden="true">→</span></button>
+</div>
+</sc-if>
+</div>
+</section>
+
+<section style="max-width:1360px;margin:0 auto;padding:0 28px 56px">
+<div style="display:grid;grid-template-columns:repeat(3,1fr);gap:18px">
+<div style="background:{{ th.soft }};border-radius:22px;padding:22px"><p style="margin:0 0 6px;font-weight:800;font-size:18px">Your numbers are already set</p><p style="margin:0;font-size:15px;line-height:1.55;color:{{ th.muted }}">A ticket’s numbers are fixed when you buy it and saved with its code. Scratching only reveals them; tonight’s 9.00 pm draw decides if they win.</p></div>
+<div style="background:{{ th.soft }};border-radius:22px;padding:22px"><p style="margin:0 0 6px;font-weight:800;font-size:18px">Only the gold spots scratch</p><p style="margin:0;font-size:15px;line-height:1.55;color:{{ th.muted }}">Like a real card: the design stays put, and a spot clears itself once you’ve scratched most of it.</p></div>
+<div style="background:{{ th.soft }};border-radius:22px;padding:22px"><p style="margin:0 0 6px;font-weight:800;font-size:18px">One ticket, one scratch</p><p style="margin:0;font-size:15px;line-height:1.55;color:{{ th.muted }}">To scratch again, buy another Rs 40 ticket. Concept: needs DLB approval before launch.</p></div>
+</div>
+</section>
+<div style="background:#E4002B;color:#FFFFFF;position:relative;overflow:hidden">
+<div style="max-width:1360px;margin:0 auto;padding:26px 28px;display:flex;align-items:center;gap:24px;flex-wrap:wrap;position:relative">
+<img class="arrows" src="/b/686add2a1f16845fd7cdeb8b7dcf65df.png" alt="" data-alt="decorative" style="height:40px;width:auto">
+<p style="margin:0;font-weight:800;font-size:30px;letter-spacing:-.5px">Changing lives every day</p>
+<p style="margin:0;font-weight:500;font-size:16px;flex:1;min-width:280px">Rs 40,598 million from DLB tickets has gone to the President’s Fund in 42 years.</p>
+<a href="Main.dc.html#causes" class="hbtn" style="color:#111014;background:#FFD60A;text-decoration:none;font-weight:800;border-radius:999px;padding:10px 22px">See where it goes</a>
+</div>
+</div>
+<div style="background:#111014;color:#FFFFFF">
+<div style="max-width:1360px;margin:0 auto;padding:18px 28px;display:flex;justify-content:center;align-items:center;gap:18px;flex-wrap:wrap">
+<span style="font-weight:700;font-size:18px">We’d love to know what you think</span>
+<a href="#" class="hbtn" style="color:#FFFFFF;border:2px solid #FFFFFF;border-radius:999px;padding:8px 26px;font-weight:800;text-decoration:none">Give feedback</a>
+</div>
+</div>
+<footer id="play-safe" style="background:{{ th.soft }};color:{{ th.fg }};position:relative;overflow:hidden">
+<div style="max-width:1360px;margin:0 auto;padding:56px 28px;display:flex;gap:40px;align-items:center;flex-wrap:wrap;position:relative">
+<div style="flex:1 1 560px;min-width:0;display:flex;flex-direction:column;gap:16px">
+<a href="#" style="font-weight:900;font-size:40px;color:#E4002B;letter-spacing:-.5px;text-decoration:none">Dream big, play small</a>
+<p style="margin:0;font-weight:600;font-size:18px;line-height:1.6">Lottery should always be fun. Set a weekly spending limit, turn on reminders or take a break from your account settings.</p>
+<p style="margin:0;font-weight:600;font-size:18px;line-height:1.6">Worried about yourself or someone you know? Call the National Mental Health Helpline on <b>1926</b>, any time.</p>
+</div>
+<div aria-hidden="true" style="flex:0 0 400px;height:280px;position:relative">
+<img src="/b/d5e2461be08377ee22db9eb59626861d.png" alt="" data-alt="decorative" style="position:absolute;left:10px;top:30px;width:230px;height:230px;filter:drop-shadow(0 18px 24px rgba(0,0,0,.25))">
+<img src="/b/ea0b3440e72e4a6d0605084148004ef5.png" alt="" data-alt="decorative" style="position:absolute;left:236px;top:0;width:150px;height:150px;filter:drop-shadow(0 12px 18px rgba(0,0,0,.25))">
+<img src="/b/10e36e635e00059a40d4ea11855c9b98.png" alt="" data-alt="decorative" style="position:absolute;left:270px;top:170px;width:96px;height:96px;filter:drop-shadow(0 10px 14px rgba(0,0,0,.2))">
+<svg class="spk" aria-hidden="true" width="34" height="34" viewBox="0 0 24 24" style="left:340px;top:60px;animation-delay:0s"><path d="M12 0C13 7 17 11 24 12C17 13 13 17 12 24C11 17 7 13 0 12C7 11 11 7 12 0Z" fill="#FFD60A"/></svg><svg class="spk" aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" style="left:20px;top:10px;animation-delay:1.2s"><path d="M12 0C13 7 17 11 24 12C17 13 13 17 12 24C11 17 7 13 0 12C7 11 11 7 12 0Z" fill="#E4002B"/></svg><svg class="spk" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" style="left:230px;top:240px;animation-delay:2s"><path d="M12 0C13 7 17 11 24 12C17 13 13 17 12 24C11 17 7 13 0 12C7 11 11 7 12 0Z" fill="#E4002B"/></svg>
+</div>
+</div>
+</footer>
+<div style="background:{{ th.card }};color:{{ th.fg }}">
+<div style="max-width:1360px;margin:0 auto;padding:30px 28px;display:flex;gap:14px;align-items:center;flex-wrap:wrap;border-bottom:1px solid {{ th.line }}">
+<img src="/b/20f2c6c1d6e2964b9a5773327d84193d.png" alt="Lottery.lk" style="height:46px;width:auto">
+<span style="width:20px"></span>
+<a href="#" aria-label="Download on the App Store"><img src="/b/f81c4b4b5f7950f716a5bebb10e65fed.svg" alt="Download on the App Store" style="height:44px;width:auto;display:block"></a>
+<a href="#" aria-label="Get it on Google Play"><img src="/b/42a520faec6bc5ccc7373aaf3ddcae6c.svg" alt="Get it on Google Play" style="height:44px;width:auto;display:block"></a>
+<span style="margin-left:auto;display:flex;gap:10px">
+<a href="#" aria-label="Facebook" class="hbtn" style="width:44px;height:44px;border-radius:22px;background:#1877F2;display:flex;align-items:center;justify-content:center"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 8h3V4h-3a4 4 0 0 0-4 4v2H7v4h3v8h4v-8h3l1-4h-4V8z" fill="#FFFFFF"/></svg></a>
+<a href="#" aria-label="Instagram" class="hbtn" style="width:44px;height:44px;border-radius:22px;background:#E4002B;display:flex;align-items:center;justify-content:center"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="5" fill="none" stroke="#FFFFFF" stroke-width="2"/><circle cx="12" cy="12" r="3.6" fill="none" stroke="#FFFFFF" stroke-width="2"/></svg></a>
+<a href="#" aria-label="TikTok" class="hbtn" style="width:44px;height:44px;border-radius:22px;background:#111014;display:flex;align-items:center;justify-content:center"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4v10.5a3.5 3.5 0 1 1-3-3.46M14 4c.5 2.5 2.5 4 5 4" fill="none" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round"/></svg></a>
+<a href="#" aria-label="YouTube" class="hbtn" style="width:44px;height:44px;border-radius:22px;background:#FF0000;display:flex;align-items:center;justify-content:center"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 8.5v7l6-3.5z" fill="#FFFFFF"/></svg></a>
+<a href="#" class="hbtn" style="text-decoration:none;background:#1F8A4C;color:#FFFFFF;border-radius:999px;padding:11px 18px;font-weight:700;font-size:14px">Results on WhatsApp</a>
+</span>
+</div>
+<div style="max-width:1360px;margin:0 auto;padding:26px 28px 44px;display:flex;gap:40px;flex-wrap:wrap">
+<div style="flex:2 1 520px;min-width:0;display:flex;flex-direction:column;gap:12px;font-size:14px;line-height:1.55;color:{{ th.muted }}">
+<p style="margin:0;display:flex;gap:10px;align-items:center;font-weight:700;color:{{ th.fg }}"><span style="border:2px solid {{ th.fg }};border-radius:999px;padding:1px 8px">18+</span>Players must be 18 or over and in Sri Lanka.</p>
+<p style="margin:0">Super prizes as shown on dlb.lk on 27 Dec 2026; they change after every draw. Results are copied from DLB; the official result is always DLB’s.</p>
+<p style="margin:0">Lottery.lk is an authorised platform for selling digital tickets of the Development Lotteries Board (DLB). Powered by DLB Lottery Systems (Pvt) Ltd, No. 327, Union Place, Colombo 02 · Hotline +94 11 422 2299 · info@lottery.lk</p>
+</div>
+<div style="flex:1 1 180px;display:flex;flex-direction:column;gap:9px;font-weight:600;font-size:15px">
+<p style="margin:0 0 4px;font-weight:800;font-size:17px">Useful links</p>
+<a href="#" style="text-decoration:none">How it works</a><a href="#" style="text-decoration:none">How to claim a prize</a><a href="#" style="text-decoration:none">FAQs</a><a href="#play-safe" style="text-decoration:none">Play responsibly</a><a href="#" style="text-decoration:none">Contact us</a>
+</div>
+<div style="flex:1 1 180px;display:flex;flex-direction:column;gap:9px;font-weight:600;font-size:15px">
+<p style="margin:0 0 4px;font-weight:800;font-size:17px">Legal</p>
+<a href="#" style="text-decoration:none">Terms &amp; conditions</a><a href="#" style="text-decoration:none">Game rules</a><a href="#" style="text-decoration:none">Privacy policy</a><a href="#" style="text-decoration:none">Cookies</a><a href="#" style="text-decoration:none">Accessibility</a>
+</div>
+</div>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":2540}}'>
+class Component extends DCLogic {
+  constructor(p){super(p);this.state={theme:'light',lang:'en',card:'practice',live:{},tickets:[],serial:0,pops:[],partial:0,tool:'coin',skin:0,rev:[],now:Date.now()};this.spotEls=[];}
+  componentWillUnmount(){}
+
+  shade(h){const n=parseInt(h.slice(1),16);const r=Math.round((n>>16)*.35),g=Math.round((n>>8&255)*.35),b=Math.round((n&255)*.35);return 'rgb('+r+','+g+','+b+')';}
+  vals(cur){
+    if(cur.id==='practice')return ['★','★','★','★','★'].map(v=>({v,letter:false}));
+    const g=cur.g;let seed=(this.state.serial||0)*7+1;for(const ch of g.id)seed=(seed*31+ch.charCodeAt(0))%9973;
+    const rnd=()=>{seed=(seed*1103515245+12345)%2147483648;return seed/2147483648;};
+    const n=g.res.nums.length;const two=g.res.nums[0].length===2;
+    const out=[];if(g.res.letter)out.push({v:'ABCDEFGHIJKLMNOPRSTUVW'[Math.floor(rnd()*22)],letter:true});
+    if(g.res.extra==='Kanya')out.push({v:'♍',letter:true});
+    for(let i=0;i<n;i++)out.push({v:two?String(1+Math.floor(rnd()*80)).padStart(2,'0'):String(Math.floor(rnd()*10)),letter:false});
+    return out;
+  }
+  coverOne(i){const c=this.spotEls[i];if(!c)return;const x=c.getContext('2d');x.globalCompositeOperation='source-over';
+    const g=x.createLinearGradient(0,0,80,80);g.addColorStop(0,'#B8891A');g.addColorStop(.45,'#F7E27B');g.addColorStop(.55,'#E9C94A');g.addColorStop(1,'#A57914');
+    x.fillStyle=g;x.beginPath();x.arc(40,40,40,0,Math.PI*2);x.fill();
+    x.fillStyle='rgba(120,80,10,.35)';for(let k=0;k<40;k++){x.fillRect((k*37)%80,(k*53)%80,2,2);}
+    x.fillStyle='rgba(90,60,5,.6)';x.beginPath();const cx=40,cy=40;for(let k=0;k<10;k++){const r=k%2?7:16,a=k*Math.PI/5-Math.PI/2;x.lineTo(cx+r*Math.cos(a),cy+r*Math.sin(a));}x.closePath();x.fill();}
+  coverAll(){(this.spotEls||[]).forEach((c,i)=>this.coverOne(i));}
+  clearPops(){clearTimeout(this.pt);this.pt=setTimeout(()=>this.setState({pops:[]}),1500);}
+  place(e){const h=this.hand,st=this.stage;if(!h||!st)return;if(!e){return;}
+    const r=st.getBoundingClientRect();const x=e.clientX-r.left,y=e.clientY-r.top;
+    const SKP=[[6,29],[4,22],[3,53],[9,8],[5,52],[9,42]][this.state.skin];const sc=330/520;
+    const dx=this.px==null?0:x-this.px;this.px=x;this.ang=(this.ang||0)*0.8+Math.max(-12,Math.min(12,dx*0.8))*0.2;
+    const s=this.pressing?0.95:1;h.style.opacity=1;h.style.transformOrigin=(SKP[0]*sc)+'px '+(SKP[1]*sc)+'px';
+    h.style.transform='translate('+(x-SKP[0]*sc)+'px,'+(y-SKP[1]*sc)+'px) rotate('+this.ang.toFixed(1)+'deg) scale('+s+')';
+    h.style.filter=this.pressing?'drop-shadow(6px 10px 6px rgba(0,0,0,.5))':'drop-shadow(18px 26px 16px rgba(0,0,0,.45))';}
+  owned(){const c=this.state.card;return c==='practice'||!!this.state.live[c];}
+  scr(e){if(!this.owned())return;const w={coin:22,key:10,clip:8,nail:12}[this.state.tool];let hit=0;
+    (this.spotEls||[]).forEach((c,i)=>{if(!c||this.state.rev.includes(i))return;const r=c.getBoundingClientRect();
+      const p=[(e.clientX-r.left)*80/r.width,(e.clientY-r.top)*80/r.height];const lp=this.last?[(this.last[0]-r.left)*80/r.width,(this.last[1]-r.top)*80/r.height]:p;
+      if(p[0]>-10&&p[0]<90&&p[1]>-10&&p[1]<90)hit=1;
+      const x=c.getContext('2d');x.globalCompositeOperation='destination-out';x.lineWidth=w;x.lineCap='round';x.beginPath();x.moveTo(lp[0],lp[1]);x.lineTo(p[0],p[1]);x.stroke();});
+    this.last=[e.clientX,e.clientY];
+    if(hit){this.sc=(this.sc||0)+1;if(this.sc%14===0)this.setState({partial:Math.min(1,(this.state.partial||0)+0.08)});if(this.sc%25===0)this.check();}}
+  check(){const S=this.state;const rev=[...S.rev];(this.spotEls||[]).forEach((c,i)=>{if(!c||rev.includes(i))return;const d=c.getContext('2d').getImageData(0,0,80,80).data;let n=0,t=0;
+      for(let y=0;y<80;y+=4)for(let x=0;x<80;x+=4){if((x-40)*(x-40)+(y-40)*(y-40)>1450)continue;t++;if(d[(y*80+x)*4+3]<40)n++;}
+      if(n/t>0.5)rev.push(i);});
+    if(rev.length!==S.rev.length){const tot=(this.spotEls||[]).filter(Boolean).length;const left=tot-rev.length;
+      const HY=['Ooh, keep going!','සූරන්න, සූරන්න!','Lucky!','Nearly there!','වාසනාවන්තයි!','One more!'];
+      const txt=left===0?'All yours! 🎉'.replace(' 🎉',''):(left===1?'Last one!':HY[(rev.length+S.serial)%HY.length]);
+      const el=this.spotEls[rev[rev.length-1]];let px='45%',py='30%';if(el&&this.stage){const a=el.getBoundingClientRect(),b=this.stage.getBoundingClientRect();px=(a.left-b.left-30)+'px';py=(a.top-b.top-60)+'px';}
+      this.setState({rev,partial:0,pops:[{x:px,y:py,text:txt,k:Date.now()}]},()=>{this.clearPops();if(left===0)this.confetti();});}}
+  confetti(){const c=this.cf;if(!c||window.matchMedia('(prefers-reduced-motion: reduce)').matches)return;const r=c.getBoundingClientRect();c.width=r.width;c.height=r.height;const x=c.getContext('2d');
+    const cols=['#FFD60A','#E4002B','#FFFFFF','#1F8A4C','#0094D9'];const P=[];for(let i=0;i<160;i++)P.push({x:r.width/2,y:r.height*0.45,vx:(Math.random()-.5)*16,vy:-Math.random()*14-4,s:4+Math.random()*7,c:cols[i%5],a:Math.random()*6,va:(Math.random()-.5)*.4});
+    let f=0;const step=()=>{x.clearRect(0,0,c.width,c.height);P.forEach(p=>{p.x+=p.vx;p.y+=p.vy;p.vy+=.45;p.vx*=.99;p.a+=p.va;x.save();x.translate(p.x,p.y);x.rotate(p.a);x.fillStyle=p.c;x.fillRect(-p.s/2,-p.s/4,p.s,p.s/2);x.restore();});f++;if(f<120)requestAnimationFrame(step);else x.clearRect(0,0,c.width,c.height);};step();}
+
+  renderVals(){
+    const GAMES=[{"id": "kapruka", "name": "Kapruka", "si": "කප්රුක", "col": "#0094D9", "jp": 417872169, "tag": "The wish tree is heavy tonight", "desc": "Kapruka is the wish-granting tree. Right now its super prize is the biggest in the whole DLB line-up.", "fmt": "Letter + 4 numbers + bonus", "res": {"draw": 2563, "letter": "F", "nums": ["05", "08", "28", "72"], "extra": "Bonus 14"}, "art": "/b/2a3a877879f6f9509f3d84152c8f83e8.jpg", "tile": "/b/97c97ceabbe792c89ed605b2cdae7e31.png", "logo": "/b/97c97ceabbe792c89ed605b2cdae7e31.png", "tk": "/b/9649aa0621745a88c7dd2503eed8a0a4.jpg", "tint": "#E0F2FA", "dk": "#00608D", "ink": "#005177", "jpTxt": "Rs 417,872,169", "jpShort": "Rs 417.9M"}, {"id": "shanida", "name": "Shanida", "si": "ශනිදා", "col": "#0E8A57", "jp": 67768253, "tag": "The one with cars on the prize list", "desc": "Match the letter and four numbers for the super prize. Special draws add cars to the prizes.", "fmt": "Letter + 4 numbers", "res": {"draw": 5548, "letter": "J", "nums": ["49", "50", "54", "63"], "extra": ""}, "art": "/b/8ca81563d85ec89cb8cbf0bcabbce146.jpg", "tile": "/b/67ce8a3389641fa697bde97b7e835798.png", "logo": "/b/67ce8a3389641fa697bde97b7e835798.png", "tk": "/b/6d0cdf99388196e6d1b8ad6490fc0e49.jpg", "tint": "#E2F0EA", "dk": "#095938", "ink": "#074B2F", "jpTxt": "Rs 67,768,253", "jpShort": "Rs 67.8M"}, {"id": "ada", "name": "Ada Kotipathi", "si": "අද කෝටිපති", "col": "#D4006E", "jp": 51304373, "tag": "Kotipathi means millionaire", "desc": "Match the letter and four numbers. Tonight, the millionaire could be you.", "fmt": "Letter + 4 numbers", "res": {"draw": 3213, "letter": "K", "nums": ["41", "44", "59", "71"], "extra": ""}, "art": "/b/49f40085a990d43c282f5f69dc778b20.jpg", "tile": "/b/fd5c0d7b6d49054bd1274486eb58ec4e.png", "logo": "/b/fd5c0d7b6d49054bd1274486eb58ec4e.png", "tk": "/b/4d866a73e6d2f730445a1b8fc4e87b93.jpg", "tint": "#F9E0ED", "dk": "#890047", "ink": "#74003C", "jpTxt": "Rs 51,304,373", "jpShort": "Rs 51.3M"}, {"id": "superball", "name": "Super Ball", "si": "සුපර් බෝල්", "col": "#8E1538", "jp": 50285356, "tag": "Four numbers and a super letter", "desc": "Match the letter and four numbers. Every ticket also carries a Super Cash chance.", "fmt": "Letter + 4 numbers", "res": {"draw": 3387, "letter": "U", "nums": ["11", "13", "32", "39"], "extra": ""}, "art": "/b/e89b64758fa2ad100cc6e891df647745.jpg", "tile": "/b/05719e013e956c78683f006b7424b18f.png", "logo": "/b/05719e013e956c78683f006b7424b18f.png", "tk": "/b/8ee284a1ed94ccbd4142a08b9253c8b0.jpg", "tint": "#F1E2E7", "dk": "#5C0D24", "ink": "#4E0B1E", "jpTxt": "Rs 50,285,356", "jpShort": "Rs 50.3M"}, {"id": "sds", "name": "Supiri Dhana Sampatha", "si": "සුපිරි ධන සම්පත", "col": "#2B1D8F", "jp": 38920362, "tag": "Six digits. In the right order.", "desc": "Match the letter and all six digits, in order, for the super prize.", "fmt": "Letter + 6 digits", "res": {"draw": 1121, "letter": "C", "nums": ["1", "4", "4", "3", "5", "4"], "extra": ""}, "art": "/b/cd2ea17faf58279acdd2e6ea45a52e42.jpg", "tile": "/b/dd69ee29a69cc02122a391b301194f9d.png", "logo": "/b/dd69ee29a69cc02122a391b301194f9d.png", "tk": "/b/967f6a603378dc92dfab44fd2241e341.jpg", "tint": "#E5E3F1", "dk": "#1B125C", "ink": "#170F4E", "jpTxt": "Rs 38,920,362", "jpShort": "Rs 38.9M"}, {"id": "lagna", "name": "Lagna Wasana", "si": "ලග්න වාසනාව", "col": "#E8590C", "jp": 5148526, "tag": "Your sign is on the ticket", "desc": "Every ticket carries a zodiac sign. Match your sign and four numbers.", "fmt": "Zodiac sign + 4 numbers", "res": {"draw": 5099, "letter": "", "nums": ["30", "31", "44", "51"], "extra": "Kanya"}, "art": "/b/a694f00e5fa13321f62ef9d9fed8cd6d.jpg", "tile": "/b/44ba48db9aef5720ed29ef85b7677f99.png", "logo": "/b/44ba48db9aef5720ed29ef85b7677f99.png", "tk": "/b/e639b9e88d488e72710f12f8944db5a1.jpg", "tint": "#FCEBE1", "dk": "#963907", "ink": "#7F3006", "jpTxt": "Rs 5,148,526", "jpShort": "Rs 5.15M"}, {"id": "waasi", "name": "Waasi", "si": "වාසි", "col": "#0B5CC2", "jp": 1000000, "tag": "Match two, win Rs 25,000", "desc": "The small ticket with quick wins: two matching numbers already pay Rs 25,000.", "fmt": "Letter + 3 numbers", "res": {"draw": 87, "letter": "I", "nums": ["11", "36", "11"], "extra": ""}, "art": "/b/d734d7ddfd111fd96d6061ab08f064bb.jpg", "tile": "/b/37517e8d443f1e37b584dfc3c67ce565.png", "logo": "/b/37517e8d443f1e37b584dfc3c67ce565.png", "tk": "/b/70ef38a1c9830c71904557f1dfd68d45.jpg", "tint": "#E1EBF7", "dk": "#073B7E", "ink": "#06326A", "jpTxt": "Rs 1,000,000", "jpShort": "Rs 1M"}, {"id": "jaya", "name": "Jaya Sampatha", "si": "ජය සම්පත", "col": "#2A8F3A", "jp": 250000, "tag": "Four digits to Rs 250,000", "desc": "Match your letter and four digits for Rs 250,000.", "fmt": "Letter + 4 digits", "res": {"draw": 595, "letter": "C", "nums": ["4", "3", "5", "4"], "extra": ""}, "art": "/b/5d6b5749f881a42e4d77ed09768ff23f.jpg", "tile": "/b/c7153c7591585d8f0453951f6f41d7e6.png", "logo": "/b/c7153c7591585d8f0453951f6f41d7e6.png", "tk": "", "tint": "#E5F1E7", "dk": "#1B5C25", "ink": "#174E1F", "jpTxt": "Rs 250,000", "jpShort": "Rs 250,000"}, {"id": "sasiri", "name": "Sasiri", "si": "සසිරි", "col": "#B4331C", "jp": 200000, "tag": "Three numbers to Rs 200,000", "desc": "The simplest DLB game: match three numbers for Rs 200,000.", "fmt": "3 numbers", "res": {"draw": 1217, "letter": "", "nums": ["09", "15", "27"], "extra": ""}, "art": "/b/d1ab1aeb55da6e6283562f3c51cc48fc.jpg", "tile": "/b/764ce246ea66dba4e1fd08748c92887a.png", "logo": "/b/764ce246ea66dba4e1fd08748c92887a.png", "tk": "/b/78eae301d0feaff96dd97844812d7ad6.jpg", "tint": "#F6E6E3", "dk": "#752112", "ink": "#631C0F", "jpTxt": "Rs 200,000", "jpShort": "Rs 200,000"}];
+    const S=this.state,L=S.lang;
+    const T={
+      en:{navInstant:'Instant games',navGames:'Draw games',navResults:'Results',navWay:'Play your way',navHow:'How it works',login:'Log in',signup:'Sign up',buy:'Buy tickets',lastNight:'Last night’s results'},
+      si:{navInstant:'ක්ෂණික ක්‍රීඩා',navGames:'දිනුම් ඇදීම්',navResults:'ප්‍රතිඵල',navWay:'ඔබේ ක්‍රමයට',navHow:'වැඩ කරන හැටි',login:'ඇතුළු වන්න',signup:'ලියාපදිංචි වන්න',buy:'ටිකට් ගන්න',lastNight:'ඊයේ රෑ ප්‍රතිඵල'},
+      ta:{navInstant:'உடனடி விளையாட்டுகள்',navGames:'குலுக்கல்கள்',navResults:'முடிவுகள்',navWay:'உங்கள் வழியில்',navHow:'எப்படி',login:'உள்நுழைய',signup:'பதிவு',buy:'டிக்கெட் வாங்க',lastNight:'நேற்றைய முடிவுகள்'}};
+    const t=T[L];
+    const dark=S.theme==='dark';
+    const themeStyle=dark?'pagein th-dark':'pagein th-light';const thName=dark?'dark':'light';
+    const th=dark?{bg:'#111014',fg:'#F4F2F6',card:'#1E1C24',muted:'#B9B5C2',line:'#34313C',soft:'#26232D'}:{bg:'#FFFFFF',fg:'#111014',card:'#FFFFFF',muted:'#55525E',line:'#E7E4EA',soft:'#F6F3EE'};
+    const toggleTheme=()=>this.setState({theme:dark?'light':'dark'});
+    const themeLabel=dark?'Switch to light mode':'Switch to dark mode';
+    const themeIcon=dark?'M12 7a5 5 0 1 0 0 10 5 5 0 0 0 0-10zm0-5 1 3h-2zm0 20-1-3h2zM2 12l3-1v2zm20 0-3 1v-2zM4.9 4.9l2.8 1.4-1.4 1.4zm14.2 14.2-2.8-1.4 1.4-1.4zM4.9 19.1l1.4-2.8 1.4 1.4zM19.1 4.9l-1.4 2.8-1.4-1.4z':'M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z';
+    const langs=[['en','EN'],['si','සිං'],['ta','தமி']].map(([k,label])=>({label,on:L===k,bg:L===k?'#FFD60A':'transparent',fg:L===k?'#111014':'#FFFFFF',pick:()=>this.setState({lang:k})}));
+    const line=g=>[g.res.letter,...g.res.nums,g.res.extra].filter(Boolean).join(' ');
+    const tk=GAMES.map(g=>({name:g.name,tile:g.tile,draw:g.res.draw,line:line(g)}));
+    const tickerItems=[...tk,...tk];
+    const now=new Date(S.now);const tgt=new Date(now);tgt.setUTCHours(15,30,0,0);if(tgt<=now)tgt.setUTCDate(tgt.getUTCDate()+1);
+    const left=Math.max(0,Math.floor((tgt-now)/1000));const p2=n=>String(n).padStart(2,'0');
+    const cd={h:p2(Math.floor(left/3600)),m:p2(Math.floor(left%3600/60)),s:p2(left%60)};
+
+    const opts=[{id:'practice',name:'Practice card',col:'#E4002B',tile:'/b/20f2c6c1d6e2964b9a5773327d84193d.png'},...GAMES.map(g=>({id:g.id,name:g.name,col:g.col,tile:g.tile,g}))];
+    const cur=opts.find(o=>o.id===S.card)||opts[0];
+    const live=S.live[cur.id];const owned=cur.id==='practice'||!!live;
+    const cards=opts.map(o=>{const on=o.id===cur.id;const own=o.id==='practice'||!!S.live[o.id];return {fit:'contain',pad:'8px',label:o.name+(own?'':' (Rs 40)'),col:o.id==='practice'?'#E4002B':o.col,tile:o.tile,on,ring:on?'var(--fg)':'transparent',op:own?1:.6,tag:o.id==='practice'?'Free':(own?'Ready':'Rs 40'),pick:()=>{this.setState({card:o.id,rev:[],pops:[]},()=>this.coverAll());}};});
+    const vals=this.vals(cur);
+    const spots=vals.map((v,i)=>{const done=S.rev.includes(i);return {n:i+1,v:v.v,bg:v.letter?(cur.g?cur.g.col:'#E4002B'):'#FFFFFF',bd:cur.g?cur.g.col:'#E4002B',fg:v.letter?'#FFFFFF':'#111014',cov:done?0:1,sc:done?1.08:1,setCanvas:el=>{if(el&&this.spotEls[i]!==el){this.spotEls[i]=el;this.coverOne(i);}}};});
+    const TO=[['coin','Coin','/b/5dd156dd4cf843ff587a9a975908a349.png',64],['key','Tuk key','/b/6bc80449e448f079a523d32bad58dde5.png',86],['clip','Hairclip','/b/53604b19087b9f17b8085224188fdce9.png',80],['nail','Fingernail','',0]];
+    const tools=TO.map(([id,label,img])=>{const on=S.tool===id;return {label,on,img:img||'data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22%3E%3Cpath d=%22M8 21V9a4 4 0 0 1 8 0v12%22 fill=%22%23F6D9C2%22 stroke=%22%23111014%22 stroke-width=%221.5%22/%3E%3Cpath d=%22M9.5 9a2.5 3 0 0 1 5 0v2h-5z%22 fill=%22%23FFE3E7%22 stroke=%22%23111014%22/%3E%3C/svg%3E',ring:on?'#111014':'transparent',bg:on?'#FFD60A':'#F4F2F6',pick:()=>this.setState({tool:id})};});
+    const SK=[['Light skin, gold bangles','Bangles','/b/942cfe7fb6e7a01e5133a102b33a1cfb.png','/b/b09728663f96bf37859204921f26892e.png',[6,29],'/b/a553928121e2081f971ea7c20742663d.png',279,110],['Medium skin, watch and ring','Watch & ring','/b/9edf5c8df06974719c61fb3ecffd86b5.png','/b/476e562f17dbc037cc22e328b29fe203.png',[4,22],'/b/8b28adce896a48a20e2d97fe51969ef8.png',218,118],['Deep skin, henna','Henna','/b/b347cde5c5cf21d55335a564e4453fbb.png','/b/c7b4397411f66f3d9757b0e24a0b1b18.png',[3,53],'/b/777395b1947c01d545cfd0f9837b508e.png',254,90],['Dark skin, pirith thread','Pirith thread','/b/3c1082f859789f55de3f7bc9880bb97b.png','/b/f7baf153c9b09256f68957f38136d08d.png',[9,8],'/b/a777b27c22fe2ea07fd484e4e4147b7d.png',284,98],['Pink chrome acrylic nails','Y2K nails','/b/abaa02ac6ee698ab039736c82c5971e7.png','/b/33690bdf10eeff9b4cfdb4ab8cafc838.png',[5,52],'/b/165915227278eecaf6ea8886cf84364d.png',232,103],['Stacked gold and silver rings','Rings','/b/a89300b28c4cb1c94c536da35050a1cd.png','/b/3f3c4c6f798c8ea91736bd79e8644187.png',[9,42],'/b/ed4d2f0e02d9e300ea235da9c3acc83d.png',183,138]];
+    const skins=SK.map(([name,acc,img],i)=>({name,acc,img,on:S.skin===i,ring:S.skin===i?'#111014':'transparent',bg:S.skin===i?'#FFD60A':'#F4F2F6',pick:()=>this.setState({skin:i})}));
+    const sk=SK[S.skin];const sc=330/520;const tl=TO.find(x=>x[0]===S.tool);
+    const g=cur.g;const code=live?live.code:'';
+    const card=g?{col:g.col,tile:g.tile,fit:'contain',tileBg:'transparent',name:g.name,sub:'Draw '+(g.res.draw+1)+' · Tonight 9.00 pm · Rs 40',hint:owned?'Scratch the gold spots':'Locked',foot:'Super prize '+g.jpShort,code:code||'LLK-'+(g.res.draw+1)+'-••••'}:
+      {col:'#E4002B',tile:'/b/20f2c6c1d6e2964b9a5773327d84193d.png',fit:'contain',tileBg:'#E4002B',name:'Practice card',sub:'Free · no prize · just for fun',hint:'Scratch the gold spots',foot:'Practice only: no numbers, no prize',code:'PRACTICE'};
+    const allDone=S.rev.length===vals.length;
+    const prog=S.rev.length/vals.length;
+    const col=g?g.col:'#E4002B';
+    const mine=S.tickets.map(t=>({...t}));
+    return {t,langs,tickerItems,th,thName,themeStyle,toggleTheme,themeLabel,themeIcon,cards,tools,skins,spots,card,needBuy:!owned,allDone,
+      stageBg:'radial-gradient(120% 90% at 50% 10%,'+col+' 0%,'+this.shade(col)+' 70%)',glow:(Math.min(1,prog*0.9+S.partial*0.3)).toFixed(2),
+      pops:S.pops,myTickets:mine,ticketCount:mine.length+' saved',noTickets:!mine.length,
+      buyTitle:'Buy this '+(g?g.name:'')+' ticket to unlock its card',
+      doneText:g?'Your numbers: '+vals.map(v=>v.v).join(' ')+' · saved':'Lucky stars everywhere!',
+      doneSub:g?'Ticket '+code+' is in My tickets. The draw is at 9.00 pm.':'Now try it on a real Rs 40 ticket.',
+      againText:g?'Buy another · Rs 40':'Scratch again',
+      again:()=>{if(g){const lv={...S.live};delete lv[cur.id];this.setState({live:lv,rev:[],pops:[]},()=>this.coverAll());}else this.setState({rev:[],pops:[]},()=>this.coverAll());},
+      status:owned?(allDone?'All revealed':'Scratch the gold spots · '+S.rev.length+' of '+vals.length):'Locked: buy the ticket to scratch',
+      handImg:sk[2],leftBack:sk[3],leftFront:sk[5],lhX:(-sk[6])+'px',lhY:'calc(50% - '+sk[7]+'px)',
+      toolImg:tl[2]||'/b/5dd156dd4cf843ff587a9a975908a349.png',toolShow:tl[2]?'block':'none',toolW:tl[3]+'px',toolX:(sk[4][0]*sc-tl[3]*0.55)+'px',toolY:(sk[4][1]*sc-tl[3]*0.5)+'px',
+      buy:()=>{const n=S.serial+1;const c='LLK-'+(g.res.draw+1)+'-'+String.fromCharCode(65+n%26)+String(4821+n*137).slice(-4);
+        const vs=this.vals(cur);this.setState({serial:n,live:{...S.live,[cur.id]:{code:c}},rev:[],pops:[{x:'40%',y:'14%',text:'Ticket saved · '+c,k:n}],tickets:[{name:g.name,tile:g.tile,code:c,line:vs.map(v=>v.v).join(' ')},...S.tickets]},()=>{this.coverAll();this.clearPops();});},
+      setStage:el=>{this.stage=el;},setHand:el=>{this.hand=el;},setConfetti:el=>{this.cf=el;},
+      down:e=>{this.pressing=true;this.last=null;this.scr(e);this.place(e);},
+      move:e=>{this.place(e);if(this.pressing)this.scr(e);},
+      up:()=>{this.pressing=false;this.last=null;this.check();this.place(null);},
+      leave:()=>{this.pressing=false;this.last=null;if(this.hand)this.hand.style.opacity=0;this.check();}};
+
+  }
+}
+</script>
+<div id="cbar" style="position:fixed;left:12px;bottom:12px;z-index:99999;background:#111014;color:#fff;font:600 12px/1.35 Poppins,Arial,sans-serif;padding:9px 14px;border-radius:12px;box-shadow:0 6px 20px rgba(0,0,0,.25);max-width:330px">Concept redesign by Jaiden Lisk, not the official Lottery.lk site. Nothing here sells tickets. <a href="https://www.lottery.lk" style="color:#FFD60A">Official site</a> <span onclick="this.parentNode.remove()" style="cursor:pointer;margin-left:6px;opacity:.6">✕</span></div></body>
+</html>
