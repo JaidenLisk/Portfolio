@@ -380,10 +380,10 @@ class Component extends DCLogic {
     (this._timers || []).forEach(clearTimeout); this._timers = [];
     const sec = document.getElementById('how');
     if (!sec) return;
-    const top = sec.getBoundingClientRect().top + window.scrollY - 70;
-    const end = sec.getBoundingClientRect().bottom + window.scrollY - window.innerHeight;
-    const to = y => { if (noScroll === true) return; window.scrollTo({ top: Math.max(0, y), behavior: reduce ? 'auto' : 'smooth' }); };
-    if (reduce) { this.setState({ how: 9, ln: 9, howI: false }); to(top); return; }
+    sec.style.scrollMarginTop = '70px';
+    const to = (el, block) => { if (noScroll === true || !el) return; const r = el.getBoundingClientRect(), vh = window.innerHeight || 800; if (block === 'center' && r.top + r.height / 2 < vh / 2 + 4) return; if (block === 'end' && r.bottom < vh - 4) return; el.scrollIntoView({ block: block || 'center', behavior: reduce ? 'auto' : 'smooth' }); };
+    const stepEl = n => document.getElementById('how-w' + n), ctaEl = () => document.getElementById('how-cta');
+    if (reduce) { this.setState({ how: 9, ln: 9, howI: false }); to(sec, 'start'); return; }
     this._tourOn = true; const t0 = Date.now();
     const off = () => ['wheel', 'touchstart', 'keydown'].forEach(t => window.removeEventListener(t, cancel));
     const cancel = e => { if (Date.now() - t0 < 700) return; if (e && e.type === 'wheel' && Math.abs(e.deltaY) < 20) return; (this._timers || []).forEach(clearTimeout); this._timers = []; this._tourOn = false; off(); this.howScroll(); };
@@ -392,15 +392,16 @@ class Component extends DCLogic {
     const f0 = from || 0; let base;
     if (!f0) {
       this.setState({ how: -1, ln: 0, howI: true });
-      to(top);
+      to(sec, 'start');
+      [700, 1400].forEach(t => at(t, () => { const d = sec.getBoundingClientRect().top; if (Math.abs(d - 70) > 40) to(sec, 'start'); }));
       at(700, () => this.setState({ howI: false }));
       at(800, () => this.setState({ how: 0 }));
       at(1500, () => this.setState({ how: 0.5 }));
       base = 2600;
     } else base = 200;
     const first = Math.max(1, f0);
-    for (let n = first; n <= 4; n++) { const k = n - first; at(base + k * 2100, () => this.setState({ ln: n })); at(base + k * 2100 + 1100, () => { this.setState({ how: n }); to(Math.max(window.scrollY, top + (end - top) * (n / 5))); }); }
-    at(base + (4 - first) * 2100 + 2400, () => { this.setState({ how: 5 }); to(Math.max(window.scrollY, end)); this._tourOn = false; off(); });
+    for (let n = first; n <= 4; n++) { const k = n - first; at(base + k * 2100, () => this.setState({ ln: n })); at(base + k * 2100 + 1100, () => { this.setState({ how: n }); to(stepEl(n), 'center'); }); }
+    at(base + (4 - first) * 2100 + 2400, () => { this.setState({ how: 5 }); to(ctaEl(), 'end'); this._tourOn = false; off(); });
   }
   howScroll() {
     if (this._tourOn) return;
