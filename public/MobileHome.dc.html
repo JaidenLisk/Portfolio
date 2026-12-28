@@ -95,7 +95,7 @@ a{color:#140A0C;text-decoration:none}
 <!-- HERO (no collage on phones) -->
 <section id="top" style="position:relative;background:radial-gradient(70% 45% at 100% 0%,rgba(209,98,164,.28) 0%,rgba(209,98,164,0) 100%),radial-gradient(70% 45% at 0% 100%,rgba(255,154,86,.24) 0%,rgba(255,154,86,0) 100%),#FFF1E8;border-bottom:2px solid #140A0C">
 <div style="padding:34px 18px 36px;display:flex;flex-direction:column;gap:20px">
-<div style="display:flex;flex-direction:column;gap:8px"><p class="in-up" style="animation-delay:.15s;margin:0;font-size:14px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;opacity:.85">Paid ads &amp; content, made for Sri Lanka</p>
+<div style="display:flex;flex-direction:column;gap:8px"><p class="in-up" style="animation-delay:.15s;margin:0;font-size:14px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;opacity:.85">Paid ads, branding, campaigns &amp; content marketing</p>
 <h1 class="hd in-up" style="animation-delay:.2s;margin:0;font-size:46px;line-height:.95;font-weight:600">Scale your <span class="mk" style="background-size:{{ heroMk }};background-repeat:no-repeat;transition:background-size .8s ease .2s">startup</span><br>like a <span style="white-space:nowrap;position:relative"><span class="mk2" style="background-size:{{ heroMk }};background-repeat:no-repeat;transition:background-size .8s ease .75s">global brand</span><img class="h-star" src="/b/86b512e8a9e9ebf40a640123089e8611.png" alt="" aria-hidden="true"></span></h1></div>
 <div class="in-up" style="animation-delay:.45s;display:flex;gap:14px;flex-wrap:wrap;align-items:center">
 <a href="PaidAdsMobile.dc.html" class="cta-how shim" style="color:#fff;font-weight:700;font-size:16px;padding:16px 24px;border-radius:99px;border:2px solid #140A0C;background-color:#140A0C;display:inline-flex;align-items:center;gap:8px">See how I’d do it for you <span aria-hidden="true">→</span></a>
@@ -349,16 +349,14 @@ function tick(ts){var dt=last?Math.min(3,(ts-last)/16.7):1;last=ts;cx.setTransfo
 window.jlBurst=burst;
 document.addEventListener('click',function(e){if(e.button!==0)return;var a=e.target&&e.target.closest?e.target.closest('a[href],button[data-go],.go-burst'):null;if(!a)return;
 var x=e.clientX||innerWidth/2,y=e.clientY||innerHeight/2;var href=a.getAttribute&&a.getAttribute('href');
-if(!href){burst(x,y,12);return}
-if(href.charAt(0)==='#'||(a.target&&a.target!=='_self')||/^(mailto|tel):/.test(href)||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey){burst(x,y,12);return}
-var u;try{u=new URL(href,location.href)}catch(x2){return}
-if(u.pathname===location.pathname&&u.hash){burst(x,y,12);return}
-if(e.defaultPrevented){burst(x,y,12);return}
-if(RM)return;
-e.preventDefault();burst(x,y,14);try{sessionStorage.setItem('jl-burst',JSON.stringify({x:x/innerWidth,y:y/innerHeight,t:Date.now()}))}catch(x3){}
-setTimeout(function(){location.href=u.href},300)},false);
-function arrive(){try{var b=JSON.parse(sessionStorage.getItem('jl-burst')||'null');sessionStorage.removeItem('jl-burst');if(b&&Date.now()-b.t<5000){var go=function(){go=null;setTimeout(function(){burst(b.x*innerWidth,b.y*innerHeight,12,1.1)},60)};if(document.readyState==='complete')go();else{addEventListener('load',function(){go&&go()});setTimeout(function(){go&&go()},900)}}}catch(x4){}}
-if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',arrive);else arrive();
+var u=null;try{if(href)u=new URL(href,location.href)}catch(x2){}
+var away=u&&href.charAt(0)!=='#'&&!(a.target&&a.target!=='_self')&&!/^(mailto|tel):/.test(href)&&!e.metaKey&&!e.ctrlKey&&!e.shiftKey&&!e.altKey&&!e.defaultPrevented&&!(u.pathname===location.pathname&&u.hash)&&u.origin===location.origin;
+if(!away){burst(x,y,12);return}
+try{sessionStorage.setItem('jl-burst',JSON.stringify({x:x/innerWidth,y:y/innerHeight,t:Date.now()}))}catch(x3){}},false);
+function arrive(){try{var b=JSON.parse(sessionStorage.getItem('jl-burst')||'null');sessionStorage.removeItem('jl-burst');if(b&&Date.now()-b.t<6000){requestAnimationFrame(function(){requestAnimationFrame(function(){burst(b.x*innerWidth,b.y*innerHeight,14,1.1)})})}}catch(x4){}}
+function start(){if(document.prerendering){document.addEventListener('prerenderingchange',arrive,{once:true})}else arrive()}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',start);else start();
+try{if(HTMLScriptElement.supports&&HTMLScriptElement.supports('speculationrules')){var sr=document.createElement('script');sr.type='speculationrules';sr.textContent=JSON.stringify({prerender:[{where:{href_matches:'/*.dc.html'},eagerness:'moderate'}]});document.head.appendChild(sr)}else{var pf={};var hint=function(e){var a=e.target&&e.target.closest&&e.target.closest('a[href$=".dc.html"],a[href*=".dc.html#"]');if(!a)return;var h=a.href.split('#')[0];if(pf[h])return;pf[h]=1;var l=document.createElement('link');l.rel='prefetch';l.href=h;document.head.appendChild(l)};document.addEventListener('pointerover',hint,{passive:true});document.addEventListener('touchstart',hint,{passive:true})}}catch(x5){}
 })();
 </script>
 </body>

@@ -374,16 +374,14 @@ function tick(ts){var dt=last?Math.min(3,(ts-last)/16.7):1;last=ts;cx.setTransfo
 window.jlBurst=burst;
 document.addEventListener('click',function(e){if(e.button!==0)return;var a=e.target&&e.target.closest?e.target.closest('a[href],button[data-go],.go-burst'):null;if(!a)return;
 var x=e.clientX||innerWidth/2,y=e.clientY||innerHeight/2;var href=a.getAttribute&&a.getAttribute('href');
-if(!href){burst(x,y,12);return}
-if(href.charAt(0)==='#'||(a.target&&a.target!=='_self')||/^(mailto|tel):/.test(href)||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey){burst(x,y,12);return}
-var u;try{u=new URL(href,location.href)}catch(x2){return}
-if(u.pathname===location.pathname&&u.hash){burst(x,y,12);return}
-if(e.defaultPrevented){burst(x,y,12);return}
-if(RM)return;
-e.preventDefault();burst(x,y,14);try{sessionStorage.setItem('jl-burst',JSON.stringify({x:x/innerWidth,y:y/innerHeight,t:Date.now()}))}catch(x3){}
-setTimeout(function(){location.href=u.href},300)},false);
-function arrive(){try{var b=JSON.parse(sessionStorage.getItem('jl-burst')||'null');sessionStorage.removeItem('jl-burst');if(b&&Date.now()-b.t<5000){var go=function(){go=null;setTimeout(function(){burst(b.x*innerWidth,b.y*innerHeight,12,1.1)},60)};if(document.readyState==='complete')go();else{addEventListener('load',function(){go&&go()});setTimeout(function(){go&&go()},900)}}}catch(x4){}}
-if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',arrive);else arrive();
+var u=null;try{if(href)u=new URL(href,location.href)}catch(x2){}
+var away=u&&href.charAt(0)!=='#'&&!(a.target&&a.target!=='_self')&&!/^(mailto|tel):/.test(href)&&!e.metaKey&&!e.ctrlKey&&!e.shiftKey&&!e.altKey&&!e.defaultPrevented&&!(u.pathname===location.pathname&&u.hash)&&u.origin===location.origin;
+if(!away){burst(x,y,12);return}
+try{sessionStorage.setItem('jl-burst',JSON.stringify({x:x/innerWidth,y:y/innerHeight,t:Date.now()}))}catch(x3){}},false);
+function arrive(){try{var b=JSON.parse(sessionStorage.getItem('jl-burst')||'null');sessionStorage.removeItem('jl-burst');if(b&&Date.now()-b.t<6000){requestAnimationFrame(function(){requestAnimationFrame(function(){burst(b.x*innerWidth,b.y*innerHeight,14,1.1)})})}}catch(x4){}}
+function start(){if(document.prerendering){document.addEventListener('prerenderingchange',arrive,{once:true})}else arrive()}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',start);else start();
+try{if(HTMLScriptElement.supports&&HTMLScriptElement.supports('speculationrules')){var sr=document.createElement('script');sr.type='speculationrules';sr.textContent=JSON.stringify({prerender:[{where:{href_matches:'/*.dc.html'},eagerness:'moderate'}]});document.head.appendChild(sr)}else{var pf={};var hint=function(e){var a=e.target&&e.target.closest&&e.target.closest('a[href$=".dc.html"],a[href*=".dc.html#"]');if(!a)return;var h=a.href.split('#')[0];if(pf[h])return;pf[h]=1;var l=document.createElement('link');l.rel='prefetch';l.href=h;document.head.appendChild(l)};document.addEventListener('pointerover',hint,{passive:true});document.addEventListener('touchstart',hint,{passive:true})}}catch(x5){}
 })();
 </script>
 </body>
