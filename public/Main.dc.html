@@ -94,7 +94,23 @@ div[style*="position:absolute;left:50%;top:12px"]{left:20px!important}
 h3 br{display:none}
 div[style*="grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;max-width"]{grid-template-columns:repeat(3,minmax(0,1fr))!important}
 }
-</style>
+.vt-tog{display:flex;gap:4px;background:#fff;border:2px solid #140A0C;border-radius:99px;padding:4px}
+.vt-tog button{display:flex;align-items:center;gap:8px;font:inherit;font-weight:700;font-size:15px;border:0;border-radius:99px;padding:8px 16px;background:transparent;color:#140A0C;cursor:pointer}
+.vt-tog button svg{width:15px;height:15px;fill:currentColor}
+.vt-tog button.on{background:#140A0C;color:#fff}
+.wl{border-top:2px solid #140A0C}
+.wl-h{margin:24px 0 8px;font-size:13px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;opacity:.7}
+.wl-row{display:grid;grid-template-columns:120px minmax(0,1fr) 240px 52px;gap:28px;align-items:center;padding:20px 0;border-bottom:1.5px solid rgba(20,10,12,.18);transition:background-color .2s ease}
+.wl-row:hover{background:rgba(255,255,255,.55)}
+.wl-row img{width:120px;height:120px;border-radius:18px;object-fit:cover;border:2px solid #140A0C;display:block}
+.wl-t h3{margin:0 0 6px;font-size:26px;font-weight:800;line-height:1.15}
+.wl-t p{margin:0;font-size:16px;line-height:1.5;opacity:.8;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.wl-n{margin:0;font-size:15px;line-height:1.35}
+.wl-n b{display:block;font-size:30px;font-weight:800;color:#A30262;line-height:1.05}
+.wl-go{width:48px;height:48px;border-radius:50%;border:2px solid #140A0C;display:flex;align-items:center;justify-content:center;background:#fff;transition:transform .2s ease,background-color .2s ease}
+.wl-go svg{width:20px;height:20px}
+.wl-row:hover .wl-go{transform:translateX(4px);background:#FCE3F0}
+.h-star{position:absolute;right:-.4em;top:.02em;width:.34em;height:.34em;animation:hstar 1.1s cubic-bezier(.3,1.6,.5,1) 1.1s both}@keyframes hstar{0%{transform:scale(0) rotate(-90deg);opacity:0}100%{transform:scale(1) rotate(0);opacity:1}}.shim{position:relative;overflow:hidden;isolation:isolate}.shim::after{content:"";position:absolute;top:0;bottom:0;left:-60%;width:45%;background:linear-gradient(100deg,rgba(255,255,255,0) 0%,rgba(255,255,255,.28) 45%,rgba(255,214,236,.38) 55%,rgba(255,255,255,0) 100%);transform:skewX(-18deg);animation:shim 1.15s cubic-bezier(.4,0,.2,1) 2s 1 both;pointer-events:none}@keyframes shim{0%{left:-60%}100%{left:130%}}@media (prefers-reduced-motion:reduce){.shim::after,.h-star{animation:none}}.pf-dd{position:relative;display:inline-flex}.pf-dd>a{display:inline-flex;align-items:center;gap:6px}.pf-car{width:14px;height:14px;transition:transform .2s ease}.pf-dd:hover .pf-car,.pf-dd:focus-within .pf-car{transform:rotate(180deg)}.pf-menu{position:absolute;left:-24px;top:100%;margin-top:14px;display:grid;grid-template-columns:auto auto;gap:28px;padding:22px 26px;background:#fff;border:2px solid #140A0C;border-radius:18px;box-shadow:6px 6px 0 #140A0C;opacity:0;visibility:hidden;transform:translateY(-6px);transition:opacity .18s ease,transform .18s ease,visibility .18s;z-index:60;white-space:nowrap}.pf-menu::before{content:"";position:absolute;left:0;right:0;top:-18px;height:18px}.pf-dd:hover .pf-menu,.pf-dd:focus-within .pf-menu{opacity:1;visibility:visible;transform:translateY(0)}.pf-menu div{display:flex;flex-direction:column;gap:2px}.pf-menu p{margin:0 0 8px;font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;opacity:.6}.pf-menu a{font-size:15px;font-weight:600;padding:6px 10px;margin:0 -10px;border-radius:10px}.pf-menu a:hover{background:#FCE3F0}</style>
 </helmet>
 <div style="min-height:100vh;width:100%;overflow-x:clip">
 
@@ -103,7 +119,7 @@ div[style*="grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;max-width"]{g
 <nav class="in-nav" style="max-width:1280px;margin:0 auto;padding:14px 32px;display:flex;align-items:center;justify-content:space-between;gap:24px;flex-wrap:wrap">
 <a href="#top" style="display:flex;align-items:center;gap:12px"><img src="/b/cd78a5f25cfb6edf066ed57f428517c9.png" alt="Solani logo" style="height:42px;width:auto;display:block"><span style="display:flex;flex-direction:column;line-height:.84"><span style="font-family:'Archivo','Poppins',sans-serif;font-stretch:62%;font-weight:800;font-size:25px;letter-spacing:-.2px">Jaiden</span><span style="font-family:'Fraunces',Georgia,serif;font-weight:700;font-size:21px">Lisk</span></span></a>
 <div style="display:flex;align-items:center;gap:28px;flex-wrap:wrap;font-weight:600;font-size:15px">
-<a href="#work">Portfolio</a><a href="#how" onClick="{{ startHow }}">How I work</a><a href="Services.dc.html">Services</a>
+<div class="pf-dd"><a href="#work">Portfolio<svg class="pf-car" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></a><div class="pf-menu"><div><p>Reports</p><a href="PaidAds.dc.html">Paid Ads & Campaigns</a><a href="Content.dc.html">Content Marketing</a></div><div><p>Case studies</p><a href="CaseStudy.dc.html">Meta Catalog Ads</a><a href="Influencer.dc.html">Influencer Content</a><a href="Social.dc.html">Social Media Posts</a><a href="GoogleAds.dc.html">Google Ads</a><a href="WomensFashion.dc.html">Women’s Fashion</a><a href="Sellers.dc.html">11:11 for Sellers</a><a href="Print.dc.html">Printed Media</a></div></div></div><a href="#how" onClick="{{ startHow }}">How I work</a><a href="Services.dc.html">Services</a>
 <a href="Services.dc.html#contact" onClick="{{ goContact }}" style="background:#140A0C;color:#fff;padding:12px 22px;border-radius:99px">Let’s talk</a>
 </div>
 </nav>
@@ -113,12 +129,11 @@ div[style*="grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;max-width"]{g
 <section id="top" style="position:relative;background:radial-gradient(45% 60% at 100% 0%,rgba(209,98,164,.28) 0%,rgba(209,98,164,0) 100%),radial-gradient(40% 60% at 0% 100%,rgba(255,154,86,.24) 0%,rgba(255,154,86,0) 100%),#FFF1E8;border-bottom:2px solid #140A0C">
 <div style="max-width:1280px;margin:0 auto;padding:64px 32px;display:flex;flex-wrap:wrap;gap:48px;align-items:center">
 <div style="flex:1 1 540px;min-width:0;display:flex;flex-direction:column;gap:24px">
-<img class="in-up" src="/b/86b512e8a9e9ebf40a640123089e8611.png" alt="" aria-hidden="true" style="width:48px;height:48px;animation-delay:.1s">
-<p class="in-up" style="animation-delay:.15s;margin:0;font-size:18px;font-weight:700;letter-spacing:.08em;text-transform:uppercase">Proven playbooks. Local hooks.</p>
-<h1 class="hd in-up" style="animation-delay:.2s;margin: 0; font-size: 78px; line-height: 0.98; max-width: 640px; font-weight: 600">Scale your startup<br>like a <span class="mk2" style="background-size:{{ heroMk }};background-repeat:no-repeat;transition:background-size .8s ease .75s">global brand</span>.</h1>
+<div style="display:flex;flex-direction:column;gap:12px"><p class="in-up" style="animation-delay:.15s;margin:0;font-size:17px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;opacity:.85">Tested worldwide. Tuned for Sri Lanka.</p>
+<h1 class="hd in-up" style="animation-delay:.2s;margin: 0; font-size: 78px; line-height: 0.98; max-width: 640px; font-weight: 600">Scale your <span class="mk" style="background-size:{{ heroMk }};background-repeat:no-repeat;transition:background-size .8s ease .2s">startup</span><br>like a <span style="white-space:nowrap;position:relative"><span class="mk2" style="background-size:{{ heroMk }};background-repeat:no-repeat;transition:background-size .8s ease .75s">global brand</span><img class="h-star" src="/b/86b512e8a9e9ebf40a640123089e8611.png" alt="" aria-hidden="true"></span></h1></div>
 
 <div class="in-up" style="animation-delay:.45s;display:flex;gap:18px;flex-wrap:wrap;align-items:center">
-<a href="PaidAds.dc.html" class="cta-how" style="color:#fff;font-weight:700;font-size:18px;padding:18px 30px;border-radius:99px;border:2px solid #140A0C;background-color:#140A0C;box-shadow:5px 5px 0 #D162A4;display:inline-flex;align-items:center;gap:10px">See how I’d do it for you <span aria-hidden="true">→</span></a>
+<a href="PaidAds.dc.html" class="cta-how shim" style="color:#fff;font-weight:700;font-size:18px;padding:18px 30px;border-radius:99px;border:2px solid #140A0C;background-color:#140A0C;display:inline-flex;align-items:center;gap:10px">See how I’d do it for you <span aria-hidden="true">→</span></a>
 </div>
 <div class="in-up" style="animation-delay:.6s;display:flex;align-items:center;gap:14px;padding-top:6px">
 <img src="/b/4f134d31db5101c9535109fbd9a436cd.jpg" alt="Jaiden Lisk" style="width:64px;height:64px;border-radius:50%;object-fit:cover;border:2px solid #140A0C;flex:none">
@@ -151,11 +166,11 @@ div[style*="grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;max-width"]{g
 <section id="work" style="max-width:1280px;margin:0 auto;padding:96px 32px 40px">
 <div style="display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap;margin-bottom:40px">
 <h2 class="hd" style="margin:0;font-size:84px;line-height:1">Selected work</h2>
-<img src="m/473.svg" alt="" aria-hidden="true" style="width:104px;height:104px;margin-bottom:-6px">
+<div style="display:flex;align-items:flex-end;gap:20px"><div class="vt-tog" role="group" aria-label="View"><button type="button" class="{{ gridCls }}" onClick="{{ setGrid }}"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="1" y="1" width="6" height="6" rx="1.5"/><rect x="9" y="1" width="6" height="6" rx="1.5"/><rect x="1" y="9" width="6" height="6" rx="1.5"/><rect x="9" y="9" width="6" height="6" rx="1.5"/></svg>Grid</button><button type="button" class="{{ listCls }}" onClick="{{ setList }}"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="1" y="2" width="14" height="2" rx="1"/><rect x="1" y="7" width="14" height="2" rx="1"/><rect x="1" y="12" width="14" height="2" rx="1"/></svg>List</button></div><img src="m/473.svg" alt="" aria-hidden="true" style="width:104px;height:104px;margin-bottom:-6px"></div>
 </div>
 
 <!-- decks -->
-<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(520px,1fr));gap:32px">
+<div style="display:{{ gridDisp }};grid-template-columns:repeat(auto-fit,minmax(520px,1fr));gap:32px">
 <sc-for list="{{ decks }}" as="d" hint-placeholder-count="2">
 <div class="card dk" onMouseEnter="{{ d.cin }}" onMouseLeave="{{ d.cout }}" style="display:flex;flex-direction:column;border:2px solid #140A0C;border-radius:20px;overflow:hidden;background:#fff;box-shadow:6px 6px 0 #140A0C">
 <div style="padding:18px 22px;display:flex;align-items:center;justify-content:space-between;gap:16px;border-bottom:2px solid #140A0C;background:{{ d.bg }}">
@@ -173,7 +188,7 @@ div[style*="grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;max-width"]{g
 </div>
 
 <!-- formats -->
-<div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(340px,1fr));gap:32px;margin-top:48px">
+<div style="display:{{ gridDisp }};grid-template-columns:repeat(auto-fill,minmax(340px,1fr));gap:32px;margin-top:48px">
 <sc-for list="{{ formats }}" as="w" hint-placeholder-count="3">
 <a href="{{ w.href }}" class="card optA" onMouseEnter="{{ w.enter }}" onMouseLeave="{{ w.leave }}" style="display:flex;flex-direction:column;border:2px solid #140A0C;border-radius:20px;overflow:hidden;background:#fff;box-shadow:6px 6px 0 #140A0C">
 <div style="position:relative;width:100%;aspect-ratio:1/1;overflow:hidden;border-bottom:2px solid #140A0C;background:#140A0C">
@@ -195,10 +210,17 @@ div[style*="grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;max-width"]{g
 </a>
 </sc-for>
 </div>
+<!-- list view -->
+<div class="wl" style="display:{{ listDisp }}">
+<p class="wl-h">Reports</p>
+<sc-for list="{{ rowsR }}" as="r" hint-placeholder-count="2"><a class="wl-row" href="{{ r.href }}"><img src="{{ r.thumb }}" alt="" style="{{ r.ts }}"><div class="wl-t"><h3>{{ r.t }}</h3><p>{{ r.d }}</p></div><p class="wl-n"><b>{{ r.n }}</b>{{ r.l }}</p><span class="wl-go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></span></a></sc-for>
+<p class="wl-h" style="margin-top:44px">Case studies</p>
+<sc-for list="{{ rowsC }}" as="r" hint-placeholder-count="6"><a class="wl-row" href="{{ r.href }}"><img src="{{ r.thumb }}" alt=""><div class="wl-t"><h3>{{ r.t }}</h3><p>{{ r.d }}</p></div><p class="wl-n"><b>{{ r.n }}</b>{{ r.l }}</p><span class="wl-go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></span></a></sc-for>
+</div>
 </section>
 
 <!-- MORE CAMPAIGNS -->
-<section style="max-width:1280px;margin:0 auto;padding:40px 32px 96px">
+<section style="max-width:1280px;margin:0 auto;padding:40px 32px 96px;display:{{ moreDisp }}">
 <h2 class="hd" style="margin:0 0 24px;font-size:56px;line-height:1">More highlights</h2>
 <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(340px,1fr));gap:32px">
 <sc-for list="{{ more }}" as="w" hint-placeholder-count="3">
@@ -456,6 +478,21 @@ class Component extends DCLogic {
         { logo: 'm/503.svg', name: 'Meta Ads' }, { logo: 'm/504.svg', name: 'Instagram' }, { logo: 'm/505.svg', name: 'Facebook' },
         { logo: 'm/506.svg', name: 'TikTok' }, { logo: 'm/507.svg', name: 'Google Ads' }
       ],
+      gridDisp: st.view === 'list' ? 'none' : 'grid', moreDisp: st.view === 'list' ? 'none' : 'block', listDisp: st.view === 'list' ? 'block' : 'none',
+      gridCls: st.view === 'list' ? '' : 'on', listCls: st.view === 'list' ? 'on' : '',
+      setGrid: () => this.setState({ view: 'grid' }), setList: () => { this.hover(null); this.setState({ view: 'list' }); },
+      rowsR: [
+        { href: 'PaidAds.dc.html', t: 'Paid Ads & Campaigns', d: 'Always-on ads, and campaigns across every channel.', n: '0.2× → 3.8×', l: 'return on ad spend', thumb: 'm/539.jpg', ts: '' },
+        { href: 'Content.dc.html', t: 'Content Marketing', d: 'Owned content that compounds, by funnel stage.', n: '290K+', l: 'short-form views', thumb: 'm/540.jpg', ts: '' }
+      ],
+      rowsC: [
+        { href: 'CaseStudy.dc.html', t: 'Meta Catalog Ads', d: 'Tested lifestyle vs plain product shots, and made the winner a template.', n: '≈240', l: 'orders in under 3 weeks', thumb: 'm/495.jpg' },
+        { href: 'Influencer.dc.html', t: 'Influencer Content', d: 'Briefed creators and cut each video for every funnel stage.', n: '536K', l: 'video views', thumb: clips[0][1] },
+        { href: 'Social.dc.html', t: 'Social Media Posts', d: 'Posts and templates people stop for.', n: '9.1%', l: 'engaged, 3× retail average', thumb: 'm/422.jpg' },
+        { href: 'GoogleAds.dc.html', t: 'Google Ads Performance Max & Display', d: 'Angles and creative for every Google network and size.', n: '5.5×', l: 'paid app installs', thumb: B('a52ea7e647dd5ef1eb188a5ff7a17e1e') },
+        { href: 'WomensFashion.dc.html', t: 'Women’s Fashion Thrifting campaign', d: 'A thrift campaign to win back sellers, and buyers.', n: '+47%', l: 'thrift listings in a month', thumb: B('778a54e5a126e51d8af24d8a8d3f39a8') },
+        { href: 'Print.dc.html', t: 'Printed Media', d: 'Stationery, flyers, X-banners and vouchers for three brands.', n: '3', l: 'brands in print', thumb: B('32a3b2d24791602d6e94ee22fd81cfcc') }
+      ],
       decks: [
         deck('paid', paid, 'Paid Ads & Campaigns', B('ecd7560e91a8e0b220d52a779c8cb6d6'), 'PaidAds.dc.html', '#FCE3F0'),
         deck('content', content, 'Content Marketing', B('86b512e8a9e9ebf40a640123089e8611'), 'Content.dc.html', '#FFE3CF')
@@ -488,6 +525,30 @@ class Component extends DCLogic {
     };
   }
 }
+</script>
+<script>(function(){if(window.__jlBurst)return;window.__jlBurst=1;
+var RM=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+var COLS=['#FF9A56','#F6837B','#FFB36B','#D162A4','#A855C8','#C77DFF'];
+var cv,cx,parts=[],raf=0;
+function ensure(){if(cv)return;cv=document.createElement('canvas');cv.setAttribute('aria-hidden','true');cv.style.cssText='position:fixed;inset:0;width:100vw;height:100vh;pointer-events:none;z-index:2147483000';document.body.appendChild(cv);cx=cv.getContext('2d');size();addEventListener('resize',size)}
+function size(){var d=window.devicePixelRatio||1;cv.width=innerWidth*d;cv.height=innerHeight*d;cx.setTransform(d,0,0,d,0,0)}
+function star(x,y,r,rot){cx.save();cx.translate(x,y);cx.rotate(rot);cx.beginPath();for(var i=0;i<4;i++){cx.lineTo(0,-r);cx.quadraticCurveTo(0,0,r,0);cx.rotate(Math.PI/2)}cx.closePath();cx.fill();cx.restore()}
+function burst(x,y,n,spread){if(RM)return;ensure();for(var i=0;i<n;i++){var a=Math.random()*Math.PI*2,v=(spread||1)*(2.2+Math.random()*4.2);parts.push({x:x,y:y,vx:Math.cos(a)*v,vy:Math.sin(a)*v-1.6,r:5+Math.random()*9,rot:Math.random()*6,vr:(Math.random()-.5)*.25,c:COLS[i%COLS.length],t:0,life:70+Math.random()*50})}if(!raf)raf=requestAnimationFrame(tick)}
+function tick(){cx.clearRect(0,0,cv.width,cv.height);parts=parts.filter(function(p){p.t++;p.vy+=.09;p.vx*=.985;p.vy*=.985;p.x+=p.vx;p.y+=p.vy;p.rot+=p.vr;var k=1-p.t/p.life;if(k<=0)return false;cx.globalAlpha=Math.min(1,k*1.6);cx.fillStyle=p.c;star(p.x,p.y,p.r*(.6+.4*k),p.rot);return true});cx.globalAlpha=1;raf=parts.length?requestAnimationFrame(tick):0;if(!raf)cx.clearRect(0,0,cv.width,cv.height)}
+window.jlBurst=burst;
+document.addEventListener('click',function(e){if(e.button!==0)return;var a=e.target&&e.target.closest?e.target.closest('a[href],button[data-go],.go-burst'):null;if(!a)return;
+var x=e.clientX||innerWidth/2,y=e.clientY||innerHeight/2;var href=a.getAttribute&&a.getAttribute('href');
+if(!href){burst(x,y,26);return}
+if(href.charAt(0)==='#'||(a.target&&a.target!=='_self')||/^(mailto|tel):/.test(href)||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey){burst(x,y,26);return}
+var u;try{u=new URL(href,location.href)}catch(x2){return}
+if(u.pathname===location.pathname&&u.hash){burst(x,y,26);return}
+if(e.defaultPrevented){burst(x,y,26);return}
+if(RM)return;
+e.preventDefault();burst(x,y,30);try{sessionStorage.setItem('jl-burst',JSON.stringify({x:x/innerWidth,y:y/innerHeight,t:Date.now()}))}catch(x3){}
+setTimeout(function(){location.href=u.href},380)},false);
+function arrive(){try{var b=JSON.parse(sessionStorage.getItem('jl-burst')||'null');sessionStorage.removeItem('jl-burst');if(b&&Date.now()-b.t<4000){setTimeout(function(){burst(b.x*innerWidth,b.y*innerHeight,34,1.15)},120)}}catch(x4){}}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',arrive);else arrive();
+})();
 </script>
 </body>
 </html>

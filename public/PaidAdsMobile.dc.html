@@ -187,7 +187,7 @@ a{color:#140A0C;text-decoration:none}
 #m-pf-xmas::before{background:radial-gradient(75% 22% at 0% 22%,rgba(176,40,122,.75) 0%,rgba(176,40,122,0) 100%),radial-gradient(75% 22% at 15% 62%,rgba(122,42,154,.55) 0%,rgba(122,42,154,0) 100%),radial-gradient(75% 22% at 90% 80%,rgba(112,50,62,.4) 0%,rgba(112,50,62,0) 100%)}
 #m-pf-covers1::before{background:radial-gradient(75% 22% at 100% 22%,rgba(42,90,215,.8) 0%,rgba(42,90,215,0) 100%),radial-gradient(75% 22% at 85% 62%,rgba(30,105,128,.55) 0%,rgba(30,105,128,0) 100%),radial-gradient(75% 22% at 10% 80%,rgba(112,40,92,.45) 0%,rgba(112,40,92,0) 100%)}
 #m-pf-covers2::before{background:radial-gradient(75% 22% at 0% 22%,rgba(192,42,70,.75) 0%,rgba(192,42,70,0) 100%),radial-gradient(75% 22% at 15% 62%,rgba(140,74,96,.55) 0%,rgba(140,74,96,0) 100%),radial-gradient(75% 22% at 90% 80%,rgba(128,54,42,.4) 0%,rgba(128,54,42,0) 100%)}
-</style>
+.pf-sub{display:grid;grid-template-columns:1fr 1fr;gap:6px 14px;padding:2px 0 10px 12px;border-left:2px solid #E79AC4;margin:0 0 8px 4px}.pf-sub p{grid-column:span 1;margin:6px 0 0;font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;opacity:.6}.menu .pf-sub a{font-size:14px!important;font-weight:600;padding:4px 0!important;border:0!important}</style>
 </helmet>
 <div style="min-height:100vh;width:100%;overflow-x:clip">
 <!-- HEADER -->
@@ -201,7 +201,7 @@ a{color:#140A0C;text-decoration:none}
 </nav>
 <sc-if value="{{ menuOpen }}" hint-placeholder-val="{{ false }}">
 <div class="menu" style="padding:4px 18px 18px;border-top:2px solid #140A0C;background:#FFF1E8;position:absolute;left:0;right:0;top:100%">
-<a href="MobileHome.dc.html#work">Portfolio</a>
+<a href="MobileHome.dc.html#work">Portfolio</a><div class="pf-sub"><div style="display:flex;flex-direction:column"><p>Reports</p><a href="PaidAdsMobile.dc.html">Paid Ads & Campaigns</a><a href="ContentMobile.dc.html">Content Marketing</a></div><div style="display:flex;flex-direction:column"><p>Case studies</p><a href="CatalogMobile.dc.html">Meta Catalog Ads</a><a href="InfluencerMobile.dc.html">Influencer Content</a><a href="SocialMobile.dc.html">Social Media Posts</a><a href="GoogleAdsMobile.dc.html">Google Ads</a><a href="WomensFashionMobile.dc.html">Women’s Fashion</a><a href="PrintMobile.dc.html">Printed Media</a></div></div>
 <a href="MobileHome.dc.html#how">How I work</a>
 <a href="ServicesMobile.dc.html">Services</a>
 </div>
@@ -361,6 +361,30 @@ function init(){
  addEventListener('keydown',function(e){if(!cur)return;if(e.key==='Escape')close();if(e.key==='ArrowRight')show(cur.r,cur.i+1);if(e.key==='ArrowLeft')show(cur.r,cur.i-1)});
 }
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();
+})();
+</script>
+<script>(function(){if(window.__jlBurst)return;window.__jlBurst=1;
+var RM=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+var COLS=['#FF9A56','#F6837B','#FFB36B','#D162A4','#A855C8','#C77DFF'];
+var cv,cx,parts=[],raf=0;
+function ensure(){if(cv)return;cv=document.createElement('canvas');cv.setAttribute('aria-hidden','true');cv.style.cssText='position:fixed;inset:0;width:100vw;height:100vh;pointer-events:none;z-index:2147483000';document.body.appendChild(cv);cx=cv.getContext('2d');size();addEventListener('resize',size)}
+function size(){var d=window.devicePixelRatio||1;cv.width=innerWidth*d;cv.height=innerHeight*d;cx.setTransform(d,0,0,d,0,0)}
+function star(x,y,r,rot){cx.save();cx.translate(x,y);cx.rotate(rot);cx.beginPath();for(var i=0;i<4;i++){cx.lineTo(0,-r);cx.quadraticCurveTo(0,0,r,0);cx.rotate(Math.PI/2)}cx.closePath();cx.fill();cx.restore()}
+function burst(x,y,n,spread){if(RM)return;ensure();for(var i=0;i<n;i++){var a=Math.random()*Math.PI*2,v=(spread||1)*(2.2+Math.random()*4.2);parts.push({x:x,y:y,vx:Math.cos(a)*v,vy:Math.sin(a)*v-1.6,r:5+Math.random()*9,rot:Math.random()*6,vr:(Math.random()-.5)*.25,c:COLS[i%COLS.length],t:0,life:70+Math.random()*50})}if(!raf)raf=requestAnimationFrame(tick)}
+function tick(){cx.clearRect(0,0,cv.width,cv.height);parts=parts.filter(function(p){p.t++;p.vy+=.09;p.vx*=.985;p.vy*=.985;p.x+=p.vx;p.y+=p.vy;p.rot+=p.vr;var k=1-p.t/p.life;if(k<=0)return false;cx.globalAlpha=Math.min(1,k*1.6);cx.fillStyle=p.c;star(p.x,p.y,p.r*(.6+.4*k),p.rot);return true});cx.globalAlpha=1;raf=parts.length?requestAnimationFrame(tick):0;if(!raf)cx.clearRect(0,0,cv.width,cv.height)}
+window.jlBurst=burst;
+document.addEventListener('click',function(e){if(e.button!==0)return;var a=e.target&&e.target.closest?e.target.closest('a[href],button[data-go],.go-burst'):null;if(!a)return;
+var x=e.clientX||innerWidth/2,y=e.clientY||innerHeight/2;var href=a.getAttribute&&a.getAttribute('href');
+if(!href){burst(x,y,26);return}
+if(href.charAt(0)==='#'||(a.target&&a.target!=='_self')||/^(mailto|tel):/.test(href)||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey){burst(x,y,26);return}
+var u;try{u=new URL(href,location.href)}catch(x2){return}
+if(u.pathname===location.pathname&&u.hash){burst(x,y,26);return}
+if(e.defaultPrevented){burst(x,y,26);return}
+if(RM)return;
+e.preventDefault();burst(x,y,30);try{sessionStorage.setItem('jl-burst',JSON.stringify({x:x/innerWidth,y:y/innerHeight,t:Date.now()}))}catch(x3){}
+setTimeout(function(){location.href=u.href},380)},false);
+function arrive(){try{var b=JSON.parse(sessionStorage.getItem('jl-burst')||'null');sessionStorage.removeItem('jl-burst');if(b&&Date.now()-b.t<4000){setTimeout(function(){burst(b.x*innerWidth,b.y*innerHeight,34,1.15)},120)}}catch(x4){}}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',arrive);else arrive();
 })();
 </script>
 </body>

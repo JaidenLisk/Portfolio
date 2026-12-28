@@ -77,7 +77,7 @@ div[style*="position:absolute;left:50%;top:12px"]{left:20px!important}
 h3 br{display:none}
 div[style*="grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;max-width"]{grid-template-columns:repeat(3,minmax(0,1fr))!important}
 }
-</style>
+.pf-dd{position:relative;display:inline-flex}.pf-dd>a{display:inline-flex;align-items:center;gap:6px}.pf-car{width:14px;height:14px;transition:transform .2s ease}.pf-dd:hover .pf-car,.pf-dd:focus-within .pf-car{transform:rotate(180deg)}.pf-menu{position:absolute;left:-24px;top:100%;margin-top:14px;display:grid;grid-template-columns:auto auto;gap:28px;padding:22px 26px;background:#fff;border:2px solid #140A0C;border-radius:18px;box-shadow:6px 6px 0 #140A0C;opacity:0;visibility:hidden;transform:translateY(-6px);transition:opacity .18s ease,transform .18s ease,visibility .18s;z-index:60;white-space:nowrap}.pf-menu::before{content:"";position:absolute;left:0;right:0;top:-18px;height:18px}.pf-dd:hover .pf-menu,.pf-dd:focus-within .pf-menu{opacity:1;visibility:visible;transform:translateY(0)}.pf-menu div{display:flex;flex-direction:column;gap:2px}.pf-menu p{margin:0 0 8px;font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;opacity:.6}.pf-menu a{font-size:15px;font-weight:600;padding:6px 10px;margin:0 -10px;border-radius:10px}.pf-menu a:hover{background:#FCE3F0}</style>
 </helmet>
 <div style="min-height:100vh;width:100%;overflow-x:clip">
 
@@ -85,7 +85,7 @@ div[style*="grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;max-width"]{g
 <nav style="max-width:1280px;margin:0 auto;padding:14px 32px;display:flex;align-items:center;justify-content:space-between;gap:24px;flex-wrap:wrap">
 <a href="Main.dc.html" style="display:flex;align-items:center;gap:12px"><img src="/b/cd78a5f25cfb6edf066ed57f428517c9.png" alt="Solani logo" style="height:42px;width:auto;display:block"><span style="display:flex;flex-direction:column;line-height:.84"><span style="font-family:'Archivo','Poppins',sans-serif;font-stretch:62%;font-weight:800;font-size:25px;letter-spacing:-.2px">Jaiden</span><span style="font-family:'Fraunces',Georgia,serif;font-weight:700;font-size:21px">Lisk</span></span></a>
 <div style="display:flex;align-items:center;gap:28px;flex-wrap:wrap;font-weight:600;font-size:15px">
-<a href="Main.dc.html#work" onClick="{{ goWork }}">Portfolio</a><a href="Main.dc.html#how" onClick="{{ goHow }}">How I work</a><a href="Services.dc.html">Services</a>
+<div class="pf-dd"><a href="Main.dc.html#work" onClick="{{ goWork }}">Portfolio<svg class="pf-car" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></a><div class="pf-menu"><div><p>Reports</p><a href="PaidAds.dc.html">Paid Ads & Campaigns</a><a href="Content.dc.html">Content Marketing</a></div><div><p>Case studies</p><a href="CaseStudy.dc.html">Meta Catalog Ads</a><a href="Influencer.dc.html">Influencer Content</a><a href="Social.dc.html">Social Media Posts</a><a href="GoogleAds.dc.html">Google Ads</a><a href="WomensFashion.dc.html">Women’s Fashion</a><a href="Sellers.dc.html">11:11 for Sellers</a><a href="Print.dc.html">Printed Media</a></div></div></div><a href="Main.dc.html#how" onClick="{{ goHow }}">How I work</a><a href="Services.dc.html">Services</a>
 <a href="Services.dc.html#contact" onClick="{{ goContact }}" style="background:#140A0C;color:#fff;padding:12px 22px;border-radius:99px">Let’s talk</a>
 </div>
 </nav>
@@ -209,6 +209,30 @@ class Component extends DCLogic {
   renderVals() { const v = this._rv0() || {}; const g = k => () => { try { window.sessionStorage.setItem('jl-go', k); } catch (e) {} }; return Object.assign({ goWork: g('work'), goHow: g('how'), goContact: g('contact'), goHere: () => { const el = document.getElementById('contact'); if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' }); } }, v); }
   _rv0() { return { hdrStyle: this.hdrStyle('#ffffff'), goContact: () => { try { window.sessionStorage.setItem('jl-go', 'contact'); } catch (e) {} } }; }
 }
+</script>
+<script>(function(){if(window.__jlBurst)return;window.__jlBurst=1;
+var RM=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+var COLS=['#FF9A56','#F6837B','#FFB36B','#D162A4','#A855C8','#C77DFF'];
+var cv,cx,parts=[],raf=0;
+function ensure(){if(cv)return;cv=document.createElement('canvas');cv.setAttribute('aria-hidden','true');cv.style.cssText='position:fixed;inset:0;width:100vw;height:100vh;pointer-events:none;z-index:2147483000';document.body.appendChild(cv);cx=cv.getContext('2d');size();addEventListener('resize',size)}
+function size(){var d=window.devicePixelRatio||1;cv.width=innerWidth*d;cv.height=innerHeight*d;cx.setTransform(d,0,0,d,0,0)}
+function star(x,y,r,rot){cx.save();cx.translate(x,y);cx.rotate(rot);cx.beginPath();for(var i=0;i<4;i++){cx.lineTo(0,-r);cx.quadraticCurveTo(0,0,r,0);cx.rotate(Math.PI/2)}cx.closePath();cx.fill();cx.restore()}
+function burst(x,y,n,spread){if(RM)return;ensure();for(var i=0;i<n;i++){var a=Math.random()*Math.PI*2,v=(spread||1)*(2.2+Math.random()*4.2);parts.push({x:x,y:y,vx:Math.cos(a)*v,vy:Math.sin(a)*v-1.6,r:5+Math.random()*9,rot:Math.random()*6,vr:(Math.random()-.5)*.25,c:COLS[i%COLS.length],t:0,life:70+Math.random()*50})}if(!raf)raf=requestAnimationFrame(tick)}
+function tick(){cx.clearRect(0,0,cv.width,cv.height);parts=parts.filter(function(p){p.t++;p.vy+=.09;p.vx*=.985;p.vy*=.985;p.x+=p.vx;p.y+=p.vy;p.rot+=p.vr;var k=1-p.t/p.life;if(k<=0)return false;cx.globalAlpha=Math.min(1,k*1.6);cx.fillStyle=p.c;star(p.x,p.y,p.r*(.6+.4*k),p.rot);return true});cx.globalAlpha=1;raf=parts.length?requestAnimationFrame(tick):0;if(!raf)cx.clearRect(0,0,cv.width,cv.height)}
+window.jlBurst=burst;
+document.addEventListener('click',function(e){if(e.button!==0)return;var a=e.target&&e.target.closest?e.target.closest('a[href],button[data-go],.go-burst'):null;if(!a)return;
+var x=e.clientX||innerWidth/2,y=e.clientY||innerHeight/2;var href=a.getAttribute&&a.getAttribute('href');
+if(!href){burst(x,y,26);return}
+if(href.charAt(0)==='#'||(a.target&&a.target!=='_self')||/^(mailto|tel):/.test(href)||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey){burst(x,y,26);return}
+var u;try{u=new URL(href,location.href)}catch(x2){return}
+if(u.pathname===location.pathname&&u.hash){burst(x,y,26);return}
+if(e.defaultPrevented){burst(x,y,26);return}
+if(RM)return;
+e.preventDefault();burst(x,y,30);try{sessionStorage.setItem('jl-burst',JSON.stringify({x:x/innerWidth,y:y/innerHeight,t:Date.now()}))}catch(x3){}
+setTimeout(function(){location.href=u.href},380)},false);
+function arrive(){try{var b=JSON.parse(sessionStorage.getItem('jl-burst')||'null');sessionStorage.removeItem('jl-burst');if(b&&Date.now()-b.t<4000){setTimeout(function(){burst(b.x*innerWidth,b.y*innerHeight,34,1.15)},120)}}catch(x4){}}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',arrive);else arrive();
+})();
 </script>
 </body>
 </html>
