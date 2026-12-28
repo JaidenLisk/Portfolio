@@ -156,23 +156,13 @@ a{color:#140A0C;text-decoration:none}
 </div>
 </section>
 
-<!-- WHAT I BRING (opens from the 9th tile) -->
-<sc-if value="{{ vcOpen }}" hint-placeholder-val="{{ false }}">
-<div role="dialog" aria-label="What I bring" style="position:fixed;inset:0;z-index:60;background:rgba(20,10,12,.6);display:flex;align-items:center;justify-content:center;padding:18px">
-<div style="width:100%;max-width:420px;background:linear-gradient(120deg,#E79AC4 0%,#F2B3B0 50%,#FFC59E 100%);border:2px solid #140A0C;border-radius:20px;box-shadow:6px 6px 0 #140A0C;overflow:hidden">
-<div style="display:flex;align-items:center;justify-content:space-between;padding:16px 18px 0">
-<h2 class="hd" style="margin:0;font-size:36px;line-height:1">What I bring</h2>
-<button type="button" aria-label="Close" onClick="{{ closeVc }}" style="width:38px;height:38px;border-radius:50%;border:2px solid #140A0C;background:#FFF1E8;padding:0;font-size:18px;font-weight:700;cursor:pointer">✕</button>
+<!-- WHAT I BRING -->
+<section style="background:linear-gradient(120deg,#E79AC4 0%,#F2B3B0 50%,#FFC59E 100%);border-top:2px solid #140A0C;padding:40px 14px 44px">
+<h2 class="hd" style="margin:0 4px 20px;font-size:42px;line-height:1">What I bring</h2>
+<div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px">
+<sc-for list="{{ steps }}" as="s" hint-placeholder-count="4"><div style="background:#FFF1E8;border:2px solid #140A0C;border-radius:16px;padding:16px 14px;box-shadow:4px 4px 0 #140A0C;display:flex;flex-direction:column;gap:8px"><img src="{{ s.icon }}" alt="" aria-hidden="true" style="width:44px;height:44px"><h3 style="margin:0;font-size:16px;font-weight:800;line-height:1.2">{{ s.t }}</h3><p style="margin:0;font-size:13.5px;line-height:1.45">{{ s.d }}</p></div></sc-for>
 </div>
-<div class="vc-track" onScroll="{{ vcScroll }}" style="padding:16px 0 6px">
-<sc-for list="{{ steps }}" as="s" hint-placeholder-count="4">
-<div style="padding:0 18px;box-sizing:border-box;display:flex"><div style="flex:1;background:#FFF1E8;border:2px solid #140A0C;border-radius:18px;padding:24px;box-shadow:5px 5px 0 #140A0C;display:flex;flex-direction:column;gap:12px;min-height:250px;box-sizing:border-box"><img src="{{ s.icon }}" alt="" aria-hidden="true" style="width:60px;height:60px"><h3 style="margin:0;font-size:22px;font-weight:800">{{ s.t }}</h3><p style="margin:0;font-size:16px;line-height:1.5">{{ s.d }}</p></div></div>
-</sc-for>
-</div>
-<div style="display:flex;justify-content:center;gap:7px;padding:8px 0 18px"><sc-for list="{{ vcDots }}" as="d" hint-placeholder-count="4"><span style="width:8px;height:8px;border-radius:50%;border:1.5px solid #140A0C;background:{{ d }}"></span></sc-for></div>
-</div>
-</div>
-</sc-if>
+</section>
 
 <!-- PULL QUOTE -->
 <section style="padding:40px 26px;text-align:center;border-top:2px solid #140A0C">
@@ -296,12 +286,12 @@ class Component extends DCLogic {
       T('PaidAdsMobile.dc.html', 'Paid Ads & Campaigns', '01 · SUMMARY REPORT', [P('Paid ads &'), BR, P('Campaigns', 1)], 'ROAS 0.2× → 3.8×', '#F7B8D8', G('rgba(163,2,98,.85)', 'rgba(239,118,39,.45)'), 'm/539.jpg', 'sq'),
       T('ContentMobile.dc.html', 'Content Marketing', '02 · SUMMARY REPORT', [P('Content'), BR, P('Marketing', 1)], '290K+ short-form views', '#FFC59E', G('rgba(201,122,38,.85)', 'rgba(163,2,98,.35)'), 'm/540.jpg', 'sq'),
       Object.assign(T('#work', 'What I Bring', '03 · ABOUT', [P('What I '), P('Bring', 1), BR, P('to Your Team')], 'Strategy · content · growth', '#F7B8D8', G('rgba(209,98,164,.8)', 'rgba(239,118,39,.4)'), 'm/541.jpg', 'sq'), { open: e => { if (e && e.preventDefault) e.preventDefault(); this.setState({ vcOpen: true, vi: 0 }); } }),
-      T('CatalogMobile.dc.html', 'Meta Catalog Ads', '04 · CASE STUDY', [P('Meta '), P('Catalog', 1), BR, P('Ads')], '≈240 orders in <3 weeks', '#A9CBFF', G('rgba(8,102,255,.85)', 'rgba(0,200,255,.3)'), 'm/542.png', 'ph'),
-      T('InfluencerMobile.dc.html', 'Influencer Content', '05 · CASE STUDY', [P('Influencer', 1), BR, P('Content')], '536K video views', '#F7B8D8', G('rgba(209,98,164,.85)', 'rgba(239,118,39,.35)'), 'm/543.png', 'ph'),
-      T('SocialMobile.dc.html', 'Social Media Posts', '06 · CASE STUDY', [P('Social Media'), BR, P('Posts', 1)], '9.1% engaged · 3× retail', '#FFC59E', G('rgba(239,118,39,.8)', 'rgba(209,98,164,.4)'), 'm/544.png', 'ph'),
-      T('GoogleAdsMobile.dc.html', 'Google Ads Performance Max & Display Ads', '07 · CASE STUDY', [P('Google Ads'), BR, P('PMax & Display', 1)], '5.5× paid app installs', '#FFE08A', G('rgba(251,188,4,.7)', 'rgba(52,168,83,.35)'), 'm/545.png', 'lt'),
-      T('WomensFashionMobile.dc.html', 'Women’s Fashion Thrifting campaign', '08 · CAMPAIGN', [P('Women’s Fashion'), BR, P('Thrifting', 1)], '+47% thrift listings', '#F7B8D8', G('rgba(163,2,98,.85)', 'rgba(209,98,164,.4)'), 'm/546.png', 'ph'),
-      T('PrintMobile.dc.html', 'Printed Media', '09 · PRINT', [P('Printed', 1), P(' Media'), BR, P('& Stationery')], 'Print for 3 brands', '#FFC59E', G('rgba(201,122,38,.75)', 'rgba(163,2,98,.4)'), 'm/519.jpg', 'sq')
+      T('CatalogMobile.dc.html', 'Meta Catalog Ads', '03 · CASE STUDY', [P('Meta '), P('Catalog', 1), BR, P('Ads')], '≈240 orders in <3 weeks', '#A9CBFF', G('rgba(8,102,255,.85)', 'rgba(0,200,255,.3)'), 'm/542.png', 'ph'),
+      T('InfluencerMobile.dc.html', 'Influencer Content', '06 · CASE STUDY', [P('Influencer', 1), BR, P('Content')], '536K video views', '#F7B8D8', G('rgba(209,98,164,.85)', 'rgba(239,118,39,.35)'), 'm/543.png', 'ph'),
+      T('SocialMobile.dc.html', 'Social Media Posts', '05 · CASE STUDY', [P('Social Media'), BR, P('Posts', 1)], '9.1% engaged · 3× retail', '#FFC59E', G('rgba(239,118,39,.8)', 'rgba(209,98,164,.4)'), 'm/544.png', 'ph'),
+      T('GoogleAdsMobile.dc.html', 'Google Ads Performance Max & Display Ads', '04 · CASE STUDY', [P('Google Ads'), BR, P('PMax & Display', 1)], '5.5× paid app installs', '#FFE08A', G('rgba(251,188,4,.7)', 'rgba(52,168,83,.35)'), 'm/545.png', 'lt'),
+      T('WomensFashionMobile.dc.html', 'Women’s Fashion Thrifting campaign', '07 · CAMPAIGN', [P('Women’s Fashion'), BR, P('Thrifting', 1)], '+47% thrift listings', '#F7B8D8', G('rgba(163,2,98,.85)', 'rgba(209,98,164,.4)'), 'm/546.png', 'ph'),
+      T('PrintMobile.dc.html', 'Printed Media', '08 · PRINT', [P('Printed', 1), P(' Media'), BR, P('& Stationery')], 'Print for 3 brands', '#FFC59E', G('rgba(201,122,38,.75)', 'rgba(163,2,98,.4)'), 'm/519.jpg', 'sq')
     ];
     covers.forEach(c => { if (!c.open) c.open = () => {}; c.isTile = true; c.isPic = false; });
     const weeks = [
@@ -332,8 +322,8 @@ class Component extends DCLogic {
       ],
       gridDisp: st.view === 'list' ? 'none' : 'flex', listDisp: st.view === 'list' ? 'flex' : 'none', gridCls: st.view === 'list' ? '' : 'on', listCls: st.view === 'list' ? 'on' : '',
       setGrid: () => this.setState({ view: 'grid' }), setList: () => this.setState({ view: 'list' }),
-      lsegs: [{ t: 'Summary reports', items: [covers[0], covers[1]] }, { t: 'Paid ads', items: [covers[3], covers[6]] }, { t: 'Social & creators', items: [covers[5], covers[4]] }, { t: 'Campaign', items: [covers[7]] }, { t: 'Print & about me', items: [covers[8], covers[2]] }],
-      covers, rowA: (() => { const L = CA.concat(['/b/23b66f816e25a1aba225356f4098ec05.jpg', 'm/329.jpg']).map(s => ({ src: TH(s), w: Math.round(120 * (AR[(/[0-9a-f]{32}/.exec(s) || [s])[0]] || .8)) })); return L.concat(L); })(), rowB: (() => { const L = CB.concat(['/b/d17aaf162ddda68873c89a58dbcce415.jpg', '/b/ba7bc64e2095ac1a6817e2d521c9e2b1.jpg', 'm/325.jpg']).map(s => ({ src: TH(s), w: Math.round(120 * (AR[(/[0-9a-f]{32}/.exec(s) || [s])[0]] || .8)) })); return L.concat(L); })(), segs: [{ t: 'Summary reports', items: [covers[0], covers[1]] }, { t: 'Paid ads', items: [covers[3], covers[6]] }, { t: 'Social & creators', items: [covers[5], covers[4]] }, { t: 'Campaign', items: [covers[7], { isTile: false, isPic: true, href: covers[7].href, label: covers[7].label, bgCss: covers[7].bgCss, pic: 'm/211.jpg' }] }, { t: 'Print & about me', items: [covers[8], covers[2]] }],
+      lsegs: [{ t: 'Summary reports', items: [covers[0], covers[1]] }, { t: 'Paid ads', items: [covers[3], covers[6]] }, { t: 'Social & creators', items: [covers[5], covers[4]] }, { t: 'More work', items: [covers[7], covers[8]] }],
+      covers, rowA: (() => { const L = CA.concat(['/b/23b66f816e25a1aba225356f4098ec05.jpg', 'm/329.jpg']).map(s => ({ src: TH(s), w: Math.round(120 * (AR[(/[0-9a-f]{32}/.exec(s) || [s])[0]] || .8)) })); return L.concat(L); })(), rowB: (() => { const L = CB.concat(['/b/d17aaf162ddda68873c89a58dbcce415.jpg', '/b/ba7bc64e2095ac1a6817e2d521c9e2b1.jpg', 'm/325.jpg']).map(s => ({ src: TH(s), w: Math.round(120 * (AR[(/[0-9a-f]{32}/.exec(s) || [s])[0]] || .8)) })); return L.concat(L); })(), segs: [{ t: 'Summary reports', items: [covers[0], covers[1]] }, { t: 'Paid ads', items: [covers[3], covers[6]] }, { t: 'Social & creators', items: [covers[5], covers[4]] }, { t: 'More work', items: [covers[7], covers[8]] }],
       vcOpen: !!st.vcOpen,
       closeVc: () => this.setState({ vcOpen: false }),
       vcScroll: e => { const el = e && e.currentTarget; if (!el) return; const i = Math.round(el.scrollLeft / el.clientWidth); if (i !== vi) this.setState({ vi: i }); },
