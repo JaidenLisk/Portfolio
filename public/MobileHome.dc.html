@@ -96,8 +96,7 @@ a{color:#140A0C;text-decoration:none}
 <section id="top" style="position:relative;background:radial-gradient(70% 45% at 100% 0%,rgba(209,98,164,.28) 0%,rgba(209,98,164,0) 100%),radial-gradient(70% 45% at 0% 100%,rgba(255,154,86,.24) 0%,rgba(255,154,86,0) 100%),#FFF1E8;border-bottom:2px solid #140A0C">
 <div style="padding:34px 18px 36px;display:flex;flex-direction:column;gap:20px">
 <img class="in-up" src="/b/86b512e8a9e9ebf40a640123089e8611.png" alt="" aria-hidden="true" style="width:40px;height:40px;animation-delay:.1s">
-<h1 class="hd in-up" style="animation-delay:.2s;margin:0;font-size:50px;line-height:.95;font-weight:600">Your ads<br><span class="mk" style="background-size:{{ heroMk }};transition:background-size .8s ease .2s;white-space:nowrap">get seen</span>.<br>I make them <span class="mk2" style="background-size:{{ heroMk }};transition:background-size .8s ease .75s">sell</span>.</h1>
-<p class="in-up" style="animation-delay:.35s;margin:0;font-size:16px;line-height:1.5">For startups and growing brands whose social looks busy but isn’t bringing in customers. I plan, brief and design the ads and content that do.</p>
+<h1 class="hd in-up" style="animation-delay:.2s;margin:0;font-size:46px;line-height:.95;font-weight:600">Hire a marketer<br>who upgrades<br>your <span class="mk" style="background-size:{{ heroMk }};transition:background-size .8s ease .2s">paid ads</span> &amp;<br><span class="mk2" style="background-size:{{ heroMk }};transition:background-size .8s ease .75s">organic social</span></h1>
 <div class="in-up" style="animation-delay:.45s;display:flex;gap:14px;flex-wrap:wrap;align-items:center">
 <a href="PaidAdsMobile.dc.html" class="cta-how" style="color:#fff;font-weight:700;font-size:16px;padding:16px 24px;border-radius:99px;border:2px solid #140A0C;background-color:#140A0C;box-shadow:4px 4px 0 #D162A4;display:inline-flex;align-items:center;gap:8px">See how I’d do it for you <span aria-hidden="true">→</span></a>
 </div>
@@ -209,7 +208,7 @@ a{color:#140A0C;text-decoration:none}
 <!-- CTA + FOOTER -->
 <section id="contact" style="background:radial-gradient(90% 60% at 100% 100%,rgba(209,98,164,.7) 0%,rgba(209,98,164,0) 65%),radial-gradient(70% 50% at 0% 0%,rgba(239,118,39,.35) 0%,rgba(239,118,39,0) 70%),#3A0D2E;color:#FFF1E8">
 <div style="padding:56px 18px;display:flex;flex-direction:column;gap:26px">
-<h2 class="hd" style="margin:0;font-size:44px;line-height:1.02">Ads or social not bringing in customers? Let’s talk!</h2>
+<h2 class="hd" style="margin:0;font-size:44px;line-height:1.02">Paid ads or social need an upgrade? Let’s talk!</h2>
 <div style="display:flex;flex-direction:column;gap:12px;align-items:flex-start">
 <a href="ServicesMobile.dc.html#contact" style="background:#FFF1E8;color:#140A0C;font-weight:700;font-size:16px;padding:15px 28px;border-radius:99px;border:2px solid #140A0C;box-shadow:4px 4px 0 #140A0C">Let’s talk</a>
 <a href="mailto:jaidenaryn@gmail.com" style="color:#FFF1E8;font-weight:700;font-size:16px;padding:13px 22px;border-radius:99px;border:2px solid #FFF1E8">jaidenaryn@gmail.com</a>
@@ -303,16 +302,16 @@ class Component extends DCLogic {
     ];
     covers.forEach(c => { if (!c.open) c.open = () => {}; });
     const weeks = [
-      ['Week 1', 'Analyse the market and what competitors are doing', 'I study the ads and content your competitors run, how your buyers shop, and what your own numbers say: what’s selling, what’s stalling and where buyers drop off.', B('a65e7885a892371611cc813040d8ce21'), '#FCE3F0'],
-      ['Week 2', 'Build your marketing playbook', 'A playbook mapped against the customer journey: objectives for awareness, consideration and conversion, the angles worth testing, and the mix across Meta, Google, TikTok and organic.', B('ed8b5babc56b045429dbd053a7e6d224'), '#FFE3CF'],
-      ['Week 3', 'Brief and build the ads and content', 'Creative briefs for designers, creator briefs for influencers, ad packs for every placement, and post templates your team can reuse.', B('2ad76827926de50c4c1482a5c2349f61'), '#FCE3F0'],
-      ['Week 4 & beyond', 'Launch, test and scale what sells', 'New ads and content every month. Winners get scaled and turned into templates, and the rest get cut before they waste budget.', 'm/384.svg', '#FFE3CF']
+      ['Week 1', 'Analyse the market and what competitors are doing', 'Your competitors’ ads, your buyers and your numbers: what sells, what stalls.', B('a65e7885a892371611cc813040d8ce21'), '#FCE3F0'],
+      ['Week 2', 'Build your marketing playbook', 'Goals for every funnel stage, angles to test, and the channel mix.', B('ed8b5babc56b045429dbd053a7e6d224'), '#FFE3CF'],
+      ['Week 3', 'Brief and build the ads and content', 'Briefs, creator briefs, ad packs and reusable templates.', B('2ad76827926de50c4c1482a5c2349f61'), '#FCE3F0'],
+      ['Week 4 & beyond', 'Launch, test and scale what sells', 'Winners get scaled. The rest get cut before they waste budget.', 'm/384.svg', '#FFE3CF']
     ].map((w, k) => { const on = hw >= k + 1; return { label: w[0], title: w[1], text: w[2], icon: w[3], pill: w[4], mb: k < 3 ? '40px' : '0', o: on ? 1 : 0, t: on ? 'translateY(0)' : 'translateY(40px)', i: on ? 'scale(1)' : 'scale(.2)' }; });
     const steps = [
-      { icon: icons[0], t: 'Cross Channel Strategy', d: 'Ad creatives across Meta, Google and TikTok optimized against performance' },
-      { icon: icons[1], t: 'Algorithmic Capital', d: 'Social Content that compounds over time with value brining return on investment' },
-      { icon: icons[2], t: 'Direction & Execution', d: 'The ability to lead others, make executive decisions and achieve outputs ' },
-      { icon: icons[3], t: 'Growth Marketing', d: 'Finding the blockers that are stopping growth and solving them' }
+      { icon: icons[0], t: 'Cross Channel Strategy', d: 'Ads for Meta, Google and TikTok, built to perform' },
+      { icon: icons[1], t: 'Algorithmic Capital', d: 'Social content that keeps paying off' },
+      { icon: icons[2], t: 'Direction & Execution', d: 'Leading teams from brief to launch' },
+      { icon: icons[3], t: 'Growth Marketing', d: 'Finding what blocks growth, and fixing it' }
     ];
     const vi = st.vi || 0;
     return {
