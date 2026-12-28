@@ -36,14 +36,8 @@ a{color:#140A0C;text-decoration:none}a:hover{color:#A30262}
 .col{padding:0 7px 7px 0}
 .col img{border:2px solid #140A0C;box-sizing:border-box;box-shadow:5px 5px 0 #140A0C}
 .wk{transition:opacity .6s ease,transform .6s ease}
-#how .howline{transition:transform .5s cubic-bezier(.4,0,.2,1)}
-html.howjs #how [id^=how-w]>div:nth-child(2) span{transform:scale(0);transition:transform .45s cubic-bezier(.3,1.6,.5,1)}
-html.howjs #how [id^=how-w]>div:not(:nth-child(2)){opacity:0;transform:translateY(36px);transition:opacity .6s ease .18s,transform .6s ease .18s}
-html.howjs #how .wki{transform:scale(.2);transition:transform .55s cubic-bezier(.3,1.6,.5,1) .45s}
-html.howjs #how [id^=how-w].on>div:nth-child(2) span{transform:scale(1)}
-html.howjs #how [id^=how-w].on>div:not(:nth-child(2)){opacity:1;transform:none}
-html.howjs #how [id^=how-w].on .wki{transform:scale(1)}
 .wk img{transition:transform .55s cubic-bezier(.3,1.6,.5,1) .2s}
+.howline{transition:transform 1.4s ease}
 @keyframes inUp{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
 @keyframes inFade{from{opacity:0}to{opacity:1}}
 @keyframes inNav{from{opacity:0;transform:translateY(-10px)}to{opacity:1;transform:none}}
@@ -280,10 +274,10 @@ div[style*="grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;max-width"]{g
 <div style="max-width:1080px;margin:0 auto;padding:96px 32px">
 <h2 class="hd wk" style="margin:0 auto 64px;font-size:80px;line-height:1.12;text-align:center;max-width:860px;opacity:{{ howH }};transform:{{ howHT }}">Here’s how I turn your goals into <span class="mk" style="background-size:{{ howMk }};background-repeat:no-repeat;transition:background-size .9s ease">growth that compounds</span></h2>
 <div style="position:relative">
-<div class="howline" style="position:absolute;left:50%;top:12px;bottom:12px;width:2px;background:#140A0C;transform-origin:top"></div>
+<div class="howline" style="position:absolute;left:50%;top:12px;bottom:12px;width:2px;background:#140A0C;transform-origin:top;transform:{{ howLine }}"></div>
 
-<div id="how-w1" class="wk" style="display:grid;grid-template-columns:minmax(0,1fr) 72px minmax(0,1fr);align-items:start;margin-bottom:56px">
-<div style="display:flex;justify-content:center;padding-top:20px"><img src="/b/a65e7885a892371611cc813040d8ce21.svg" alt="" aria-hidden="true" style="width:110px;height:110px" class="wki"></div>
+<div id="how-w1" class="wk" style="display:grid;grid-template-columns:minmax(0,1fr) 72px minmax(0,1fr);align-items:start;margin-bottom:56px;opacity:{{ wk1o }};transform:{{ wk1t }}">
+<div style="display:flex;justify-content:center;padding-top:20px"><img src="/b/a65e7885a892371611cc813040d8ce21.svg" alt="" aria-hidden="true" style="width:110px;height:110px;transform:{{ wk1i }}"></div>
 <div style="display:flex;justify-content:center"><span style="width:24px;height:24px;border-radius:50%;background:#D162A4;border:2px solid #140A0C;position:relative;z-index:1"></span></div>
 <div style="display:flex;flex-direction:column;gap:10px;align-items:flex-start">
 <span style="background:#FCE3F0;border:2px solid #140A0C;border-radius:99px;padding:4px 14px;font-size:13px;font-weight:700">Week 1</span>
@@ -292,18 +286,18 @@ div[style*="grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;max-width"]{g
 </div>
 </div>
 
-<div id="how-w2" class="wk" style="display:grid;grid-template-columns:minmax(0,1fr) 72px minmax(0,1fr);align-items:start;margin-bottom:56px">
+<div id="how-w2" class="wk" style="display:grid;grid-template-columns:minmax(0,1fr) 72px minmax(0,1fr);align-items:start;margin-bottom:56px;opacity:{{ wk2o }};transform:{{ wk2t }}">
 <div style="display:flex;flex-direction:column;gap:10px;align-items:flex-end;text-align:right">
 <span style="background:#FFE3CF;border:2px solid #140A0C;border-radius:99px;padding:4px 14px;font-size:13px;font-weight:700">Week 2</span>
 <h3 style="margin:0;font-size:22px;font-weight:800;line-height:1.3">Build your marketing playbook</h3>
 <p style="margin:0;font-size:16px;line-height:1.6">Goals for every funnel stage, angles to test, and the channel mix.</p>
 </div>
 <div style="display:flex;justify-content:center"><span style="width:24px;height:24px;border-radius:50%;background:#D162A4;border:2px solid #140A0C;position:relative;z-index:1"></span></div>
-<div style="display:flex;justify-content:center;padding-top:20px"><img src="/b/ed8b5babc56b045429dbd053a7e6d224.svg" alt="" aria-hidden="true" style="width:110px;height:110px" class="wki"></div>
+<div style="display:flex;justify-content:center;padding-top:20px"><img src="/b/ed8b5babc56b045429dbd053a7e6d224.svg" alt="" aria-hidden="true" style="width:110px;height:110px;transform:{{ wk2i }}"></div>
 </div>
 
-<div id="how-w3" class="wk" style="display:grid;grid-template-columns:minmax(0,1fr) 72px minmax(0,1fr);align-items:start;margin-bottom:56px">
-<div style="display:flex;justify-content:center;padding-top:20px"><img src="/b/2ad76827926de50c4c1482a5c2349f61.svg" alt="" aria-hidden="true" style="width:110px;height:110px" class="wki"></div>
+<div id="how-w3" class="wk" style="display:grid;grid-template-columns:minmax(0,1fr) 72px minmax(0,1fr);align-items:start;margin-bottom:56px;opacity:{{ wk3o }};transform:{{ wk3t }}">
+<div style="display:flex;justify-content:center;padding-top:20px"><img src="/b/2ad76827926de50c4c1482a5c2349f61.svg" alt="" aria-hidden="true" style="width:110px;height:110px;transform:{{ wk3i }}"></div>
 <div style="display:flex;justify-content:center"><span style="width:24px;height:24px;border-radius:50%;background:#D162A4;border:2px solid #140A0C;position:relative;z-index:1"></span></div>
 <div style="display:flex;flex-direction:column;gap:10px;align-items:flex-start">
 <span style="background:#FCE3F0;border:2px solid #140A0C;border-radius:99px;padding:4px 14px;font-size:13px;font-weight:700">Week 3</span>
@@ -312,14 +306,14 @@ div[style*="grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;max-width"]{g
 </div>
 </div>
 
-<div id="how-w4" class="wk" style="display:grid;grid-template-columns:minmax(0,1fr) 72px minmax(0,1fr);align-items:start">
+<div id="how-w4" class="wk" style="display:grid;grid-template-columns:minmax(0,1fr) 72px minmax(0,1fr);align-items:start;opacity:{{ wk4o }};transform:{{ wk4t }}">
 <div style="display:flex;flex-direction:column;gap:10px;align-items:flex-end;text-align:right">
 <span style="background:#FFE3CF;border:2px solid #140A0C;border-radius:99px;padding:4px 14px;font-size:13px;font-weight:700">Week 4 &amp; beyond</span>
 <h3 style="margin:0;font-size:22px;font-weight:800;line-height:1.3">Launch, test and scale what sells</h3>
 <p style="margin:0;font-size:16px;line-height:1.6">Winners get scaled. The rest get cut before they waste budget.</p>
 </div>
 <div style="display:flex;justify-content:center"><span style="width:24px;height:24px;border-radius:50%;background:#D162A4;border:2px solid #140A0C;position:relative;z-index:1"></span></div>
-<div style="display:flex;justify-content:center;padding-top:20px"><img src="m/384.svg" alt="" aria-hidden="true" style="width:110px;height:110px" class="wki"></div>
+<div style="display:flex;justify-content:center;padding-top:20px"><img src="m/384.svg" alt="" aria-hidden="true" style="width:110px;height:110px;transform:{{ wk4i }}"></div>
 </div>
 </div>
 
@@ -381,52 +375,49 @@ class Component extends DCLogic {
     window.removeEventListener('scroll', this._onScroll); if (this._io) this._io.disconnect(); if (this._howS) { window.removeEventListener('scroll', this._howS); window.removeEventListener('resize', this._howS); }
     (this._timers || []).forEach(clearTimeout); (this._slide || []).forEach(clearTimeout);
   }
-  runHow() {
-    const sec = document.getElementById('how'); if (!sec) return;
+  runHow(noScroll, from) {
     const reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    const t0 = Date.now(); this._howLock = t0 + 1400; this._tour = !reduce; let moved = false;
-    const stop = e => { if (Date.now() - t0 < 700) return; if (e && e.type === 'wheel' && Math.abs(e.deltaY) < 30) return; moved = true; this._tour = false; ['wheel', 'touchstart', 'keydown'].forEach(t => window.removeEventListener(t, stop)); };
-    ['wheel', 'touchstart', 'keydown'].forEach(t => window.addEventListener(t, stop, { passive: true }));
-    const go = sm => { sec.style.scrollMarginTop = '8px'; sec.scrollIntoView({ block: 'start', behavior: sm && !reduce ? 'smooth' : 'auto' }); };
-    go(true);
-    const fix = () => { if (moved || (this._adv || 0) > t0 || Date.now() - t0 > 3500) return; if (Math.abs(sec.getBoundingClientRect().top - 8) > 24) go(Date.now() - t0 < 1200); };
-    [600, 1000, 1500, 2200, 3000].forEach(t => setTimeout(fix, t));
-    const imgs = document.querySelectorAll('img'); imgs.forEach(im => { if (!im.complete) im.addEventListener('load', () => setTimeout(fix, 30), { once: true }); });
-    setTimeout(() => { ['wheel', 'touchstart', 'keydown'].forEach(t => window.removeEventListener(t, stop)); }, 3600);
+    (this._timers || []).forEach(clearTimeout); this._timers = [];
+    const sec = document.getElementById('how');
+    if (!sec) return;
+    const top = sec.getBoundingClientRect().top + window.scrollY - 70;
+    const end = sec.getBoundingClientRect().bottom + window.scrollY - window.innerHeight;
+    const to = y => { if (noScroll === true) return; window.scrollTo({ top: Math.max(0, y), behavior: reduce ? 'auto' : 'smooth' }); };
+    if (reduce) { this.setState({ how: 9, ln: 9, howI: false }); to(top); return; }
+    this._tourOn = true; const t0 = Date.now();
+    const off = () => ['wheel', 'touchstart', 'keydown'].forEach(t => window.removeEventListener(t, cancel));
+    const cancel = e => { if (Date.now() - t0 < 700) return; if (e && e.type === 'wheel' && Math.abs(e.deltaY) < 20) return; (this._timers || []).forEach(clearTimeout); this._timers = []; this._tourOn = false; off(); this.howScroll(); };
+    ['wheel', 'touchstart', 'keydown'].forEach(t => window.addEventListener(t, cancel, { passive: true }));
+    const at = (ms, f) => this._timers.push(setTimeout(f, ms));
+    const f0 = from || 0; let base;
+    if (!f0) {
+      this.setState({ how: -1, ln: 0, howI: true });
+      to(top);
+      at(700, () => this.setState({ howI: false }));
+      at(800, () => this.setState({ how: 0 }));
+      at(1500, () => this.setState({ how: 0.5 }));
+      base = 2600;
+    } else base = 200;
+    const first = Math.max(1, f0);
+    for (let n = first; n <= 4; n++) { const k = n - first; at(base + k * 2100, () => this.setState({ ln: n })); at(base + k * 2100 + 1100, () => { this.setState({ how: n }); to(Math.max(window.scrollY, top + (end - top) * (n / 5))); }); }
+    at(base + (4 - first) * 2100 + 2400, () => { this.setState({ how: 5 }); to(Math.max(window.scrollY, end)); this._tourOn = false; off(); });
   }
   howScroll() {
+    if (this._tourOn) return;
     const sec = document.getElementById('how'); if (!sec) return;
     const ws = sec.querySelectorAll('.wk'); if (!ws.length) return;
     const vh = window.innerHeight || 800, lim = vh * 0.82;
-    const cl = v => v < 0 ? 0 : v > 1 ? 1 : v;
-    const ln = sec.querySelector('.howline');
-    document.documentElement.classList.add('howjs');
-    const steps = [1, 2, 3, 4].map(k => document.getElementById('how-w' + k)).filter(Boolean);
-    const sr0 = sec.getBoundingClientRect();
-    if (sr0.top > vh) { if (this._R) { this._R = 0; clearTimeout(this._q); this._q = 0; steps.forEach(el => el.classList.remove('on')); if (ln) ln.style.transform = 'translateX(-1px) scaleY(0)'; } }
-    this._R = this._R || 0;
-    let E = 0; steps.forEach((el, i) => { if (el.getBoundingClientRect().top + 12 < vh * 0.8) E = i + 1; });
-    const lineTo = r => { if (!ln) return; const pr = ln.parentNode.getBoundingClientRect(); let f = 0; if (r >= steps.length) f = 1; else if (r > 0) { const d = steps[r - 1].getBoundingClientRect().top + 12 - pr.top; f = cl(d / Math.max(1, pr.height)); } ln.style.transform = 'translateX(-1px) scaleY(' + f.toFixed(3) + ')'; };
-    const pump = () => { if (this._R >= this._E) return; const r = ++this._R; lineTo(r); const el = steps[r - 1]; setTimeout(() => { el.classList.add('on'); }, r === 1 ? 150 : 420); this._q = setTimeout(() => { this._q = 0; this.howScroll(); }, r === 1 ? 650 : 900); };
-    this._E = E;
-    if (E > this._R && !this._q) pump();
-    this._next = steps[this._R] || null; const done = !this._next;
-    if (done) this._tour = false;
     const shown = el => el.getBoundingClientRect().top < lim;
-    let how = -1;
+    let how = -1, ln = 0;
     if (shown(ws[0])) how = 0.5;
-    for (let k = 1; k < ws.length; k++) if (shown(ws[k])) how = k >= 5 ? 5 : k;
+    for (let k = 1; k < ws.length; k++) { if (shown(ws[k])) { how = k >= 5 ? 5 : k; if (k <= 4) ln = k; } }
     const st = this.state || {};
-    if (st.how !== how || st.howI) this.setState({ how, howI: false });
-    clearTimeout(this._idle);
     const sr = sec.getBoundingClientRect();
-    if (this._next && !this._up && sr.top < vh * 0.45 && sr.bottom > vh * 0.6) {
-      const wait = Math.max(this._tour ? 650 : 1100, (this._howLock || 0) - Date.now());
-      this._idle = setTimeout(() => {
-        const n = this._next; if (!n || this._up) return;
-        const t = n.getBoundingClientRect().top - vh * 0.5;
-        if (t > 4) { this._adv = Date.now(); window.scrollBy({ top: t, behavior: 'smooth' }); }
-      }, wait);
+    const fin = sr.top > vh ? { how: -1, ln: 0 } : { how: Math.max(how, st.how === undefined ? -1 : st.how), ln: Math.max(ln, st.ln || 0) };
+    if (st.how !== fin.how || st.ln !== fin.ln || st.howI) this.setState({ how: fin.how, ln: fin.ln, howI: false });
+    clearTimeout(this._idle);
+    if (!this._up && fin.how < 5 && sr.top < vh * 0.5 && sr.bottom > vh * 0.6) {
+      this._idle = setTimeout(() => { if (this._tourOn || this._up) return; const h = (this.state || {}).how; if (h >= 5) return; this.runHow(false, Math.max(1, Math.floor(h) + 1)); }, 1200);
     }
   }
 
