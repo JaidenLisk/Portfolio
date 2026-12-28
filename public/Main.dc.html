@@ -36,9 +36,13 @@ a{color:#140A0C;text-decoration:none}a:hover{color:#A30262}
 .col{padding:0 7px 7px 0}
 .col img{border:2px solid #140A0C;box-sizing:border-box;box-shadow:5px 5px 0 #140A0C}
 .wk{transition:opacity .6s ease,transform .6s ease}
-#how [id^=how-w]{transition:opacity .2s linear,transform .2s linear}
-#how .howline{transition:transform .2s linear}
-#how .wki{transition:transform .2s linear}
+#how .howline{transition:transform .25s linear}
+html.howjs #how [id^=how-w]>div:nth-child(2) span{transform:scale(0);transition:transform .45s cubic-bezier(.3,1.6,.5,1)}
+html.howjs #how [id^=how-w]>div:not(:nth-child(2)){opacity:0;transform:translateY(36px);transition:opacity .6s ease .18s,transform .6s ease .18s}
+html.howjs #how .wki{transform:scale(.2);transition:transform .55s cubic-bezier(.3,1.6,.5,1) .45s}
+html.howjs #how [id^=how-w].on>div:nth-child(2) span{transform:scale(1)}
+html.howjs #how [id^=how-w].on>div:not(:nth-child(2)){opacity:1;transform:none}
+html.howjs #how [id^=how-w].on .wki{transform:scale(1)}
 .wk img{transition:transform .55s cubic-bezier(.3,1.6,.5,1) .2s}
 @keyframes inUp{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
 @keyframes inFade{from{opacity:0}to{opacity:1}}
@@ -400,10 +404,10 @@ class Component extends DCLogic {
     let done = 1;
     for (let k = 1; k <= 4; k++) {
       const el = document.getElementById('how-w' + k); if (!el) continue;
-      const p = cl((vh * 0.9 - el.getBoundingClientRect().top) / (vh * 0.26));
-      el.style.opacity = p.toFixed(3); el.style.transform = 'translateY(' + ((1 - p) * 48).toFixed(1) + 'px)';
-      const im = el.querySelector('.wki'); if (im) im.style.transform = 'scale(' + (0.2 + 0.8 * p).toFixed(3) + ')';
-      if (p < 1 && done) { done = 0; this._next = el; }
+      document.documentElement.classList.add('howjs');
+      const on = el.getBoundingClientRect().top + 12 < vh * 0.72;
+      el.classList.toggle('on', on);
+      if (!on && done) { done = 0; this._next = el; }
     }
     if (done) { this._next = null; this._tour = false; }
     const shown = el => el.getBoundingClientRect().top < lim;
