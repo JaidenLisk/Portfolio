@@ -359,7 +359,7 @@ class Component extends DCLogic {
       this.setState({ how: -1, ln: 0 });
       this._howS = () => { if (this._howR) return; this._howR = requestAnimationFrame(() => { this._howR = 0; this.howScroll(); }); };
       window.addEventListener('scroll', this._howS, { passive: true }); window.addEventListener('resize', this._howS);
-      this._intent = e => { let up = false; if (e.type === 'wheel') up = e.deltaY < 0; else if (e.type === 'keydown') up = /ArrowUp|PageUp|Home/.test(e.key); else if (e.type === 'touchmove') { const y = e.touches && e.touches[0] ? e.touches[0].clientY : 0; up = y > (this._ty || y); this._ty = y; } if (e.type !== 'touchmove' || up !== undefined) this._up = up; if (up) clearTimeout(this._idle); };
+      this._intent = e => { let up = false; if (e.type === 'wheel') up = e.deltaY < 0; else if (e.type === 'keydown') up = /ArrowUp|PageUp|Home/.test(e.key); else if (e.type === 'touchmove') { const y = e.touches && e.touches[0] ? e.touches[0].clientY : 0; up = y > (this._ty || y); this._ty = y; } if (e.type !== 'touchmove' || up !== undefined) this._up = up; if (up) clearTimeout(this._idle); if (e.type !== 'wheel' || Math.abs(e.deltaY) > 30) { if (Date.now() - (this._howLock || 0) > -700) this._tour = false; } };
       ['wheel', 'keydown', 'touchmove'].forEach(t => window.addEventListener(t, this._intent, { passive: true }));
       setTimeout(() => this.howScroll(), 120);
     }
@@ -380,13 +380,15 @@ class Component extends DCLogic {
   runHow() {
     const sec = document.getElementById('how'); if (!sec) return;
     const reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    const t0 = Date.now(); this._howLock = t0 + 2600; let moved = false;
-    const stop = () => { moved = true; ['wheel', 'touchstart', 'keydown'].forEach(t => window.removeEventListener(t, stop)); };
-    setTimeout(() => ['wheel', 'touchstart', 'keydown'].forEach(t => window.addEventListener(t, stop, { passive: true })), 50);
-    const go = sm => { const top = Math.max(0, sec.getBoundingClientRect().top + window.scrollY - 8); window.scrollTo({ top, behavior: sm && !reduce ? 'smooth' : 'auto' }); };
+    const t0 = Date.now(); this._howLock = t0 + 1400; this._tour = !reduce; let moved = false;
+    const stop = e => { if (Date.now() - t0 < 700) return; if (e && e.type === 'wheel' && Math.abs(e.deltaY) < 30) return; moved = true; this._tour = false; ['wheel', 'touchstart', 'keydown'].forEach(t => window.removeEventListener(t, stop)); };
+    ['wheel', 'touchstart', 'keydown'].forEach(t => window.addEventListener(t, stop, { passive: true }));
+    const go = sm => { sec.style.scrollMarginTop = '8px'; sec.scrollIntoView({ block: 'start', behavior: sm && !reduce ? 'smooth' : 'auto' }); };
     go(true);
-    [700, 1300, 2000].forEach(t => setTimeout(() => { if (moved) return; if (Math.abs(sec.getBoundingClientRect().top - 8) > 24) go(t < 2000); }, t));
-    setTimeout(stop, 2600);
+    const fix = () => { if (moved || (this._adv || 0) > t0 || Date.now() - t0 > 3500) return; if (Math.abs(sec.getBoundingClientRect().top - 8) > 24) go(Date.now() - t0 < 1200); };
+    [600, 1000, 1500, 2200, 3000].forEach(t => setTimeout(fix, t));
+    const imgs = document.querySelectorAll('img'); imgs.forEach(im => { if (!im.complete) im.addEventListener('load', () => setTimeout(fix, 30), { once: true }); });
+    setTimeout(() => { ['wheel', 'touchstart', 'keydown'].forEach(t => window.removeEventListener(t, stop)); }, 3600);
   }
   howScroll() {
     const sec = document.getElementById('how'); if (!sec) return;
@@ -403,7 +405,7 @@ class Component extends DCLogic {
       const im = el.querySelector('.wki'); if (im) im.style.transform = 'scale(' + (0.2 + 0.8 * p).toFixed(3) + ')';
       if (p < 1 && done) { done = 0; this._next = el; }
     }
-    if (done) this._next = null;
+    if (done) { this._next = null; this._tour = false; }
     const shown = el => el.getBoundingClientRect().top < lim;
     let how = -1;
     if (shown(ws[0])) how = 0.5;
@@ -413,11 +415,11 @@ class Component extends DCLogic {
     clearTimeout(this._idle);
     const sr = sec.getBoundingClientRect();
     if (this._next && !this._up && sr.top < vh * 0.45 && sr.bottom > vh * 0.6) {
-      const wait = Math.max(1100, (this._howLock || 0) - Date.now());
+      const wait = Math.max(this._tour ? 650 : 1100, (this._howLock || 0) - Date.now());
       this._idle = setTimeout(() => {
         const n = this._next; if (!n || this._up) return;
         const t = n.getBoundingClientRect().top - vh * 0.5;
-        if (t > 4) window.scrollBy({ top: t, behavior: 'smooth' });
+        if (t > 4) { this._adv = Date.now(); window.scrollBy({ top: t, behavior: 'smooth' }); }
       }, wait);
     }
   }

@@ -251,13 +251,15 @@ class Component extends DCLogic {
   runHow() {
     const sec = document.getElementById('how'); if (!sec) return;
     const reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    const t0 = Date.now(); this._howLock = t0 + 2600; let moved = false;
-    const stop = () => { moved = true; ['wheel', 'touchstart', 'keydown'].forEach(t => window.removeEventListener(t, stop)); };
-    setTimeout(() => ['wheel', 'touchstart', 'keydown'].forEach(t => window.addEventListener(t, stop, { passive: true })), 50);
-    const go = sm => { const top = Math.max(0, sec.getBoundingClientRect().top + window.scrollY - 8); window.scrollTo({ top, behavior: sm && !reduce ? 'smooth' : 'auto' }); };
+    const t0 = Date.now(); this._howLock = t0 + 1400; this._tour = !reduce; let moved = false;
+    const stop = e => { if (Date.now() - t0 < 700) return; if (e && e.type === 'wheel' && Math.abs(e.deltaY) < 30) return; moved = true; this._tour = false; ['wheel', 'touchstart', 'keydown'].forEach(t => window.removeEventListener(t, stop)); };
+    ['wheel', 'touchstart', 'keydown'].forEach(t => window.addEventListener(t, stop, { passive: true }));
+    const go = sm => { sec.style.scrollMarginTop = '8px'; sec.scrollIntoView({ block: 'start', behavior: sm && !reduce ? 'smooth' : 'auto' }); };
     go(true);
-    [700, 1300, 2000].forEach(t => setTimeout(() => { if (moved) return; if (Math.abs(sec.getBoundingClientRect().top - 8) > 24) go(t < 2000); }, t));
-    setTimeout(stop, 2600);
+    const fix = () => { if (moved || Date.now() - t0 > 3500) return; if (Math.abs(sec.getBoundingClientRect().top - 8) > 24) go(Date.now() - t0 < 1200); };
+    [600, 1000, 1500, 2200, 3000].forEach(t => setTimeout(fix, t));
+    const imgs = document.querySelectorAll('img'); imgs.forEach(im => { if (!im.complete) im.addEventListener('load', () => setTimeout(fix, 30), { once: true }); });
+    setTimeout(() => { ['wheel', 'touchstart', 'keydown'].forEach(t => window.removeEventListener(t, stop)); }, 3600);
   }
   howScroll() {
     const sec = document.getElementById('how'); if (!sec) return;
