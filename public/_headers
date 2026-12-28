@@ -1,0 +1,8 @@
+/b/*
+  Cache-Control: public, max-age=31536000, immutable
+/t/*
+  Cache-Control: public, max-age=2592000
+/m/*
+  Cache-Control: public, max-age=604800
+/support.js
+  Cache-Control: public, max-age=86400
