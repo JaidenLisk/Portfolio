@@ -602,5 +602,5 @@ var sp=nums.map(function(n,k){var v=parseFloat(n.txt.replace(/,/g,''));var dec=(
 var t0=performance.now(),D=950;
 function step(now){var p=Math.min(1,(now-t0)/D),e=1-Math.pow(1-p,3),out='',last=0;nums.forEach(function(n,k){var q=sp[k],x=q.from+(q.v-q.from)*e,str=q.kM?Math.round(x*1000)+'K':x.toFixed(q.dec);if(q.comma)str=Number(str).toLocaleString('en-US',{minimumFractionDigits:q.dec,maximumFractionDigits:q.dec});out+=s.slice(last,n.i)+str;last=n.i+n.txt.length+(q.kM?1:0)});out+=s.slice(last);if(uni)out=out.replace(/-/g,'\u2212');t.textContent=p<1?out:orig;if(p<1)t._raf=requestAnimationFrame(step)}
 t._raf=requestAnimationFrame(step)}
-window.__jlCountEl=run})();</script></body>
+window.__jlCountEl=run})();</script><script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "578c5a95ecdf4392b1f17a60d0dd652c"}'></script></body>
 </html>
