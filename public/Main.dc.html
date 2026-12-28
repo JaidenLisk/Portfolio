@@ -215,7 +215,7 @@ div[style*="grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;max-width"]{g
 <p class="wl-h">Reports</p>
 <sc-for list="{{ rowsR }}" as="r" hint-placeholder-count="2"><a class="wl-row" href="{{ r.href }}"><img src="{{ r.thumb }}" alt="" style="{{ r.ts }}"><div class="wl-t"><h3>{{ r.t }}</h3><p>{{ r.d }}</p></div><p class="wl-n"><b>{{ r.n }}</b>{{ r.l }}</p><span class="wl-go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></span></a></sc-for>
 <p class="wl-h" style="margin-top:44px">Case studies</p>
-<sc-for list="{{ rowsC }}" as="r" hint-placeholder-count="6"><a class="wl-row" href="{{ r.href }}"><img src="{{ r.thumb }}" alt=""><div class="wl-t"><h3>{{ r.t }}</h3><p>{{ r.d }}</p></div><p class="wl-n"><b>{{ r.n }}</b>{{ r.l }}</p><span class="wl-go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></span></a></sc-for>
+<sc-for list="{{ rowsC }}" as="r" hint-placeholder-count="6"><a class="wl-row" href="{{ r.href }}"><img src="{{ r.thumb }}" alt="" style="{{ r.ts }}"><div class="wl-t"><h3>{{ r.t }}</h3><p>{{ r.d }}</p></div><p class="wl-n"><b>{{ r.n }}</b>{{ r.l }}</p><span class="wl-go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></span></a></sc-for>
 </div>
 </section>
 
@@ -482,16 +482,16 @@ class Component extends DCLogic {
       gridCls: st.view === 'list' ? '' : 'on', listCls: st.view === 'list' ? 'on' : '',
       setGrid: () => this.setState({ view: 'grid' }), setList: () => { this.hover(null); this.setState({ view: 'list' }); },
       rowsR: [
-        { href: 'PaidAds.dc.html', t: 'Paid Ads & Campaigns', d: 'Always-on ads, and campaigns across every channel.', n: '0.2× → 3.8×', l: 'return on ad spend', thumb: 'm/539.jpg', ts: '' },
-        { href: 'Content.dc.html', t: 'Content Marketing', d: 'Owned content that compounds, by funnel stage.', n: '290K+', l: 'short-form views', thumb: 'm/540.jpg', ts: '' }
+        { href: 'PaidAds.dc.html', t: 'Paid Ads & Campaigns', d: 'Always-on ads, and campaigns across every channel.', n: '0.2× → 3.8×', l: 'return on ad spend', thumb: 'm/539.jpg', ts: 'background:radial-gradient(75% 60% at 80% 72%,rgba(163,2,98,.85) 0%,transparent 70%),radial-gradient(50% 40% at 0% 100%,rgba(239,118,39,.45) 0%,transparent 100%),#140A0C;object-fit:contain' },
+        { href: 'Content.dc.html', t: 'Content Marketing', d: 'Owned content that compounds, by funnel stage.', n: '290K+', l: 'short-form views', thumb: 'm/540.jpg', ts: 'background:radial-gradient(75% 60% at 80% 72%,rgba(201,122,38,.85) 0%,transparent 70%),radial-gradient(50% 40% at 0% 100%,rgba(163,2,98,.35) 0%,transparent 100%),#140A0C;object-fit:contain' }
       ],
       rowsC: [
-        { href: 'CaseStudy.dc.html', t: 'Meta Catalog Ads', d: 'Tested lifestyle vs plain product shots, and made the winner a template.', n: '≈240', l: 'orders in under 3 weeks', thumb: 'm/495.jpg' },
-        { href: 'Influencer.dc.html', t: 'Influencer Content', d: 'Briefed creators and cut each video for every funnel stage.', n: '536K', l: 'video views', thumb: clips[0][1] },
-        { href: 'Social.dc.html', t: 'Social Media Posts', d: 'Posts and templates people stop for.', n: '9.1%', l: 'engaged, 3× retail average', thumb: 'm/422.jpg' },
-        { href: 'GoogleAds.dc.html', t: 'Google Ads Performance Max & Display', d: 'Angles and creative for every Google network and size.', n: '5.5×', l: 'paid app installs', thumb: B('a52ea7e647dd5ef1eb188a5ff7a17e1e') },
-        { href: 'WomensFashion.dc.html', t: 'Women’s Fashion Thrifting campaign', d: 'A thrift campaign to win back sellers, and buyers.', n: '+47%', l: 'thrift listings in a month', thumb: B('778a54e5a126e51d8af24d8a8d3f39a8') },
-        { href: 'Print.dc.html', t: 'Printed Media', d: 'Stationery, flyers, X-banners and vouchers for three brands.', n: '3', l: 'brands in print', thumb: B('32a3b2d24791602d6e94ee22fd81cfcc') }
+        { href: 'CaseStudy.dc.html', t: 'Meta Catalog Ads', d: 'Tested lifestyle vs plain product shots, and made the winner a template.', n: '≈240', l: 'orders in under 3 weeks', thumb: 'm/542.png', ts: 'background:radial-gradient(75% 60% at 80% 72%,rgba(8,102,255,.85) 0%,transparent 70%),radial-gradient(50% 40% at 0% 100%,rgba(0,200,255,.3) 0%,transparent 100%),#140A0C;object-fit:contain' },
+        { href: 'Influencer.dc.html', t: 'Influencer Content', d: 'Briefed creators and cut each video for every funnel stage.', n: '536K', l: 'video views', thumb: 'm/543.png', ts: 'background:radial-gradient(75% 60% at 80% 72%,rgba(209,98,164,.85) 0%,transparent 70%),radial-gradient(50% 40% at 0% 100%,rgba(239,118,39,.35) 0%,transparent 100%),#140A0C;object-fit:contain' },
+        { href: 'Social.dc.html', t: 'Social Media Posts', d: 'Posts and templates people stop for.', n: '9.1%', l: 'engaged, 3× retail average', thumb: 'm/544.png', ts: 'background:radial-gradient(75% 60% at 80% 72%,rgba(239,118,39,.8) 0%,transparent 70%),radial-gradient(50% 40% at 0% 100%,rgba(209,98,164,.4) 0%,transparent 100%),#140A0C;object-fit:contain' },
+        { href: 'GoogleAds.dc.html', t: 'Google Ads Performance Max & Display', d: 'Angles and creative for every Google network and size.', n: '5.5×', l: 'paid app installs', thumb: 'm/545.png', ts: 'background:radial-gradient(75% 60% at 80% 72%,rgba(251,188,4,.7) 0%,transparent 70%),radial-gradient(50% 40% at 0% 100%,rgba(52,168,83,.35) 0%,transparent 100%),#140A0C;object-fit:contain' },
+        { href: 'WomensFashion.dc.html', t: 'Women’s Fashion Thrifting campaign', d: 'A thrift campaign to win back sellers, and buyers.', n: '+47%', l: 'thrift listings in a month', thumb: 'm/546.png', ts: 'background:radial-gradient(75% 60% at 80% 72%,rgba(163,2,98,.85) 0%,transparent 70%),radial-gradient(50% 40% at 0% 100%,rgba(209,98,164,.4) 0%,transparent 100%),#140A0C;object-fit:contain' },
+        { href: 'Print.dc.html', t: 'Printed Media', d: 'Stationery, flyers, X-banners and vouchers for three brands.', n: '3', l: 'brands in print', thumb: 'm/519.jpg', ts: 'object-fit:cover' }
       ],
       decks: [
         deck('paid', paid, 'Paid Ads & Campaigns', B('ecd7560e91a8e0b220d52a779c8cb6d6'), 'PaidAds.dc.html', '#FCE3F0'),
