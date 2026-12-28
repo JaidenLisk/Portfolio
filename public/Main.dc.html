@@ -344,7 +344,7 @@ class Component extends DCLogic {
     this._y = window.scrollY || 0;
     this._onScroll = () => {
       const y = window.scrollY || 0;
-      const h = y < 12 ? 'top' : (y > this._y + 4 ? 'down' : (y < this._y - 4 ? 'up' : (this.state || {}).hdr || 'top'));
+      const h = y < 12 ? 'top' : ((y > this._y + 4 && !(window.__hdrHold > Date.now())) ? 'down' : (y < this._y - 4 ? 'up' : (this.state || {}).hdr || 'top'));
       this._y = y;
       if (h !== (this.state || {}).hdr) this.setState({ hdr: h });
     };
@@ -381,12 +381,12 @@ class Component extends DCLogic {
     const sec = document.getElementById('how');
     if (!sec) return;
     sec.style.scrollMarginTop = '70px';
-    const to = (el, block) => { if (noScroll === true || !el) return; const r = el.getBoundingClientRect(), vh = window.innerHeight || 800; if (block === 'center' && r.top + r.height / 2 < vh / 2 + 4) return; if (block === 'end' && r.bottom < vh - 4) return; el.scrollIntoView({ block: block || 'center', behavior: reduce ? 'auto' : 'smooth' }); };
+    const to = (el, block) => { if (noScroll === true || !el) return; const r = el.getBoundingClientRect(), vh = window.innerHeight || 800;  el.scrollIntoView({ block: block || 'center', behavior: reduce ? 'auto' : 'smooth' }); };
     const stepEl = n => document.getElementById('how-w' + n), ctaEl = () => document.getElementById('how-cta');
     if (reduce) { this.setState({ how: 9, ln: 9, howI: false }); to(sec, 'start'); return; }
-    this._tourOn = true; const t0 = Date.now();
+    this._tourOn = true; const t0 = Date.now(); window.__hdrHold = t0 + 12500;
     const off = () => ['wheel', 'touchstart', 'keydown'].forEach(t => window.removeEventListener(t, cancel));
-    const cancel = e => { if (Date.now() - t0 < 700) return; if (e && e.type === 'wheel' && Math.abs(e.deltaY) < 20) return; (this._timers || []).forEach(clearTimeout); this._timers = []; this._tourOn = false; off(); this.howScroll(); };
+    const cancel = e => { if (Date.now() - t0 < 700) return; if (e && e.type === 'wheel' && Math.abs(e.deltaY) < 20) return; (this._timers || []).forEach(clearTimeout); this._timers = []; this._tourOn = false; window.__hdrHold = 0; off(); this.howScroll(); };
     ['wheel', 'touchstart', 'keydown'].forEach(t => window.addEventListener(t, cancel, { passive: true }));
     const at = (ms, f) => this._timers.push(setTimeout(f, ms));
     const f0 = from || 0; let base;
@@ -401,7 +401,7 @@ class Component extends DCLogic {
     } else base = 200;
     const first = Math.max(1, f0);
     for (let n = first; n <= 4; n++) { const k = n - first; at(base + k * 2100, () => this.setState({ ln: n })); at(base + k * 2100 + 1100, () => { this.setState({ how: n }); to(stepEl(n), 'center'); }); }
-    at(base + (4 - first) * 2100 + 2400, () => { this.setState({ how: 5 }); to(ctaEl(), 'end'); this._tourOn = false; off(); });
+    at(base + (4 - first) * 2100 + 2400, () => { this.setState({ how: 5 }); this._tourOn = false; off(); });
   }
   howScroll() {
     if (this._tourOn) return;
@@ -417,9 +417,6 @@ class Component extends DCLogic {
     const fin = sr.top > vh ? { how: -1, ln: 0 } : { how: Math.max(how, st.how === undefined ? -1 : st.how), ln: Math.max(ln, st.ln || 0) };
     if (st.how !== fin.how || st.ln !== fin.ln || st.howI) this.setState({ how: fin.how, ln: fin.ln, howI: false });
     clearTimeout(this._idle);
-    if (!this._up && fin.how < 5 && sr.top < vh * 0.5 && sr.bottom > vh * 0.6) {
-      this._idle = setTimeout(() => { if (this._tourOn || this._up) return; const h = (this.state || {}).how; if (h >= 5) return; this.runHow(false, Math.max(1, Math.floor(h) + 1)); }, 1200);
-    }
   }
 
   goContact() { try { window.sessionStorage.setItem('jl-go', 'contact'); } catch (e) {} }
@@ -566,6 +563,7 @@ function ensure(){if(!cv){cv=document.createElement('canvas');cv.setAttribute('a
 function burst(x,y,n,spread){if(RM)return;ensure();for(var i=0;i<n;i++){var a=(i/n)*Math.PI*2+Math.random()*.5,v=(spread||1)*(3+Math.random()*4);parts.push({x:x,y:y,vx:Math.cos(a)*v,vy:Math.sin(a)*v-1.8,r:7+Math.random()*9,rot:Math.random()*6,vr:(Math.random()-.5)*.25,s:SP[i%SP.length],t:0,life:13+Math.random()*4})}if(!raf){last=0;raf=requestAnimationFrame(tick)}}
 function tick(ts){var dt=last?Math.min(3,(ts-last)/16.7):1;last=ts;cx.setTransform(1,0,0,1,0,0);cx.clearRect(0,0,cv.width,cv.height);var keep=[];for(var i=0;i<parts.length;i++){var p=parts[i];p.t+=dt;var k=1-p.t/p.life;if(k<=0)continue;p.vy+=.12*dt;p.x+=p.vx*dt;p.y+=p.vy*dt;p.vx*=Math.pow(.98,dt);p.rot+=p.vr*dt;var sc=p.r*(.55+.45*k)*2/S*D,c=Math.cos(p.rot)*sc,s=Math.sin(p.rot)*sc;cx.globalAlpha=k<.6?k/.6:1;cx.setTransform(c,s,-s,c,p.x*D,p.y*D);cx.drawImage(p.s,-S/2,-S/2);keep.push(p)}parts=keep;cx.globalAlpha=1;if(parts.length)raf=requestAnimationFrame(tick);else{raf=0;cx.setTransform(1,0,0,1,0,0);cx.clearRect(0,0,cv.width,cv.height);cv.style.display='none'}}
 window.jlBurst=burst;
+document.addEventListener('click',function(e){var h=e.target&&e.target.closest&&e.target.closest('header a[href*="#"]');if(h){window.__hdrHold=Date.now()+1800;}},true);
 document.addEventListener('click',function(e){if(e.button!==0)return;var a=e.target&&e.target.closest?e.target.closest('a[href],button[data-go],.go-burst'):null;if(!a)return;
 var x=e.clientX||innerWidth/2,y=e.clientY||innerHeight/2;var href=a.getAttribute&&a.getAttribute('href');
 var u=null;try{if(href)u=new URL(href,location.href)}catch(x2){}
